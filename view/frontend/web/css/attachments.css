@@ -1,4 +1,6 @@
 /* SMCstylus_ProductAttachments - file list styles. Copyright (c) 2026 Mihai Calin Simion, MIT, see the LICENSE file. */
+/* after other content in the same tab (e.g. the data sheet tables) keep the theme's section spacing */
+.smcatt:not(:first-child){margin-top:40px}
 .smcatt-list{list-style:none;margin:0 0 1rem;padding:0}
 .smcatt-item{margin:0 0 .5rem}
 .smcatt-link{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none}

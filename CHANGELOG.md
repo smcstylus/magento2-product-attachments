@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.1] - 2026-10-31
+
+### Fixed
+
+- The attachments heading and list now keep the theme's 40px section spacing when they follow other content in the same product tab (for example the data sheet tables); before, they sat tight against the table above.
+
 ## [1.1.0] - 2026-10-31
 
 Remix Icon file icons, drawn inline.
