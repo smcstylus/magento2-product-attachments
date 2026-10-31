@@ -32,30 +32,34 @@ class Index extends Template
     }
 
     /**
-     * Every extension with a default icon plus every extension set by hand, defaults first as listed.
+     * Every extension with a default icon plus every extension set by hand, defaults first as listed. source is what
+     * the storefront prints (image, icon or default); remix, color and svg are always the Remix choice (picked or default).
      *
-     * @return list<array{extension: string, source: string, remix: string, color: string, html: string, custom: bool, updated: string}>
+     * @return list<array<string, mixed>>
      */
     public function rows(): array
     {
         $set = $this->icons->getRows();
-        $exts = array_unique(array_merge(array_keys(IconDefaults::MAP), array_keys($set)));
+        $times = array_column($this->icons->getList(), 'updated', 'extension');
         $rows = [];
-        foreach ($exts as $ext) {
+        foreach (array_unique(array_merge(array_keys(IconDefaults::MAP), array_keys($set))) as $ext) {
             $r = $set[$ext] ?? null;
-            [$name, $color] = IconDefaults::for($ext);
-            $source = $r === null ? 'default' : ($r['path'] !== null ? 'image' : 'icon');
-            $updated = 0;
-            foreach ($this->icons->getList() as $l) {
-                $l['extension'] === $ext && $updated = $l['updated'];
-            }
+            $parts = $this->renderer->remix($ext);
+            $image = $r !== null && $r['path'] !== null;
+            // compared by value: a stored copy of the default still counts as the default
+            $same = $parts !== null && [$parts['name'], $parts['color']] === IconDefaults::for($ext);
+            $updated = (int)($times[$ext] ?? 0);
             $rows[] = [
                 'extension' => $ext,
-                'source' => $source,
-                'remix' => $source === 'icon' ? (string)$r['remix'] : ($source === 'default' ? $name : ''),
-                'color' => $source === 'icon' ? (string)$r['color'] : ($source === 'default' ? $color : ''),
+                'source' => $image && $r['use_image'] ? 'image' : ($r !== null && $r['remix'] !== null && !$same ? 'icon' : 'default'),
+                'remix' => $parts['name'] ?? '',
+                'color' => $parts['color'] ?? '',
+                'svg' => $parts['svg'] ?? '',
+                'remixDefault' => $same,
                 'html' => $this->renderer->html($ext),
-                'custom' => $r !== null,
+                'custom' => $r !== null && ($image || !$same),
+                'hasImage' => $image,
+                'imageHtml' => $image ? $this->renderer->imageHtml($ext) : '',
                 'updated' => $updated ? $this->formatDate((new \DateTime('@' . $updated))->format('Y-m-d H:i:s'), \IntlDateFormatter::MEDIUM, true) : '',
             ];
         }

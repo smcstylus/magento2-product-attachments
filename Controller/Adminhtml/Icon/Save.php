@@ -51,7 +51,9 @@ class Save extends Action implements HttpPostActionInterface
                 if (!is_array($file) || $err !== UPLOAD_ERR_OK || !is_uploaded_file((string)$file['tmp_name'])) {
                     throw new LocalizedException(__('Choose an image to upload.'));
                 }
-                $this->icons->save($ext, (string)$file['tmp_name']);
+                // a PNG drawn by the icons page says which Remix icon and color it came from
+                $drawn = (bool)$req->getParam('generated');
+                $this->icons->save($ext, (string)$file['tmp_name'], $drawn ? (string)$req->getParam('remix') : null, $drawn ? (string)$req->getParam('color') : null);
             } else {
                 $this->icons->saveIcon($ext, (string)$req->getParam('remix'), (string)$req->getParam('color'));
             }

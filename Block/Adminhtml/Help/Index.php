@@ -128,7 +128,7 @@ class Index extends AbstractHelp
                         [(string)__('External links (link)'), 'external-link-fill', '#4b5563'],
                         [(string)__('Any other extension (other)'), 'file-3-fill', '#6b7280'],
                     ]],
-                    ['type' => 'p', 'text' => (string)__('To change an icon, open Icons and press Change on its extension (or add an extension). Either choose any Remix icon with the icon browser and pick a color, or upload an image: PNG, JPEG or WebP up to 512 KB and 512 x 512 pixels; SVG and GIF are refused, and the image is re-encoded on the server. An uploaded image wins over a chosen Remix icon, which wins over the default. Reset to default removes your choice.')],
+                    ['type' => 'p', 'text' => (string)__('To change an icon, open Icons and press Change on its extension (or add an extension). Either choose any Remix icon with the icon browser and pick a color, or upload an image: PNG, JPEG or WebP up to 512 KB and 512 x 512 pixels; SVG and GIF are refused, and the image is re-encoded on the server. In the PNG column, Generate PNG draws the extension\'s Remix icon in its color as a 128 x 128 PNG with a transparent background and uses it from then on (handy where an inline SVG is not wanted); the PNG and the Remix icon are both kept, so Use PNG / Use icon switches between them at any time and Delete PNG removes the picture. Reset to default removes all your choices for the extension.')],
                     ['type' => 'p', 'text' => (string)__('The Amasty icons are not imported: after a migration every extension shows its default icon until you choose another.')],
                 ],
             ],

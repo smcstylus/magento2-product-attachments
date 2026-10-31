@@ -23,3 +23,33 @@
 .smcatt-products .smcatt-icon { display: inline-flex; height: 28px; width: 28px; }
 .smcatt-products .smcatt-icon svg { display: block; height: 100%; width: 100%; }
 .smcatt-sr { border: 0; clip: rect(0, 0, 0, 0); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; white-space: nowrap; width: 1px; }
+.smcatt-icons td, .smcatt-icons th { vertical-align: middle; white-space: nowrap; }
+.smcatt-icons tbody tr { height: 56px; }
+.smcatt-icons .smcatt-ext { font-weight: 600; }
+.smcatt-site { align-items: center; display: inline-flex; height: 28px; justify-content: center; vertical-align: middle; width: 28px; }
+.smcatt-site .smcatt-icon { height: 28px; width: 28px; }
+.smcatt-site .smcatt-icon-img { display: block; height: 28px; width: 28px; }
+.smcatt-cap { color: #6b6b6b; display: block; font-size: 11px; line-height: 1.2; margin-top: 2px; }
+.smcatt-remix { align-items: center; display: inline-flex; gap: 8px; }
+.smcatt-glyph { display: inline-flex; height: 24px; width: 24px; }
+.smcatt-glyph svg { display: block; height: 100%; width: 100%; }
+.smcatt-remix code { background: none; color: #303030; font-size: 12px; padding: 0; }
+.smcatt-remix .smcatt-hex { color: #6b6b6b; margin-left: -4px; }
+.smcatt-pill { background: #eee; border-radius: 9px; color: #6b6b6b; font-size: 11px; line-height: 1; padding: 3px 8px; }
+.smcatt-thumb { background: #fff conic-gradient(#e8e8e8 25%, #fff 0 50%, #e8e8e8 0 75%, #fff 0) 0 0 / 10px 10px; border: 1px solid #ddd; border-radius: 3px; display: inline-flex; height: 40px; width: 40px; }
+.smcatt-thumb img { display: block; height: 100%; width: 100%; }
+.smcatt-none { color: #aaa; }
+.smcatt-acts { align-items: center; display: inline-flex; flex-wrap: wrap; }
+.smcatt-acts > * + *::before { color: #aaa; content: "\00b7"; margin: 0 8px; }
+.smcatt-acts > form { display: inline-flex; margin: 0; }
+.smcatt-link { background: none; border: 0; color: #1979c3; cursor: pointer; font: inherit; padding: 0; }
+.smcatt-link:hover { color: #006bb4; text-decoration: underline; }
+.smcatt-link:disabled { color: #aaa; cursor: default; }
+.smcatt-link.smcatt-danger { color: #e22626; }
+.smcatt-spin { animation: smcatt-rot .7s linear infinite; border: 2px solid #ccc; border-radius: 50%; border-top-color: #eb5202; display: inline-block; height: 11px; margin-right: 6px; vertical-align: -2px; width: 11px; }
+@keyframes smcatt-rot { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .smcatt-spin { animation-duration: 2s; } }
+.smcatt-acts.smcatt-busy .smcatt-link, .smcatt-acts.smcatt-busy a { cursor: default; opacity: .5; pointer-events: none; }
+.smcatt-acts.smcatt-busy .smcatt-working { color: #303030; opacity: 1; }
+.smcatt-err { color: #e22626; margin-left: 8px; }
+.smcatt-acts .smcatt-link:disabled, .smcatt-acts .smcatt-link.smcatt-working { background: none; border: 0; box-shadow: none; padding: 0; text-shadow: none; }

@@ -4,6 +4,25 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.0] - 2026-10-31
+
+Icons page: PNG icons next to the Remix icons.
+
+### Added
+
+- Per extension, a PNG column on the Icons page. "Generate PNG" draws the extension's Remix icon in its color on a 128 x 128 transparent canvas in the browser and stores it through the same checks as an uploaded image (magic bytes, image parser, at most 512 KB and 512 x 512 pixels, re-encoded on the server); visitors then get the PNG instead of the inline SVG, which helps where an inline SVG is not wanted. The Remix choice and the PNG are both kept: "Use PNG" and "Use icon" switch between them at any time, "Delete PNG" removes the file and falls back to the Remix icon. A new column `use_image` in `smcstylus_attachment_icon` says which one the storefront prints (existing rows keep using their image).
+- Row feedback: the clicked action shows a spinner and "Generating..." / "Working..." while the other actions of the row are disabled; a drawing error shows next to the link.
+
+### Changed
+
+- The Icons table is a clean grid: extension, the icon visitors see now, the Remix icon with its color and a Default pill, the PNG thumbnail, and one line of text actions (Change, Generate PNG, Use PNG / Use icon, Delete PNG, Reset). The Updated column is gone (the date is the tooltip of the thumbnail).
+- Picking an icon no longer deletes the stored image, and uploading an image no longer clears the picked icon.
+- An icon and color that equal the type default are not stored (no copy of the default); a leftover copy is shown as the default.
+
+### Fixed
+
+- After "Reset to default" the form on the Icons page opened empty (grey placeholder icon); it now opens on the extension with its own default icon and color. Form fields are no longer restored by the browser from an earlier visit.
+
 ## [1.1.1] - 2026-10-31
 
 ### Fixed

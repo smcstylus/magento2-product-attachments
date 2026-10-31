@@ -89,11 +89,11 @@ By default: pdf, doc, docx, xls, xlsx, ppt, pptx, odt, ods, txt, csv, jpg, jpeg,
 
 ### Sections and icons
 
-Sections group files in the tab (code, position, title per store view). Every file extension has an icon: by default a Remix Icon (fill variant) in a color that fits the type (pdf red, Word blue, Excel green, PowerPoint orange, images purple, and so on), drawn inline in the page so visitors load no icon font. On the Icons page you can pick any other Remix icon and color for an extension, or upload an image (validated and re-encoded; an uploaded image wins over a chosen icon, which wins over the default). Needs SMCstylus Main Core 1.15.0 or newer.
+Sections group files in the tab (code, position, title per store view). Every file extension has an icon: by default a Remix Icon (fill variant) in a color that fits the type (pdf red, Word blue, Excel green, PowerPoint orange, images purple, and so on), drawn inline in the page so visitors load no icon font. On the Icons page you can pick any other Remix icon and color for an extension, or upload an image (validated and re-encoded). "Generate PNG" turns an icon into a 128 x 128 PNG in its current color; the PNG and the Remix icon are both kept and "Use PNG" / "Use icon" switches between them. Needs SMCstylus Main Core 1.15.0 or newer.
 
 <a href="media/readme/icons-admin.png"><img src="media/readme/icons-admin.png" alt="The Icons page with the default icon and color of every extension" width="900"></a>
 
-<sub>Icons: the default of each extension, with the icon browser and a color for your own choice.</sub>
+<sub>Icons: the icon visitors see, the Remix icon and color, an optional PNG and one line of actions per extension.</sub>
 
 <a href="media/readme/sections.png"><img src="media/readme/sections.png" alt="Sections with titles per store view" width="900"></a>
 

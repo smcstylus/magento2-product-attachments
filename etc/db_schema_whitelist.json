@@ -130,7 +130,8 @@
             "path": true,
             "remix": true,
             "color": true,
-            "svg": true
+            "svg": true,
+            "use_image": true
         },
         "constraint": {
             "PRIMARY": true,

@@ -42,12 +42,39 @@ class IconRenderer
         $ext = strtolower($ext);
         $hidden = $ext === IconDefaults::LINK ? '' : '<span class="smcatt-sr">' . htmlspecialchars($ext, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</span>';
         $row = $this->icons->getRows()[$ext] ?? null;
-        if ($row !== null && $row['path'] !== null) {
-            $base = rtrim($this->storeManager->getStore()->getBaseUrl(UrlInterface::URL_TYPE_MEDIA), '/') . '/';
-            $url = htmlspecialchars($base . $row['path'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-
-            return '<img class="smcatt-icon-img" src="' . $url . '" alt="" width="24" height="24" loading="lazy">' . $hidden;
+        if ($row !== null && $row['path'] !== null && $row['use_image']) {
+            return $this->imageHtml($ext) . $hidden;
         }
+        $parts = $this->remix($ext);
+        if ($parts === null) {
+            return '';
+        }
+
+        return '<span class="smcatt-icon" data-ext="' . htmlspecialchars($ext, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">' . $parts['svg'] . '</span>' . $hidden;
+    }
+
+    /** The stored image of the extension as an img tag, whatever the image setting ('' without one). */
+    public function imageHtml(string $ext): string
+    {
+        $row = $this->icons->getRows()[strtolower($ext)] ?? null;
+        if ($row === null || $row['path'] === null) {
+            return '';
+        }
+        $base = rtrim($this->storeManager->getStore()->getBaseUrl(UrlInterface::URL_TYPE_MEDIA), '/') . '/';
+        $url = htmlspecialchars($base . $row['path'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+
+        return '<img class="smcatt-icon-img" src="' . $url . '" alt="" width="24" height="24" loading="lazy">';
+    }
+
+    /**
+     * The Remix icon of the extension whatever the image setting: the picked one, else the default.
+     *
+     * @return array{name: string, color: string, svg: string}|null svg is the checked markup with the color as its fill
+     */
+    public function remix(string $ext): ?array
+    {
+        $ext = strtolower($ext);
+        $row = $this->icons->getRows()[$ext] ?? null;
         [$name, $color] = IconDefaults::for($ext);
         $svg = null;
         if ($row !== null && $row['remix'] !== null && $row['color'] !== null && $row['svg'] !== null && preg_match(self::SVG, $row['svg'])) {
@@ -56,10 +83,12 @@ class IconRenderer
         }
         $svg ??= $this->remixSvg->get($name);
         if ($svg === null) {
-            return '';
+            return null;
+        }
+        if ($row !== null && $row['remix'] !== null && $svg === $row['svg']) {
+            $name = $row['remix'];
         }
 
-        return '<span class="smcatt-icon" data-ext="' . htmlspecialchars($ext, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">'
-            . str_replace('fill="currentColor"', 'fill="' . $color . '"', $svg) . '</span>' . $hidden;
+        return ['name' => $name, 'color' => $color, 'svg' => str_replace('fill="currentColor"', 'fill="' . $color . '"', $svg)];
     }
 }

@@ -138,6 +138,7 @@
         <column xsi:type="varchar" name="remix" length="64" nullable="true" comment="Remix Icon name"/>
         <column xsi:type="char" name="color" length="7" nullable="true" comment="Icon color #rrggbb"/>
         <column xsi:type="text" name="svg" nullable="true" comment="Sanitized inline SVG of the Remix icon"/>
+        <column xsi:type="smallint" name="use_image" unsigned="true" nullable="false" default="1" comment="1 = the image is shown, 0 = the Remix icon or the default"/>
         <constraint xsi:type="primary" referenceId="PRIMARY">
             <column name="icon_id"/>
         </constraint>

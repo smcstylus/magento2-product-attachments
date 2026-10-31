@@ -18,14 +18,13 @@ $rows = $block->rows();
 $key = $at($block->getFormKey());
 $cur = ['source' => 'default', 'remix' => 'file-3-fill', 'color' => '#6b7280'];
 foreach ($rows as $row) {
-    if ($row['extension'] === $replace) {
-        $cur = $row['source'] === 'image' ? ['source' => 'image', 'remix' => '', 'color' => '#6b7280'] : $row;
-    }
+    // the form opens on what the extension uses now: its Remix choice (picked or the type default) and color
+    $row['extension'] === $replace && $cur = $row;
 }
 $isImage = $cur['source'] === 'image';
 ?>
 <div class="smcatt-form">
-    <form id="smcatt-icon-form" method="post" enctype="multipart/form-data" action="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/save')) ?>">
+    <form id="smcatt-icon-form" method="post" autocomplete="off" enctype="multipart/form-data" action="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/save')) ?>">
         <input type="hidden" name="form_key" value="<?= $key ?>">
         <?php if ($replace !== ''): ?><input type="hidden" name="replace" value="1"><?php endif; ?>
         <fieldset class="admin__fieldset">
@@ -65,7 +64,7 @@ $isImage = $cur['source'] === 'image';
                 <label class="admin__field-label" for="smcatt-icon"><span><?= $e(__('Image')) ?></span></label>
                 <div class="admin__field-control">
                     <input type="file" id="smcatt-icon" name="icon" accept="image/png,image/jpeg,image/webp">
-                    <div class="smcatt-hint"><?= $e(__('PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. An uploaded image wins over a Remix icon and over the default.')) ?></div>
+                    <div class="smcatt-hint"><?= $e(__('PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. The image is used instead of the Remix icon until you press Use icon in the list.')) ?></div>
                 </div>
             </div>
         </fieldset>
@@ -75,44 +74,70 @@ $isImage = $cur['source'] === 'image';
         <?php endif; ?>
     </form>
 
-    <table class="data-grid smcatt-products">
+    <table class="data-grid smcatt-products smcatt-icons">
         <thead><tr>
             <th class="data-grid-th"><?= $e(__('Extension')) ?></th>
-            <th class="data-grid-th"><?= $e(__('Preview')) ?></th>
-            <th class="data-grid-th"><?= $e(__('Icon')) ?></th>
-            <th class="data-grid-th"><?= $e(__('Color')) ?></th>
-            <th class="data-grid-th"><?= $e(__('Updated')) ?></th>
+            <th class="data-grid-th"><?= $e(__('On the site')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Remix icon')) ?></th>
+            <th class="data-grid-th"><?= $e(__('PNG')) ?></th>
             <th class="data-grid-th"><?= $e(__('Actions')) ?></th>
         </tr></thead>
         <tbody>
+        <?php
+        // one POST link: a form with a button that looks like a link (writes never go through GET)
+        $post = static function (string $url, array $fields, string $label, string $class = '', string $confirm = '') use ($escaper, $key, $e, $at): string {
+            $inputs = '';
+            foreach ($fields as $n => $v) {
+                $inputs .= '<input type="hidden" name="' . $at($n) . '" value="' . $at($v) . '">';
+            }
+
+            return '<form method="post" class="smcatt-linkform" action="' . $escaper->escapeUrl($url) . '"'
+                . ($confirm !== '' ? ' onsubmit="return confirm(' . $at(json_encode($confirm)) . ');"' : '') . '>'
+                . '<input type="hidden" name="form_key" value="' . $key . '">' . $inputs
+                . '<button type="submit" class="smcatt-link ' . $at($class) . '" data-smcatt-busy="' . $at(__('Working…')) . '">' . $e($label) . '</button></form>';
+        };
+        $choose = $block->getUrl('smcattachments/icon/choose');
+        $delete = $block->getUrl('smcattachments/icon/delete');
+        ?>
         <?php foreach ($rows as $row): ?>
+            <?php $isImage = $row['source'] === 'image'; ?>
             <tr>
-                <td>.<?= $e($row['extension']) ?></td>
-                <td><?= /* IconRenderer markup, the same a visitor gets */ $row['html'] ?></td>
+                <td class="smcatt-ext">.<?= $e($row['extension']) ?></td>
                 <td>
-                    <?php if ($row['source'] === 'image'): ?>
-                        <?= $e(__('Uploaded image')) ?>
-                    <?php else: ?>
+                    <span class="smcatt-site"><?= /* IconRenderer markup, the same a visitor gets */ $row['html'] ?></span>
+                    <span class="smcatt-cap"><?= $e($isImage ? __('PNG') : __('Icon')) ?></span>
+                </td>
+                <td>
+                    <span class="smcatt-remix">
+                        <span class="smcatt-glyph"><?= /* checked Remix SVG with its fill */ $row['svg'] ?></span>
                         <code><?= $e($row['remix']) ?></code>
-                        <?php if ($row['source'] === 'default'): ?><span class="smcatt-muted"><?= $e(__('Default')) ?></span><?php endif; ?>
+                        <span class="smcatt-swatch" style="background:<?= $at($row['color']) ?>"></span><code class="smcatt-hex"><?= $e($row['color']) ?></code>
+                        <?php if ($row['remixDefault']): ?><span class="smcatt-pill"><?= $e(__('Default')) ?></span><?php endif; ?>
+                    </span>
+                </td>
+                <td>
+                    <?php if ($row['hasImage']): ?>
+                        <span class="smcatt-thumb" title="<?= $at($row['updated']) ?>"><?= /* IconRenderer img tag, escaped URL */ $row['imageHtml'] ?></span>
+                    <?php else: ?>
+                        <span class="smcatt-none">&mdash;</span>
                     <?php endif; ?>
                 </td>
                 <td>
-                    <?php if ($row['color'] !== ''): ?>
-                        <span class="smcatt-swatch" style="background:<?= $at($row['color']) ?>"></span> <code><?= $e($row['color']) ?></code>
-                    <?php endif; ?>
-                </td>
-                <td><?= $e($row['updated']) ?></td>
-                <td>
-                    <a href="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/index', ['ext' => $row['extension']])) ?>"><?= $e(__('Change')) ?></a>
-                    <?php if ($row['custom']): ?>
-                        <form method="post" class="smcatt-inline" action="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/delete')) ?>"
-                              onsubmit="return confirm(<?= $at(json_encode((string)__('Back to the default icon?'))) ?>);">
-                            <input type="hidden" name="form_key" value="<?= $key ?>">
-                            <input type="hidden" name="extension" value="<?= $at($row['extension']) ?>">
-                            <button type="submit" class="action-default"><span><?= $e(__('Reset to default')) ?></span></button>
-                        </form>
-                    <?php endif; ?>
+                    <span class="smcatt-acts" aria-live="polite">
+                        <a href="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/index', ['ext' => $row['extension']])) ?>"><?= $e(__('Change')) ?></a>
+                        <?php if (!$row['hasImage']): ?>
+                            <button type="button" class="smcatt-link" data-smcatt-generate data-smcatt-busy="<?= $at(__('Generating…')) ?>" data-extension="<?= $at($row['extension']) ?>"
+                                    data-remix="<?= $at($row['remix']) ?>" data-color="<?= $at($row['color']) ?>" data-svg="<?= $at($row['svg']) ?>"><?= $e(__('Generate PNG')) ?></button>
+                        <?php else: ?>
+                            <?= /* escaped in $post */ $isImage
+                                ? $post($choose, ['extension' => $row['extension'], 'mode' => 'icon'], (string)__('Use icon'))
+                                : $post($choose, ['extension' => $row['extension'], 'mode' => 'image'], (string)__('Use PNG')) ?>
+                            <?= $post($delete, ['extension' => $row['extension'], 'png' => '1'], (string)__('Delete PNG'), 'smcatt-danger', (string)__('Delete the PNG? The Remix icon is used again.')) ?>
+                        <?php endif; ?>
+                        <?php if ($row['custom']): ?>
+                            <?= $post($delete, ['extension' => $row['extension']], (string)__('Reset'), 'smcatt-danger', (string)__('Back to the default icon?')) ?>
+                        <?php endif; ?>
+                    </span>
                 </td>
             </tr>
         <?php endforeach; ?>
