@@ -1,0 +1,559 @@
+SMCstylus Product Attachments - Help,SMCstylus Product Attachments - Aide
+SMCstylus Product Attachments - About,SMCstylus Product Attachments - À propos
+SMCstylus Modules,Modules SMCstylus
+Product Attachments,Pièces jointes produit
+View and Edit Files,Voir et modifier les fichiers
+Delete Files and Mass Actions,Supprimer des fichiers et actions de masse
+Sections,Sections
+Icons,Icônes
+Import and Export,Import et export
+Automatic Rules,Règles automatiques
+Download Analytics,Statistiques de téléchargement
+Configuration,Configuration
+About Page,Page À propos
+Files,Fichiers
+Rules,Règles
+Import / Export,Import / Export
+Analytics,Statistiques
+Settings,Paramètres
+Help,Aide
+About,À propos
+General,Général
+Enable Attachments,Activer les pièces jointes
+Off hides the tab on product pages and answers 404 for every download.,Désactivé : masque l'onglet sur les pages produit et répond 404 à tout téléchargement.
+Default Mode,Mode par défaut
+How a new file opens: saved to disk or shown in the browser. Each file can override it.,Comment s'ouvre un nouveau fichier : enregistré sur le disque ou affiché dans le navigateur. Chaque fichier peut le modifier.
+Product Page Tab,Onglet de la page produit
+Customer Groups That See the Tab,Groupes de clients qui voient l'onglet
+Nothing selected means all groups.,Aucune sélection : tous les groupes.
+Tab Title,Titre de l'onglet
+The default title is translated for each store view language. Ignored when the theme's tab manager controls product tabs.,Le titre par défaut est traduit dans la langue de chaque vue magasin. Ignoré lorsque le gestionnaire d'onglets du thème contrôle les onglets produit.
+Tab Position,Position de l'onglet
+Show File Icon,Afficher l'icône du fichier
+Show File Size,Afficher la taille du fichier
+Uploads,Téléversements
+Allowed Extensions,Extensions autorisées
+"Comma separated. The file type is also checked from the content, so a renamed file is refused.",Séparées par des virgules. Le type du fichier est aussi vérifié d'après le contenu : un fichier renommé est refusé.
+Maximum File Size (MB),Taille maximale du fichier (Mo)
+The PHP and web server upload limits still apply.,Les limites de téléversement de PHP et du serveur web s'appliquent toujours.
+Orders and Emails,Commandes et e-mails
+Show on the Order Page,Afficher sur la page de commande
+Show in Order Emails,Afficher dans les e-mails de commande
+"Links only, no files are attached.","Liens uniquement, aucun fichier n'est joint."
+Keep Raw Downloads (months),Conserver les téléchargements bruts (mois)
+Daily totals are kept forever. 0 keeps the raw rows forever too.,Les totaux quotidiens sont conservés indéfiniment. 0 conserve aussi indéfiniment les lignes brutes.
+Count Robots,Compter les robots
+Off leaves search engines and other robots out of the statistics.,Désactivé : les moteurs de recherche et autres robots sont exclus des statistiques.
+Download Limit,Limite de téléchargements
+"Only for logged-in customers, per customer and file. Visitors are never limited.","Uniquement pour les clients connectés, par client et par fichier. Les visiteurs ne sont jamais limités."
+Limit Downloads,Limiter les téléchargements
+Downloads Allowed,Téléchargements autorisés
+0 means no limit.,0 signifie aucune limite.
+Period (days),Période (jours)
+Download,Téléchargement
+Preview in the browser,Aperçu dans le navigateur
+After the description,Après la description
+Last tab,Dernier onglet
+Documents,Documents
+1. Overview,1. Présentation
+Permission,Autorisation
+Allows,Permet
+The settings page.,La page des paramètres.
+What it does,Ce que ça fait
+Datasheets on the product page,Fiches techniques sur la page produit
+"Shows the PDF datasheets and other documents of a product in a tab, with a label, icon and size for each store view.","Affiche les fiches techniques PDF et autres documents d'un produit dans un onglet, avec libellé, icône et taille pour chaque vue magasin."
+Secure downloads,Téléchargements sécurisés
+"Files are kept outside the public folder and served only through a private link that checks the store view, the customer group and the file type.","Les fichiers sont conservés hors du dossier public et servis uniquement par un lien privé qui vérifie la vue magasin, le groupe de clients et le type de fichier."
+Download statistics,Statistiques de téléchargement
+"Counts the downloads per file, product and store view, without storing any IP address.","Compte les téléchargements par fichier, produit et vue magasin, sans stocker d'adresse IP."
+Attachment %1 does not exist.,La pièce jointe %1 n'existe pas.
+Attachment storage is not writable.,Le stockage des pièces jointes n'est pas accessible en écriture.
+Could not generate a unique attachment token.,Impossible de générer un jeton unique pour la pièce jointe.
+Invalid attachment file extension.,Extension de fichier de pièce jointe invalide.
+Invalid attachment mode.,Mode de pièce jointe invalide.
+Invalid attachment token.,Jeton de pièce jointe invalide.
+Invalid attachment type.,Type de pièce jointe invalide.
+Invalid link address.,Adresse de lien invalide.
+The attachment file already exists.,Le fichier de la pièce jointe existe déjà.
+The attachment file is missing.,Le fichier de la pièce jointe est introuvable.
+The attachment source file cannot be read.,Le fichier source de la pièce jointe est illisible.
+The path is outside the attachment storage.,Le chemin est en dehors du stockage des pièces jointes.
+This attachment has no stored file.,Cette pièce jointe n'a pas de fichier stocké.
+"The token, extension and type of an attachment cannot be changed.","Le jeton, l'extension et le type d'une pièce jointe ne peuvent pas être modifiés."
+The file name contains a forbidden part (.%1).,Le nom du fichier contient une partie interdite (.%1).
+"The file type "".%1"" is not allowed.",Le type de fichier « .%1 » n'est pas autorisé.
+The file is missing or empty.,Le fichier est manquant ou vide.
+The file is larger than %1 MB.,Le fichier dépasse %1 Mo.
+The file content does not match its extension.,Le contenu du fichier ne correspond pas à son extension.
+The file contains active content (script or markup).,Le fichier contient du contenu actif (script ou balisage).
+The upload failed.,Le téléversement a échoué.
+The file name contains invalid characters.,Le nom du fichier contient des caractères non valides.
+The file is larger than the server upload limit.,Le fichier dépasse la limite d'envoi du serveur.
+No file was selected.,Aucun fichier n'a été sélectionné.
+Nothing selected.,Aucune sélection.
+Assign files to products,Associer des fichiers à des produits
+%1 file(s) assigned to %2 product(s).,%1 fichier(s) associé(s) à %2 produit(s).
+These SKUs do not exist and were skipped: %1,Ces SKU n'existent pas et ont été ignorés : %1
+No SKU was given.,Aucun SKU n'a été indiqué.
+%1 file(s) deleted.,%1 fichier(s) supprimé(s).
+Nothing deleted.,Rien n'a été supprimé.
+The file was deleted.,Le fichier a été supprimé.
+%1 file(s) deactivated.,%1 fichier(s) désactivé(s).
+The file was saved.,Le fichier a été enregistré.
+Product Attachments - Files,Pièces jointes produit - Fichiers
+%1 file(s) activated.,%1 fichier(s) activé(s).
+New file,Nouveau fichier
+Activate,Activer
+Deactivate,Désactiver
+Assign to products by SKU,Associer à des produits par SKU
+Delete,Supprimer
+Delete files,Supprimer des fichiers
+Delete the selected files and their stored copies? Product pages will stop showing them.,Supprimer les fichiers sélectionnés et leurs copies stockées ? Les pages produit ne les afficheront plus.
+Code,Code
+Label,Libellé
+File,Fichier
+Link,Lien
+Type,Type
+Extension,Extension
+Size,Taille
+Products,Produits
+Downloads,Téléchargements
+Active,Actif
+Needs review,À vérifier
+Customer groups,Groupes de clients
+Product SKUs,SKU des produits
+"One SKU per line, or separated by commas","Un SKU par ligne, ou séparés par des virgules"
+%1 file(s) will be added to every product listed. SKUs that do not exist are reported and skipped. Products that already have the file keep their position.,%1 fichier(s) seront ajoutés à chaque produit de la liste. Les SKU inexistants sont signalés et ignorés. Les produits qui ont déjà le fichier gardent leur position.
+Assign,Associer
+Cancel,Annuler
+Back,Retour
+Save,Enregistrer
+Kind,Nature
+Upload a file,Téléverser un fichier
+External link,Lien externe
+Allowed: %1. Maximum %2 MB.,Autorisés : %1. Maximum %2 Mo.
+Current file,Fichier actuel
+Replace file,Remplacer le fichier
+Leave empty to keep the current file. A replaced file gets a new public link; the old link stops working.,Laissez vide pour garder le fichier actuel. Un fichier remplacé reçoit un nouveau lien public ; l'ancien lien cesse de fonctionner.
+Link address,Adresse du lien
+Opens as,S'ouvre en
+Open in the browser,Ouvrir dans le navigateur
+Section,Section
+No section,Aucune section
+Status,Statut
+Needs review (untick when checked),À vérifier (décochez une fois vérifié)
+Who can see it,Qui peut le voir
+Everyone,Tout le monde
+Logged-in customers only,Clients connectés uniquement
+"Nothing selected means everyone, guests included.","Sans sélection, tout le monde le voit, visiteurs non connectés compris."
+Label and visibility per store view,Libellé et visibilité par vue de magasin
+Download name,Nom au téléchargement
+Use default,Utiliser la valeur par défaut
+Visible,Visible
+Yes,Oui
+No,Non
+Find a product,Rechercher un produit
+Type a SKU or a name,Saisissez un SKU ou un nom
+SKU,SKU
+Name,Nom
+Position,Position
+Remove,Retirer
+Or paste SKUs,Ou collez des SKU
+Added when you save. Unknown SKUs are reported and skipped.,Ajoutés à l'enregistrement. Les SKU inconnus sont signalés et ignorés.
+The file could not be saved.,Le fichier n'a pas pu être enregistré.
+The new file must have a new token.,Le nouveau fichier doit avoir un nouveau jeton.
+The uploaded file data is invalid.,Les données du fichier téléversé sont invalides.
+The file could not be replaced. The previous file was kept.,Le fichier n'a pas pu être remplacé. L'ancien fichier a été conservé.
+Add file,Ajouter un fichier
+All store views (default values),Toutes les vues de magasin (valeurs par défaut)
+No product found.,Aucun produit trouvé.
+Delete file,Supprimer le fichier
+Delete this file and its stored copy? Product pages will stop showing it.,Supprimer ce fichier et sa copie stockée ? Les pages produit ne l'afficheront plus.
+Edit,Modifier
+"Delete ""%1"" and its stored file? Product pages will stop showing it.",Supprimer « %1 » et son fichier stocké ? Les pages produit ne l'afficheront plus.
+"The other changes were saved, but the file was not replaced: %1","Les autres modifications ont été enregistrées, mais le fichier n'a pas été remplacé : %1"
+The label can have at most 255 characters.,Le libellé peut contenir au plus 255 caractères.
+The download name can have at most 255 characters.,Le nom de téléchargement peut contenir au plus 255 caractères.
+These product IDs do not exist: %1,Ces identifiants de produit n'existent pas : %1
+Selects the current groups except NOT LOGGED IN.,"Sélectionne les groupes actuels, sauf NOT LOGGED IN."
+Attachments,Pièces jointes
+No files are linked to this product by hand.,Aucun fichier n'est lié manuellement à ce produit.
+Add an existing file: type a label or code,Ajouter un fichier existant : saisissez un libellé ou un code
+No matching files.,Aucun fichier correspondant.
+Upload a new file,Téléverser un nouveau fichier
+Uploading...,Téléversement...
+Added by rules (read-only),Ajoutés par des règles (lecture seule)
+Changes are saved with the product. A newly uploaded file is stored at once and appears in the Files list even if the product is not saved.,Les modifications sont enregistrées avec le produit. Un fichier téléversé est stocké immédiatement et apparaît dans la liste des fichiers même si le produit n'est pas enregistré.
+"The product was saved, but its attachments were not.","Le produit a été enregistré, mais pas ses pièces jointes."
+Ignored when the theme's tab manager controls product tabs.,Ignoré lorsque le gestionnaire d'onglets du thème contrôle les onglets produit.
+The icon was deleted.,L'icône a été supprimée.
+Choose an image to upload.,Choisissez une image à téléverser.
+"An icon for "".%1"" already exists. Use Replace in the list.",Une icône pour « .%1 » existe déjà. Utilisez Remplacer dans la liste.
+"The icon for "".%1"" was saved.",L'icône pour « .%1 » a été enregistrée.
+Product Attachments - Icons,Pièces jointes produit - Icônes
+New image,Nouvelle image
+Image,Image
+"PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. It replaces the colored badge of that extension on the product page; extensions without an icon keep the badge.","PNG, JPG ou WebP, jusqu'à 512 Ko et 512 x 512 pixels. Elle remplace le badge coloré de cette extension sur la fiche produit ; les extensions sans icône gardent le badge."
+Replace icon,Remplacer l'icône
+Add icon,Ajouter une icône
+Preview,Aperçu
+Updated,Mis à jour
+Actions,Actions
+Replace,Remplacer
+Delete this icon? The badge is shown again.,Supprimer cette icône ? Le badge sera de nouveau affiché.
+No icons yet. Every extension shows its colored badge.,Aucune icône pour l'instant. Chaque extension affiche son badge coloré.
+The extension must be 1 to 10 letters or digits.,L'extension doit comporter de 1 à 10 lettres ou chiffres.
+The icon folder is not writable.,Le dossier des icônes n'est pas accessible en écriture.
+The icon could not be stored.,L'icône n'a pas pu être enregistrée.
+The icon is larger than %1 KB.,L'icône dépasse %1 Ko.
+"The icon must be a PNG, JPG or WebP image.","L'icône doit être une image PNG, JPG ou WebP."
+The icon must be at most %1 x %1 pixels.,L'icône ne peut pas dépasser %1 x %1 pixels.
+No icon exists for this extension.,Aucune icône n'existe pour cette extension.
+The icons are being changed by someone else. Try again.,Les icônes sont en cours de modification par quelqu'un d'autre. Réessayez.
+The icon could not be saved. See the log.,L'icône n'a pas pu être enregistrée. Voir le journal.
+The icon could not be deleted. See the log.,L'icône n'a pas pu être supprimée. Voir le journal.
+Import from Amasty,Importer depuis Amasty
+"The import copies the Amasty attachments, their labels, links, icons and download history into this module. Amasty tables and files are only read. It runs from the command line, because it copies many files.","L'import copie les pièces jointes Amasty, leurs libellés, liens, icônes et l'historique des téléchargements dans ce module. Les tables et fichiers Amasty sont seulement lus. Il s'exécute en ligne de commande, car il copie beaucoup de fichiers."
+"Run this command on the server, as the web user:","Exécutez cette commande sur le serveur, en tant qu'utilisateur web :"
+Running it again creates nothing twice. Add --dry-run to only see the report.,"Relancé, il ne crée rien en double. Ajoutez --dry-run pour voir seulement le rapport."
+Dry-run report,Rapport de simulation
+Amasty files: %1,Fichiers Amasty : %1
+Products with attachments: %1,Produits avec pièces jointes : %1
+Download rows: %1,Lignes de téléchargement : %1
+Already imported: %1,Déjà importés : %1
+Run dry-run,Lancer le test à blanc
+The Amasty tables are not there; nothing to import.,Les tables Amasty sont absentes ; rien à importer.
+The section was deleted. Its files are now without a section.,La section a été supprimée. Ses fichiers sont maintenant sans section.
+The section could not be deleted. See the log.,La section n’a pas pu être supprimée. Consultez le journal.
+The section was saved.,La section a été enregistrée.
+The section could not be saved. See the log.,La section n’a pas pu être enregistrée. Consultez le journal.
+Product Attachments - Sections,Product Attachments - Sections
+"Letters a-z, digits, ""_"" and ""-"". Shown when a section has no title.","Lettres a-z, chiffres, « _ » et « - ». Affiché lorsqu’une section n’a pas de titre."
+Sections are shown from the lowest position up; files without a section come first.,Les sections s’affichent de la position la plus basse vers le haut ; les fichiers sans section viennent en premier.
+Title (all store views),Titre (toutes les vues)
+Save section,Enregistrer la section
+Add section,Ajouter une section
+"Delete this section? Its files stay, without a section.","Supprimer cette section ? Ses fichiers restent, sans section."
+No sections yet. Files are listed without headings.,Aucune section pour le moment. Les fichiers sont listés sans titres.
+"The code may only contain a-z, 0-9, ""_"" and ""-"" (up to 64 characters).","Le code ne peut contenir que a-z, 0-9, « _ » et « - » (64 caractères maximum)."
+The default title is required.,Le titre par défaut est obligatoire.
+A section with this code already exists.,Une section avec ce code existe déjà.
+This section no longer exists.,Cette section n’existe plus.
+The rule was deleted. The files it added are removed from those products.,La règle a été supprimée. Les fichiers qu'elle ajoutait sont retirés de ces produits.
+The rule could not be deleted. See the log.,La règle n'a pas pu être supprimée. Voir le journal.
+The rule was saved. It matches %1 product(s).,La règle a été enregistrée. Elle correspond à %1 produit(s).
+The rule could not be saved. See the log.,La règle n'a pas pu être enregistrée. Voir le journal.
+The rule was applied. It matches %1 product(s).,La règle a été appliquée. Elle correspond à %1 produit(s).
+This rule no longer exists.,Cette règle n'existe plus.
+The rule could not be applied. See the log.,La règle n'a pas pu être appliquée. Voir le journal.
+Product Attachments - Rules,Product Attachments - Règles
+Product Attachments - Rule,Product Attachments - Règle
+Choose a file,Choisir un fichier
+The file every matching product gets. A product that already has it linked by hand keeps its own position.,Le fichier que reçoit chaque produit correspondant. Un produit qui l'a déjà lié à la main garde sa position.
+Priority,Priorité
+"Orders the files that rules add on a product page: lowest first, after the files linked by hand.","Ordonne les fichiers ajoutés par les règles sur la page produit : les plus petits d'abord, après les fichiers liés à la main."
+Category means the categories a product is assigned to directly. Attribute values are checked in the default scope.,Catégorie désigne les catégories auxquelles le produit est directement assigné. Les valeurs des attributs sont vérifiées dans la portée par défaut.
+Save and apply,Enregistrer et appliquer
+Add rule,Ajouter une règle
+"A rule adds a file to every product that meets its conditions. It is re-checked when the rule or a product is saved, after imports and mass updates, and every night at 03:30.","Une règle ajoute un fichier à chaque produit qui remplit ses conditions. Elle est revérifiée à l'enregistrement de la règle ou d'un produit, après les imports et les mises à jour en masse, et chaque nuit à 03h30."
+Apply now,Appliquer maintenant
+Delete this rule? The file is removed from the products it added.,Supprimer cette règle ? Le fichier est retiré des produits auxquels elle l'a ajouté.
+No rules yet.,Aucune règle pour l'instant.
+The rule needs a name.,La règle a besoin d'un nom.
+Choose the file this rule adds.,Choisissez le fichier que cette règle ajoute.
+The rule contains a condition this module does not know.,La règle contient une condition que ce module ne connaît pas.
+Add at least one condition: a rule without conditions would match nothing.,Ajoutez au moins une condition : une règle sans condition ne correspondrait à rien.
+Conditions Combination,Combinaison de conditions
+Product Attribute,Attribut du produit
+Attribute Set,Jeu d'attributs
+Category,Catégorie
+Conditions,Conditions
+The rule is nested too deeply.,La règle est imbriquée trop profondément.
+Every condition group needs at least one condition.,Chaque groupe de conditions doit contenir au moins une condition.
+Disabled and not-visible products also match; the file only shows where the product is shown.,Les produits désactivés et non visibles correspondent aussi ; le fichier ne s'affiche que là où le produit est affiché.
+Attachments list,Liste de pièces jointes
+Download files picked by code or section,Fichiers à télécharger choisis par code ou section
+Heading,Titre
+File codes,Codes de fichier
+"Comma separated, shown in this order.","Séparés par des virgules, affichés dans cet ordre."
+Section code,Code de section
+All active files of this section.,Tous les fichiers actifs de cette section.
+The file could not be read.,Le fichier n'a pas pu être lu.
+There is no previewed upload. Upload the file again.,Aucun envoi prévisualisé. Envoyez de nouveau le fichier.
+The upload was discarded. Nothing was changed.,L'envoi a été abandonné. Rien n'a été modifié.
+The import failed. Nothing more was written.,L'import a échoué. Plus rien n'a été écrit.
+The export failed.,L'export a échoué.
+Export CSV,Exporter en CSV
+Export ZIP with files,Exporter en ZIP avec les fichiers
+Create,Créer
+Update,Mettre à jour
+No change,Aucun changement
+Error,Erreur
+Created,Créé
+Result,Résultat
+Changes,Modifications
+Notes,Remarques
+Showing the first %1 of %2 rows (errors first).,Affichage des %1 premières lignes sur %2 (erreurs d'abord).
+CSV and ZIP import and export,Import et export CSV et ZIP
+Import result,Résultat de l'import
+"%1 created, %2 updated, %3 without change, %4 rejected.","%1 créés, %2 mis à jour, %3 sans changement, %4 rejetés."
+Preview of %1,Aperçu de %1
+"%1 to create, %2 to update, %3 without change, %4 with errors. Nothing has been written yet.","%1 à créer, %2 à mettre à jour, %3 sans changement, %4 avec erreurs. Rien n'a encore été écrit."
+Apply import,Appliquer l'import
+Discard,Abandonner
+Rows with errors are skipped; the other rows are applied from the stored upload.,Les lignes en erreur sont ignorées ; les autres sont appliquées depuis l'envoi conservé.
+CSV or ZIP file,Fichier CSV ou ZIP
+"A ZIP holds one CSV at its top level and the files in a files/ folder; the ""file"" column is the path inside files/. A plain CSV can only change existing attachments and add links.",Un ZIP contient un CSV à la racine et les fichiers dans un dossier files/ ; la colonne « file » est le chemin dans files/. Un CSV seul ne peut que modifier des pièces jointes existantes et ajouter des liens.
+Preview import,Prévisualiser l'import
+Export,Export
+"Exports every attachment in the same format the import reads. To export only some, select them in the files grid and use the Export actions.","Exporte toutes les pièces jointes dans le format lu par l'import. Pour n'en exporter que certaines, sélectionnez-les dans la grille des fichiers et utilisez les actions d'export."
+"Columns: file_code, type (file or link), file, url, mode, section (code), active (1 or 0), groups and skus (separated by |, a SKU with a position is SKU#position), label, filename and visible, and the same three with [store_view_code] for a store view. An empty cell in a store column means ""use the default"". Leave a column out to leave that field unchanged.","Colonnes : file_code, type (file ou link), file, url, mode, section (code), active (1 ou 0), groups et skus (séparés par |, un SKU avec position s'écrit SKU#position), label, filename et visible, et les trois mêmes avec [code_vue_magasin] pour une vue. Une cellule vide dans une colonne de vue signifie « utiliser la valeur par défaut ». Omettez une colonne pour laisser le champ inchangé."
+Nothing to export.,Rien à exporter.
+The export folder cannot be created.,Le dossier d'export ne peut pas être créé.
+"No file was uploaded, or the upload failed.","Aucun fichier n'a été envoyé, ou l'envoi a échoué."
+Upload a .csv or a .zip file.,Envoyez un fichier .csv ou .zip.
+The CSV is larger than %1 MB.,Le CSV dépasse %1 Mo.
+The upload could not be stored.,L'envoi n'a pas pu être conservé.
+The previewed upload is gone. Upload the file again.,L'envoi prévisualisé n'existe plus. Envoyez de nouveau le fichier.
+The CSV must be UTF-8.,Le CSV doit être en UTF-8.
+The CSV has more than %1 rows.,Le CSV compte plus de %1 lignes.
+The CSV is empty.,Le CSV est vide.
+Unknown column: %1,Colonne inconnue : %1
+Unknown store view code in column %1,Code de vue magasin inconnu dans la colonne %1
+The CSV needs a file_code column.,Le CSV doit avoir une colonne file_code.
+"file_code is empty or has characters other than letters, digits, ""."", ""_"" and ""-"" (up to 64).","file_code est vide ou contient d'autres caractères que lettres, chiffres, « . », « _ » et « - » (64 au maximum)."
+"type must be ""file"" or ""link"".",type doit être « file » ou « link ».
+The type of an existing attachment cannot change.,Le type d'une pièce jointe existante ne peut pas changer.
+"mode must be ""download"" or ""inline"".",mode doit être « download » ou « inline ».
+active must be 1 or 0.,active doit être 1 ou 0.
+Unknown section: %1,Section inconnue : %1
+Unknown customer group: %1,Groupe de clients inconnu : %1
+Unknown SKU: %1,SKU inconnu : %1
+"visible must be 1, 0 or empty.","visible doit être 1, 0 ou vide."
+url must be an http(s) address.,url doit être une adresse http(s).
+A new file attachment needs a file.,Une nouvelle pièce jointe de type fichier a besoin d'un fichier.
+"A new file needs a ZIP upload (files/ folder), a CSV has no files.",Un nouveau fichier nécessite un envoi ZIP (dossier files/) ; un CSV ne contient pas de fichiers.
+The file path is not allowed.,Le chemin du fichier n'est pas autorisé.
+"File ""%1"" rejected: %2",Fichier « %1 » rejeté : %2
+The row could not be saved.,La ligne n'a pas pu être enregistrée.
+The import folder cannot be created.,Le dossier d'import ne peut pas être créé.
+Invalid import token.,Jeton d'import invalide.
+The ZIP is larger than %1 MB.,Le ZIP dépasse %1 Mo.
+The ZIP file cannot be read.,Le fichier ZIP ne peut pas être lu.
+The ZIP has more than %1 entries.,Le ZIP contient plus de %1 entrées.
+ZIP entry skipped (unsafe path): %1,Entrée ZIP ignorée (chemin non sûr) : %1
+ZIP entry skipped (duplicate name): %1,Entrée ZIP ignorée (nom en double) : %1
+The ZIP must contain exactly one CSV file at its top level.,Le ZIP doit contenir exactement un fichier CSV à la racine.
+"The file ""%1"" is not in the ZIP (under files/).",Le fichier « %1 » n'est pas dans le ZIP (sous files/).
+The ZIP entry cannot be read.,L'entrée ZIP ne peut pas être lue.
+The ZIP entry is too large.,L'entrée ZIP est trop volumineuse.
+Enable cookies to download this file.,Activez les cookies pour télécharger ce fichier.
+Too many downloads at once. Try again in a few seconds.,Trop de téléchargements simultanés. Réessayez dans quelques secondes.
+The file could not be opened.,Le fichier n'a pas pu être ouvert.
+Open the file,Ouvrir le fichier
+Public link,Lien public
+Download Protection,Protection des téléchargements
+Keeps robots and download tools from hammering the server. Administrators opening a file from the admin are never limited or counted.,Empêche les robots et les outils de téléchargement de surcharger le serveur. Les administrateurs qui ouvrent un fichier depuis l'administration ne sont jamais limités ni comptés.
+Simultaneous Downloads per Visitor,Téléchargements simultanés par visiteur
+"How many files one visitor can download at the same moment (a logged-in customer, or a guest's browser). Further downloads are refused with ""Too many downloads at once"" until one finishes. 0 means no limit.",Combien de fichiers un visiteur peut télécharger en même temps (un client connecté ou le navigateur d'un invité). Les téléchargements suivants sont refusés avec « Trop de téléchargements simultanés » jusqu'à ce que l'un se termine. 0 signifie aucune limite.
+Simultaneous Downloads per Network,Téléchargements simultanés par réseau
+"The same, for everyone behind one internet address (also catches clients that refuse cookies). Verified robots are limited by this too. The address is hashed and never stored. 0 means no limit.","Pareil, pour tous ceux derrière une même adresse internet (attrape aussi les clients qui refusent les cookies). Les robots vérifiés sont aussi limités par ceci. L'adresse est hachée et jamais stockée. 0 signifie aucune limite."
+Require Cookies to Download,Cookies obligatoires pour télécharger
+"Yes: a visitor whose browser refuses cookies gets ""Enable cookies to download this file"" instead of the file. The cookie (smcatt_dev) is a random code that lasts until the browser closes and is linked to nothing. Links to other websites are not affected.",Oui : un visiteur dont le navigateur refuse les cookies reçoit « Activez les cookies pour télécharger ce fichier » au lieu du fichier. Le cookie (smcatt_dev) est un code aléatoire qui dure jusqu'à la fermeture du navigateur et n'est lié à rien. Les liens vers d'autres sites ne sont pas concernés.
+Let Verified Indexing Robots Download Without Cookies,Laisser les robots d'indexation vérifiés télécharger sans cookies
+Yes keeps your files searchable. A robot is accepted only when its user-agent matches a row below AND its address is proven (see the table).,Oui garde vos fichiers référençables. Un robot n'est accepté que si son user-agent correspond à une ligne ci-dessous ET si son adresse est prouvée (voir le tableau).
+Indexing Robots,Robots d'indexation
+"<b>User-agent contains</b>: text found in the robot's name (case-insensitive; several separated by commas). <b>Host ends in</b>: domains its address must resolve to (reverse DNS, confirmed by a forward lookup), separated by commas. <b>IP ranges</b>: addresses or CIDR ranges (IPv4 / IPv6) separated by commas. <b>Official IP list URL</b>: an https address of the list the robot's operator publishes (JSON); it is downloaded every day and a failed download keeps the previous list. A robot is verified when the user-agent matches AND the address is proven by any of the three. An active row needs at least one. Rows marked inactive are kept as a reminder: their operator publishes nothing that can be checked.","<b>User-agent contains</b> : texte présent dans le nom du robot (insensible à la casse ; plusieurs séparés par des virgules). <b>Host ends in</b> : domaines vers lesquels son adresse doit se résoudre (DNS inverse, confirmé par une recherche directe), séparés par des virgules. <b>IP ranges</b> : adresses ou plages CIDR (IPv4 / IPv6) séparées par des virgules. <b>Official IP list URL</b> : adresse https de la liste publiée par l'opérateur du robot (JSON) ; elle est téléchargée chaque jour et un téléchargement raté conserve la liste précédente. Un robot est vérifié quand le user-agent correspond ET que l'adresse est prouvée par l'un des trois. Une ligne active en demande au moins un. Les lignes inactives sont gardées comme rappel : leur opérateur ne publie rien de vérifiable."
+Robots: every row needs a name.,Robots : chaque ligne doit avoir un nom.
+"Robots, ""%1"": the user-agent text is required (at least 3 characters per word, no spaces; separate several with commas).","Robots, « %1 » : le texte du user-agent est obligatoire (au moins 3 caractères par mot, sans espaces ; plusieurs séparés par des virgules)."
+"Robots, ""%1"": ""%2"" is not a valid domain.","Robots, « %1 » : « %2 » n'est pas un domaine valide."
+"Robots, ""%1"": ""%2"" is not a valid IP range.","Robots, « %1 » : « %2 » n'est pas une plage IP valide."
+"Robots, ""%1"": the IP list address must be a valid https:// URL.","Robots, « %1 » : l'adresse de la liste d'IP doit être une URL https:// valide."
+"Robots, ""%1"": an active row needs a domain, an IP range or an IP list address, otherwise anyone could pretend to be this robot.","Robots, « %1 » : une ligne active doit avoir un domaine, une plage IP ou une adresse de liste d'IP, sinon n'importe qui pourrait se faire passer pour ce robot."
+User-agent contains,User-agent contient
+Host ends in,Hôte se termine par
+IP ranges,Plages IP
+Official IP list URL,URL de la liste officielle d'IP
+Add robot,Ajouter un robot
+Record,Enregistrement
+"Record numbers count the CSV records, the header being record 1; a cell with line breaks is still one record.","Les numéros comptent les enregistrements du CSV, l'en-tête étant l'enregistrement 1 ; une cellule contenant des sauts de ligne reste un seul enregistrement."
+The same file_code appears again (first in record %1).,Le même file_code apparaît de nouveau (première fois dans l'enregistrement %1).
+A CSV record has more than %1 columns or is longer than %2 KB.,Un enregistrement du CSV a plus de %1 colonnes ou dépasse %2 Ko.
+The product links of this attachment were left unchanged because of the unknown SKU(s).,Les liens produits de cette pièce jointe n'ont pas été modifiés à cause du ou des SKU inconnus.
+The ZIP is refused: an entry is compressed more than %1 times.,Le ZIP est refusé : une entrée est compressée plus de %1 fois.
+The ZIP expands to more than %1 MB.,Le ZIP se décompresse à plus de %1 Mo.
+The ZIP entry cannot be written (disk full?).,L'entrée du ZIP ne peut pas être écrite (disque plein ?).
+The ZIP entry is damaged (shorter than its header says).,L'entrée du ZIP est endommagée (plus courte que son en-tête ne l'indique).
+The export ZIP cannot be created.,Le ZIP d'export ne peut pas être créé.
+The export file cannot be created.,Le fichier d'export ne peut pas être créé.
+The ZIP has two entries with the same name.,Le ZIP contient deux entrées de même nom.
+Simultaneous downloads must be a whole number from 0 to 50.,Les téléchargements simultanés doivent être un nombre entier de 0 à 50.
+"Robots, ""%1"": ""%2"" is too wide (at least /8 for IPv4, /16 for IPv6).","Robots, « %1 » : « %2 » est trop large (au moins /8 pour IPv4, /16 pour IPv6)."
+Attachments Analytics,Statistiques des pièces jointes
+Last 7 days,7 derniers jours
+Last 30 days,30 derniers jours
+Last 90 days,90 derniers jours
+This year,Cette année
+All time,Depuis le début
+Custom range,Période personnalisée
+Period,Période
+From,Du
+To,Au
+Store view,Vue boutique
+All store views,Toutes les vues boutique
+Customer group,Groupe de clients
+All groups,Tous les groupes
+Chart by,Graphique par
+Automatic,Automatique
+Day,Jour
+Week,Semaine
+Month,Mois
+day,jour
+week,semaine
+month,mois
+Include robots,Inclure les robots
+Show,Afficher
+Period %1 to %2. Days are UTC calendar days. Downloads by administrators are never counted.,Période du %1 au %2. Les jours sont des jours calendaires UTC. Les téléchargements des administrateurs ne sont jamais comptés.
+Total downloads,Total des téléchargements
+Files downloaded,Fichiers téléchargés
+Unknown,Inconnu
+Top store view,Vue boutique principale
+Downloads per %1,Téléchargements par %1
+No downloads in this period.,Aucun téléchargement sur cette période.
+Show the data as a table,Afficher les données sous forme de tableau
+Top files,Fichiers les plus téléchargés
+Top products,Produits les plus téléchargés
+Product,Produit
+By store view,Par vue boutique
+By customer group,Par groupe de clients
+%1 downloads from %2 to %3. The same numbers are in the table below the chart.,%1 téléchargements du %2 au %3. Les mêmes chiffres figurent dans le tableau sous le graphique.
+Product Attachments - Import / Export,Pièces jointes produit - Import / Export
+"Product Attachments puts documents (datasheets, manuals, certificates, images) on product pages. Every file is kept outside the public folder and is downloaded only through a private link of the form `/smcfile/get/<token>/<file name>`; nobody can guess or list these links.","Product Attachments place des documents (fiches techniques, notices, certificats, images) sur les pages produit. Chaque fichier est conservé hors du dossier public et ne se télécharge que par un lien privé de la forme `/smcfile/get/<token>/<nom du fichier>` ; ces liens ne peuvent être ni devinés ni listés."
+"The menu is Catalog > Product Attachments (SMCstylus Modules): Files, Sections, Icons, Rules, Import / Export, Analytics, Settings, Help and About. Analytics is also under Reports > Products. Each screen is explained below.","Le menu est Catalogue > Product Attachments (Modules SMCstylus) : Fichiers, Sections, Icônes, Règles, Import / Export, Statistiques, Paramètres, Aide et À propos. Les statistiques sont aussi sous Rapports > Produits. Chaque écran est expliqué ci-dessous."
+"A file is stored once and can be shown on many products. The list shows the code, the label, the type, the size, how many products use it, how many times it was downloaded, who sees it and whether it is active. Search, filters and the mass actions Activate, Deactivate, Assign to products by SKU, Delete, Export CSV and Export ZIP work on the selected rows, or on every row that matches the search when you choose Select All.","Un fichier est stocké une seule fois et peut apparaître sur plusieurs produits. La liste indique le code, le libellé, le type, la taille, le nombre de produits qui l'utilisent, le nombre de téléchargements, qui le voit et s'il est actif. La recherche, les filtres et les actions de masse Activer, Désactiver, Affecter aux produits par SKU, Supprimer, Export CSV et Export ZIP s'appliquent aux lignes cochées ou, avec Tout sélectionner, à toutes les lignes qui correspondent à la recherche."
+Adding and editing a file,Ajouter et modifier un fichier
+"Add file: upload a file from your computer, or enter an external link (a web address). A link is not stored here; the visitor is sent to it after the same checks as a file, and it counts as a download.","Ajouter un fichier : téléversez un fichier depuis votre ordinateur, ou saisissez un lien externe (une adresse web). Un lien n'est pas stocké ici ; le visiteur y est envoyé après les mêmes contrôles qu'un fichier et il compte comme un téléchargement."
+"Code: a short unique name (the same code is used by the CSV, the widget and the rules). Label: the name visitors see. File name: the name the browser saves it under; empty uses the label.","Code : un nom court et unique (le même code sert au CSV, au widget et aux règles). Libellé : le nom que voient les visiteurs. Nom de fichier : le nom sous lequel le navigateur l'enregistre ; vide, le libellé est utilisé."
+"Mode: Download saves the file; Preview in the browser opens it in the tab, but only for PDF, PNG, JPEG and WebP (every other type is always downloaded).","Mode : Téléchargement enregistre le fichier ; Aperçu dans le navigateur l'ouvre dans l'onglet, mais seulement pour PDF, PNG, JPEG et WebP (tout autre type est toujours téléchargé)."
+Section: where the file is listed on the product page (see Sections). Active: an inactive file is hidden and its link answers 404. Needs review: set by the Amasty import for files that need a human look; untick it when you have checked the file.,Section : où le fichier est listé sur la page produit (voir Sections). Actif : un fichier inactif est masqué et son lien répond 404. À vérifier : coché par l'import Amasty pour les fichiers qui demandent un contrôle humain ; décochez après vérification.
+"Replace file: upload a new version. The file gets a new private link and the old link stops working; the label, products and statistics stay.","Remplacer le fichier : téléversez une nouvelle version. Le fichier reçoit un nouveau lien privé et l'ancien cesse de fonctionner ; le libellé, les produits et les statistiques restent."
+"Customer groups: who may see and download it (Everyone, Logged-in customers only, or chosen groups).","Groupes de clients : qui peut le voir et le télécharger (Tout le monde, Clients connectés uniquement, ou des groupes choisis)."
+"Per store view: label, file name and Visible, each with Use default. Untick Use default to give one store view its own text (for example the German label) or to hide the file there.","Par vue magasin : libellé, nom de fichier et Visible, chacun avec Utiliser la valeur par défaut. Décochez Utiliser la valeur par défaut pour donner à une vue son propre texte (par exemple le libellé allemand) ou pour y masquer le fichier."
+"Products: search by SKU or name and add them, set the order with the position number, or paste a list of SKUs. The ""Open the file"" link on an existing file shows it as an administrator (it is not counted and not limited); the public link is shown as text.","Produits : cherchez par SKU ou par nom et ajoutez-les, réglez l'ordre avec le numéro de position, ou collez une liste de SKU. Le lien « Ouvrir le fichier » d'un fichier existant l'affiche en tant qu'administrateur (il n'est ni compté ni limité) ; le lien public est affiché en texte."
+Deleting a file removes it from the server and from every product. This cannot be undone; use Deactivate to hide a file for a while.,Supprimer un fichier le retire du serveur et de tous les produits. Ce n'est pas annulable ; utilisez Désactiver pour masquer un fichier un moment.
+2. Files: the list and the form,2. Fichiers : la liste et le formulaire
+"Only these file types can be uploaded by default: pdf, doc, docx, xls, xlsx, ppt, pptx, odt, ods, txt, csv, jpg, jpeg, png, webp and zip. The default maximum size is 50 MB per file.","Par défaut, seuls ces types de fichiers peuvent être téléversés : pdf, doc, docx, xls, xlsx, ppt, pptx, odt, ods, txt, csv, jpg, jpeg, png, webp et zip. La taille maximale par défaut est de 50 Mo par fichier."
+"The content is checked, not only the name. A file called report.pdf must really be a PDF; Office files must be real Office or OpenDocument files; images must really be that image type; txt and csv files must be plain text without scripts. A renamed file is refused with the reason shown on the form.","Le contenu est vérifié, pas seulement le nom. Un fichier nommé rapport.pdf doit vraiment être un PDF ; les fichiers Office doivent être de vrais fichiers Office ou OpenDocument ; les images doivent vraiment être de ce type ; les fichiers txt et csv doivent être du texte brut sans script. Un fichier renommé est refusé et la raison s'affiche dans le formulaire."
+Always refused,Toujours refusés
+"Names with a double extension such as x.php.pdf: any part of the name that is php, phtml, phar, html, htm, js, svg, shtml, cgi, pl, py, sh or exe makes the file refused, whatever the last extension is.","Les noms à double extension comme x.php.pdf : toute partie du nom qui vaut php, phtml, phar, html, htm, js, svg, shtml, cgi, pl, py, sh ou exe fait refuser le fichier, quelle que soit la dernière extension."
+"SVG, HTML and PHP files, always, even if their type is added to the list.","Les fichiers SVG, HTML et PHP, toujours, même si leur type est ajouté à la liste."
+"A file whose content does not match its extension, an empty file, a file above the maximum size, and a txt or csv file that contains script, PHP or HTML tags.","Un fichier dont le contenu ne correspond pas à son extension, un fichier vide, un fichier au-delà de la taille maximale, et un fichier txt ou csv contenant des scripts, du PHP ou des balises HTML."
+"To change the list or the size, go to Stores > Configuration > SMCstylus > Product Attachments > Uploads (Allowed Extensions, Maximum File Size). You can remove types from the list at any time. A type can be added only if the module knows how to check its content; any other type, for example mp4 or rtf, is refused even when it is in the list (it fails closed). The PHP and web server upload limits still apply on top of the maximum size.","Pour changer la liste ou la taille : Stores > Configuration > SMCstylus > Product Attachments > Uploads (Extensions autorisées, Taille maximale du fichier). Vous pouvez retirer des types de la liste à tout moment. Un type ne peut être ajouté que si le module sait vérifier son contenu ; tout autre type, par exemple mp4 ou rtf, est refusé même s'il figure dans la liste (échec par sécurité). Les limites de téléversement de PHP et du serveur web s'appliquent en plus de la taille maximale."
+3. Allowed files,3. Fichiers autorisés
+"The product edit page has an Attachments section (for administrators who may edit files). It lists the files of the product with their position, lets you remove one, add an existing file by searching it, or upload a new one. Changes are saved with the product. A file uploaded here exists at once as an active file even if you leave the product without saving; it is then simply not linked to any product.","La page d'édition du produit a une section Attachments (pour les administrateurs autorisés à modifier les fichiers). Elle liste les fichiers du produit avec leur position, permet d'en retirer un, d'en ajouter un existant par recherche ou d'en téléverser un nouveau. Les changements sont enregistrés avec le produit. Un fichier téléversé ici existe aussitôt comme fichier actif même si vous quittez le produit sans enregistrer ; il n'est alors lié à aucun produit."
+The product grid has an Attachments column with the number of distinct active files of each product (hand-made and from rules). Duplicating a product copies its hand-made file links.,La grille des produits a une colonne Attachments avec le nombre de fichiers actifs distincts de chaque produit (manuels et issus de règles). Dupliquer un produit copie ses liens manuels vers les fichiers.
+4. On the product: the Attachments section,4. Sur le produit : la section Attachments
+"Sections group the files in the tab, for example Manuals and Certificates. A section has a code, a position and a title for each store view (Use default keeps the default title). Files without a section are listed first, then the sections by position. Deleting a section keeps its files; they simply become unsectioned.","Les sections regroupent les fichiers dans l'onglet, par exemple Notices et Certificats. Une section a un code, une position et un titre pour chaque vue magasin (Utiliser la valeur par défaut garde le titre par défaut). Les fichiers sans section sont listés en premier, puis les sections par position. Supprimer une section conserve ses fichiers ; ils n'ont simplement plus de section."
+5. Sections,5. Sections
+"An icon is the small image shown before a file in the tab, one per extension (for example pdf). Without an icon the tab shows a coloured badge with the extension. Upload a PNG, JPEG or WebP up to 512 KB and 512 x 512 pixels; SVG and GIF are refused. The image is re-encoded on the server. Replace or delete an icon from the table. The setting Show File Icon turns icons off.","Une icône est la petite image affichée devant un fichier dans l'onglet, une par extension (par exemple pdf). Sans icône, l'onglet affiche un badge coloré avec l'extension. Téléversez un PNG, JPEG ou WebP jusqu'à 512 Ko et 512 x 512 pixels ; SVG et GIF sont refusés. L'image est ré-encodée sur le serveur. Remplacez ou supprimez une icône depuis le tableau. Le paramètre Afficher l'icône du fichier désactive les icônes."
+6. Icons,6. Icônes
+"A rule adds one file to every product that matches its conditions, so you do not link the same datasheet by hand to hundreds of products. Build the conditions like a catalog price rule: any product attribute, attribute set, product type, SKU or category. A rule needs a name, a file, a priority (the lower number is listed first) and at least one condition; a rule without conditions is refused, it never means every product.","Une règle ajoute un fichier à chaque produit qui remplit ses conditions, pour ne pas lier à la main la même fiche à des centaines de produits. Les conditions se construisent comme une règle de prix catalogue : tout attribut produit, jeu d'attributs, type de produit, SKU ou catégorie. Une règle exige un nom, un fichier, une priorité (le nombre le plus petit est listé en premier) et au moins une condition ; une règle sans condition est refusée, elle ne signifie jamais tous les produits."
+Category means the categories the product is directly assigned to; products of subcategories do not match unless they are also assigned to the category itself. Attribute values are read on the default scope.,Catégorie signifie les catégories auxquelles le produit est directement affecté ; les produits des sous-catégories ne correspondent que s'ils sont aussi affectés à la catégorie elle-même. Les valeurs d'attributs sont lues sur la portée par défaut.
+"Disabled products match too, so the file is already there when the product is switched on.","Les produits désactivés correspondent aussi, le fichier est donc déjà là quand le produit est activé."
+"A file linked by hand to a product always wins over a rule for the same file, including its position. A rule-linked file is not copied when a product is duplicated; rules decide again when the copy is saved.","Un fichier lié à la main à un produit l'emporte toujours sur une règle pour le même fichier, position comprise. Un fichier lié par règle n'est pas copié à la duplication d'un produit ; les règles décident à nouveau à l'enregistrement de la copie."
+"Matches are kept up to date when a rule is saved or applied, when a product is saved, changed in bulk or imported, and by a nightly rebuild at 03:30. Apply now on the rules list recalculates one rule at once.","Les correspondances sont tenues à jour à l'enregistrement ou à l'application d'une règle, à l'enregistrement, la modification en masse ou l'import d'un produit, et par une reconstruction nocturne à 03h30. Appliquer maintenant dans la liste des règles recalcule une règle aussitôt."
+7. Automatic rules,7. Règles automatiques
+"Use it to create or change many files in a spreadsheet. Export first (all files from the Import / Export page, or the selected rows of the Files list, as CSV or as ZIP with the files), edit the CSV, then upload it. Files are matched by the `file_code` column: an existing code is updated, a new code is created.","Servez-vous-en pour créer ou modifier beaucoup de fichiers dans un tableur. Exportez d'abord (tous les fichiers depuis la page Import / Export, ou les lignes cochées de la liste Fichiers, en CSV ou en ZIP avec les fichiers), modifiez le CSV, puis téléversez-le. Les fichiers sont associés par la colonne `file_code` : un code existant est mis à jour, un nouveau code est créé."
+Column,Colonne
+Meaning,Signification
+file_code,file_code
+Unique code of the file (required).,Code unique du fichier (obligatoire).
+"type, file, url","type, file, url"
+file or link; the file name inside the ZIP (`files/...`); the web address of a link. The type of an existing file cannot change.,file ou link ; le nom du fichier dans le ZIP (`files/...`) ; l'adresse web d'un lien. Le type d'un fichier existant ne peut pas changer.
+"mode, section, active","mode, section, active"
+download or inline; a section code; 1 or 0.,download ou inline ; un code de section ; 1 ou 0.
+"groups, skus","groups, skus"
+"Customer group codes and product SKUs, separated by `|`; a SKU can carry its position as `SKU#3`.","Codes de groupes de clients et SKU de produits, séparés par `|` ; un SKU peut porter sa position, `SKU#3`."
+"label, filename, visible","label, filename, visible"
+"Default values; add a store view code in brackets for a store view value, for example `label[de]`. An empty store cell means Use default.","Valeurs par défaut ; ajoutez le code de la vue entre crochets pour une valeur par vue, par exemple `label[de]`. Une cellule vide pour une vue signifie Utiliser la valeur par défaut."
+A column you leave out changes nothing; a column that is present with an empty cell clears that value.,Une colonne omise ne change rien ; une colonne présente avec une cellule vide efface cette valeur.
+"Upload the CSV, or a ZIP that holds one CSV and a `files/` folder. You always get a preview first: each row is shown as Create, Update, No change or Error, with the reasons. Nothing is written until you press Apply; Discard throws the upload away. A bad row is rejected on its own, the others still apply.","Téléversez le CSV, ou un ZIP contenant un CSV et un dossier `files/`. Un aperçu s'affiche toujours d'abord : chaque ligne est montrée comme Création, Mise à jour, Aucun changement ou Erreur, avec les raisons. Rien n'est écrit tant que vous n'appuyez pas sur Appliquer ; Annuler jette le téléversement. Une ligne erronée est rejetée seule, les autres s'appliquent."
+"An unknown SKU is a warning, not an error: the other SKUs of the row are applied. On an existing file, an unknown SKU leaves that file's product links unchanged.","Un SKU inconnu est un avertissement, pas une erreur : les autres SKU de la ligne sont appliqués. Pour un fichier existant, un SKU inconnu laisse inchangés les liens du fichier avec les produits."
+"Limits: CSV up to 20 MB and 5000 rows; ZIP up to ten times the maximum file size, 500 entries, one CSV. Unsafe entries (paths with `..`, absolute paths, links) are skipped and reported. A new file needs a ZIP; a CSV alone can only change existing files and links. A new file on an existing code replaces the stored file.","Limites : CSV jusqu'à 20 Mo et 5000 lignes ; ZIP jusqu'à dix fois la taille maximale d'un fichier, 500 entrées, un seul CSV. Les entrées dangereuses (chemins avec `..`, chemins absolus, liens) sont ignorées et signalées. Un nouveau fichier exige un ZIP ; un CSV seul ne peut modifier que des fichiers et des liens existants. Un nouveau fichier sur un code existant remplace le fichier stocké."
+Exporting needs both the Import and Export permission and the Files permission. Cells that start with = + - @ get an apostrophe so a spreadsheet never runs them as a formula.,L'export exige à la fois la permission Import et export et la permission Fichiers. Les cellules commençant par = + - @ reçoivent une apostrophe pour qu'un tableur ne les exécute jamais comme formule.
+8. Import / Export (CSV and ZIP),8. Import / Export (CSV et ZIP)
+"This moves everything from Amasty Product Attachments into this module. Amasty is only read, never changed: its tables and files stay as they are, so you can go back. The import runs from the command line only (it copies many files), the Import / Export page shows the numbers and runs the dry-run report.","Cela déplace tout ce que contient Amasty Product Attachments vers ce module. Amasty n'est que lu, jamais modifié : ses tables et ses fichiers restent tels quels, vous pouvez donc revenir en arrière. L'import ne se lance qu'en ligne de commande (il copie beaucoup de fichiers) ; la page Import / Export montre les chiffres et lance le rapport d'essai."
+"Dry-run first: `bin/magento smcstylus:attachments:import-amasty --dry-run` (or the Run dry-run button on the page). Nothing is written; the report counts the files, products, store values, downloads and icons and lists every problem.","D'abord l'essai : `bin/magento smcstylus:attachments:import-amasty --dry-run` (ou le bouton Lancer l'essai de la page). Rien n'est écrit ; le rapport compte les fichiers, produits, valeurs par vue, téléchargements et icônes et liste chaque problème."
+"Then the real import: `bin/magento smcstylus:attachments:import-amasty` (optionally `--ids=1,2,3` for some files only). It can be run again safely: files already imported are skipped.","Puis l'import réel : `bin/magento smcstylus:attachments:import-amasty` (en option `--ids=1,2,3` pour quelques fichiers seulement). Il peut être relancé sans risque : les fichiers déjà importés sont ignorés."
+"Check the result: the numbers of the report, then the Files list. Files that failed a check are imported inactive with Needs review and the reason in the report.","Vérifiez le résultat : les chiffres du rapport, puis la liste Fichiers. Les fichiers qui ont échoué à un contrôle sont importés inactifs, avec À vérifier et la raison dans le rapport."
+What is kept,Ce qui est conservé
+"The files themselves (byte for byte), labels and file names, the products each file is linked to with their order, the values per store view (a link saved for one store view stays visible in that store view only, as before), the icons per extension and the whole download history with its dates. Category links are not imported (Amasty did not use them). Files with a mixed scope are imported inactive and marked Needs review, with a warning that names the dropped values.","Les fichiers eux-mêmes (octet pour octet), les libellés et noms de fichiers, les produits liés à chaque fichier avec leur ordre, les valeurs par vue (un lien enregistré pour une vue reste visible dans cette vue seulement, comme avant), les icônes par extension et tout l'historique des téléchargements avec ses dates. Les liens de catégories ne sont pas importés (Amasty ne s'en servait pas). Les fichiers à portée mixte sont importés inactifs et marqués À vérifier, avec un avertissement qui nomme les valeurs abandonnées."
+The old Amasty download links are NOT redirected. After the switch they stop working and answer an error; search engines learn the new links over time as they reindex the product pages. Do not expect old bookmarks or old links in emails to keep working.,Les anciens liens de téléchargement Amasty ne sont PAS redirigés. Après le basculement ils ne fonctionnent plus et répondent par une erreur ; les moteurs de recherche apprennent les nouveaux liens avec le temps en réindexant les pages produit. N'attendez pas que d'anciens favoris ou d'anciens liens dans des e-mails continuent de marcher.
+9. Import from Amasty,9. Import depuis Amasty
+"Analytics (also under Reports > Products) shows how often files are downloaded: totals, a line chart per day, week or month, the top files, the top products, and the split by store view and by customer group. Pick a period (7, 30 or 90 days, a year, all time or your own dates), a store view or a customer group, and choose whether robots are counted. The current view can be downloaded as a CSV.","Les statistiques (aussi sous Rapports > Produits) montrent la fréquence des téléchargements : totaux, un graphique linéaire par jour, semaine ou mois, les fichiers et produits les plus téléchargés et la répartition par vue magasin et par groupe de clients. Choisissez une période (7, 30 ou 90 jours, un an, tout l'historique ou vos dates), une vue ou un groupe, et si les robots sont comptés. La vue actuelle peut être téléchargée en CSV."
+"Days are UTC calendar days, not the store time zone, so a download just after local midnight may belong to the previous day.","Les jours sont des jours calendaires UTC, pas le fuseau de la boutique ; un téléchargement juste après minuit local peut appartenir à la veille."
+"Every download is stored with its time, store view, customer group and kind of visitor (browser, robot, unknown). No IP address is stored. Today is shown from the raw rows; each night (02:40) the finished days are added up into daily totals.","Chaque téléchargement est enregistré avec son heure, la vue magasin, le groupe de clients et le type de visiteur (navigateur, robot, inconnu). Aucune adresse IP n'est enregistrée. Le jour courant est montré à partir des lignes brutes ; chaque nuit (02h40) les jours terminés sont additionnés en totaux quotidiens."
+"Retention: the daily totals are kept forever. The raw rows are deleted after the number of months in Settings > Analytics (24 by default, 0 keeps them forever), always in whole days that were added up first, so deleting never lowers a total.","Conservation : les totaux quotidiens sont conservés pour toujours. Les lignes brutes sont supprimées après le nombre de mois indiqué dans Paramètres > Statistiques (24 par défaut, 0 les garde toujours), toujours par jours entiers additionnés d'abord, la suppression ne baisse donc jamais un total."
+Downloads by an administrator who opens a file from the admin are never counted. Command line: `bin/magento smcstylus:attachments:aggregate [--from=YYYY-MM-DD] [--to=YYYY-MM-DD]` recounts the daily totals.,Les téléchargements d'un administrateur qui ouvre un fichier depuis l'admin ne sont jamais comptés. Ligne de commande : `bin/magento smcstylus:attachments:aggregate [--from=AAAA-MM-JJ] [--to=AAAA-MM-JJ]` recalcule les totaux quotidiens.
+10. Analytics,10. Statistiques
+"A visitor sees a file in the tab, and can download it, only when all of this is true:","Un visiteur voit un fichier dans l'onglet, et peut le télécharger, seulement si tout ceci est vrai :"
+"The module is enabled (Settings > General), and the file is active.",Le module est activé (Paramètres > Général) et le fichier est actif.
+The file is Visible for the store view the visitor is in (a store view value wins over the default).,Le fichier est Visible pour la vue magasin du visiteur (la valeur de la vue l'emporte sur la valeur par défaut).
+The customer group of the visitor is among the groups of the file (no group chosen means everyone) and among the groups that see the tab (Settings > Product Page Tab; nothing selected means all groups).,Le groupe de clients du visiteur figure parmi les groupes du fichier (aucun groupe choisi signifie tout le monde) et parmi les groupes qui voient l'onglet (Paramètres > Onglet de la page produit ; rien de sélectionné signifie tous les groupes).
+"If the customer download limit is on, the customer has not used it up (see Download Protection).","Si la limite de téléchargements des clients est active, le client ne l'a pas épuisée (voir Protection des téléchargements)."
+"A link that fails any of these answers the same plain ""Not found"" page as a link that never existed, so nobody can find out which files exist. The files of a disabled product are still served at their link.","Un lien qui échoue à l'un de ces points répond par la même page simple « Not found » qu'un lien qui n'a jamais existé, personne ne peut donc découvrir quels fichiers existent. Les fichiers d'un produit désactivé sont toujours servis à leur lien."
+11. Who sees a file,11. Qui voit un fichier
+"The files are shown in the product page under a tab. On this store the theme tab manager (TabManager) decides which tabs exist, so the files are shown inside the existing tab ""Detalii tehnice"" (technical details). The tab content contains this directive, written for each store view:","Les fichiers sont affichés sur la page produit sous un onglet. Dans cette boutique, le gestionnaire d'onglets du thème (TabManager) décide des onglets existants ; les fichiers apparaissent donc dans l'onglet « Detalii tehnice » (détails techniques). Le contenu de l'onglet contient cette directive, écrite pour chaque vue magasin :"
+"Edit the heading text there (Content in TabManager > the tab ""date-produs"", one value per store view). The heading is shown only when the product has files.","Modifiez le texte du heading à cet endroit (Contenu dans TabManager > l'onglet « date-produs », une valeur par vue magasin). Le titre n'apparaît que si le produit a des fichiers."
+"Alternative, a tab of its own: in TabManager add a tab of type Theme with the child `smcstylus_attachments`, and then take the directive out of ""Detalii tehnice"". Do not use both, or the files appear twice.","Variante, un onglet à part : dans TabManager, ajoutez un onglet de type Theme avec l'enfant `smcstylus_attachments`, puis retirez la directive de « Detalii tehnice ». N'utilisez pas les deux, sinon les fichiers apparaissent deux fois."
+"Without a tab manager the module adds its own tab. Its title, position (After the description or Last tab), the groups that see it, and whether icons and sizes show are in Settings > Product Page Tab. These are ignored when the tab manager controls the tabs.","Sans gestionnaire d'onglets, le module ajoute son propre onglet. Son titre, sa position (Après la description ou Dernier onglet), les groupes qui le voient et l'affichage des icônes et des tailles sont dans Paramètres > Onglet de la page produit. Ils sont ignorés quand le gestionnaire d'onglets contrôle les onglets."
+"Orders: the files of the ordered products can be listed on the customer order page and, as links only (nothing is attached), in order emails (Settings > Orders and Emails).","Commandes : les fichiers des produits commandés peuvent être listés sur la page de commande du client et, en liens seulement (rien n'est joint), dans les e-mails de commande (Paramètres > Commandes et e-mails)."
+The widget,Le widget
+"Content > Widgets (or Insert Widget in a CMS page or block) has the widget ""Attachments list"". It lists files anywhere: give a heading, a list of file codes (in that order), a section code, or both (listed codes first, then the other files of the section). The same visibility rules apply. At most 100 codes.","Content > Widgets (ou Insérer un widget dans une page ou un bloc CMS) propose le widget « Attachments list ». Il liste des fichiers n'importe où : indiquez un titre, une liste de codes de fichiers (dans cet ordre), un code de section, ou les deux (codes listés d'abord, puis les autres fichiers de la section). Les mêmes règles de visibilité s'appliquent. 100 codes au plus."
+"Do not set a cache lifetime on a CMS block that holds the widget. The page cache is cleaned when files change, but a block cache lifetime would keep showing the old list.","Ne définissez pas de durée de cache sur un bloc CMS qui contient le widget. Le cache de page est vidé quand les fichiers changent, mais une durée de cache du bloc continuerait d'afficher l'ancienne liste."
+12. How files appear on the site,12. Comment les fichiers apparaissent sur le site
+Download protection keeps robots and download tools from hammering the server. Settings are in Stores > Configuration > SMCstylus > Product Attachments > Download Protection.,La protection des téléchargements empêche robots et outils de téléchargement de surcharger le serveur. Les paramètres sont dans Stores > Configuration > SMCstylus > Product Attachments > Download Protection.
+"Simultaneous Downloads per Visitor (default 3): how many files one visitor can have downloading at the same moment. A visitor is a logged-in customer or, for a guest, the browser (a random cookie). The next download is refused with ""Too many downloads at once"" until one finishes. 0 means no limit; the highest value is 50.","Téléchargements simultanés par visiteur (3 par défaut) : combien de fichiers un visiteur peut télécharger au même moment. Un visiteur est un client connecté ou, pour un invité, le navigateur (un cookie aléatoire). Le téléchargement suivant est refusé avec « Too many downloads at once » tant qu'un autre n'est pas terminé. 0 signifie aucune limite ; la valeur maximale est 50."
+"Simultaneous Downloads per Network (default 10): the same for everyone behind one internet address, which also catches clients that refuse cookies. Verified robots are limited by this too. The address is hashed and never stored. 0 means no limit; the highest value is 50.","Téléchargements simultanés par réseau (10 par défaut) : la même chose pour tous ceux qui se trouvent derrière une adresse internet, ce qui attrape aussi les clients qui refusent les cookies. Les robots vérifiés sont aussi limités par ce paramètre. L'adresse est hachée et jamais stockée. 0 signifie aucune limite ; la valeur maximale est 50."
+"Require Cookies to Download (default Yes): a visitor whose browser refuses cookies sees ""Enable cookies to download this file"" instead of the file. The cookie `smcatt_dev` is a random code, signed, kept until the browser closes and linked to nothing. Links to other websites are not affected.","Exiger les cookies pour télécharger (Oui par défaut) : un visiteur dont le navigateur refuse les cookies voit « Enable cookies to download this file » au lieu du fichier. Le cookie `smcatt_dev` est un code aléatoire, signé, conservé jusqu'à la fermeture du navigateur et lié à rien. Les liens vers d'autres sites ne sont pas concernés."
+"Let Verified Indexing Robots Download Without Cookies (default Yes): keeps your files searchable. A robot is accepted only when its user-agent matches a row of the Indexing Robots table AND its address is proven. A verified robot needs no cookie and skips the per-visitor limit, but stays under the per-network limit.","Laisser les robots d'indexation vérifiés télécharger sans cookies (Oui par défaut) : garde vos fichiers référençables. Un robot n'est accepté que si son user-agent correspond à une ligne du tableau Robots d'indexation ET si son adresse est prouvée. Un robot vérifié n'a pas besoin de cookie et échappe à la limite par visiteur, mais reste sous la limite par réseau."
+"Administrators are never limited and never counted: opening a file with the admin ""Open the file"" link bypasses the limits, the cookie rule and the statistics.","Les administrateurs ne sont jamais limités ni comptés : ouvrir un fichier avec le lien admin « Ouvrir le fichier » contourne les limites, la règle des cookies et les statistiques."
+"Download Limit for logged-in customers (Settings > Download Limit, off by default): a customer may download the same file only a set number of times in a set number of days (every served download counts, whatever the browser says). The next one is refused with the same ""Not found"" page as any other refusal. Guests are never limited by this.","Limite de téléchargements pour les clients connectés (Paramètres > Limite de téléchargements, désactivée par défaut) : un client ne peut télécharger le même fichier qu'un nombre fixé de fois sur un nombre fixé de jours (tout téléchargement servi compte, quoi que dise le navigateur). Le suivant est refusé avec la même page « Not found » que tout autre refus. Les invités ne sont jamais limités par ce réglage."
+The Indexing Robots table,Le tableau Robots d'indexation
+"The table is editable and comes filled with the known search engines and crawlers. Each row has a name, the text its user-agent contains, and the ways to prove the address, then an Active switch. A robot is verified when the user-agent matches AND the address is proven by any one of the methods below. An active row needs at least one method.","Le tableau est modifiable et arrive rempli avec les moteurs de recherche et robots connus. Chaque ligne a un nom, le texte que contient son user-agent et les moyens de prouver l'adresse, puis un interrupteur Actif. Un robot est vérifié quand le user-agent correspond ET que l'adresse est prouvée par l'une des méthodes ci-dessous. Une ligne active a besoin d'au moins une méthode."
+Method,Méthode
+How the address is proven,Comment l'adresse est prouvée
+Reverse DNS of the address ends with a listed domain and a forward lookup returns the same address (for example googlebot.com).,Le DNS inverse de l'adresse se termine par un domaine listé et une résolution directe renvoie la même adresse (par exemple googlebot.com).
+"The address is inside a listed range (IPv4 or IPv6, CIDR form such as 66.249.64.0/19, or single addresses).","L'adresse est dans une plage listée (IPv4 ou IPv6, forme CIDR comme 66.249.64.0/19, ou adresses seules)."
+An https address of the list the robot's operator publishes (JSON). It is downloaded every day at 04:10; if a download fails the previous list is kept.,"Une adresse https de la liste publiée par l'opérateur du robot (JSON). Elle est téléchargée chaque jour à 04h10 ; en cas d'échec, la liste précédente est conservée."
+"A robot whose operator publishes nothing that can be checked is kept as an inactive row (a reminder). Do not activate it without adding a method: a user-agent alone proves nothing, anyone can write it.","Un robot dont l'opérateur ne publie rien de vérifiable est gardé comme ligne inactive (un rappel). Ne l'activez pas sans ajouter une méthode : un user-agent seul ne prouve rien, n'importe qui peut l'écrire."
+"Results are remembered for 24 hours (5 minutes when not found). At most one reverse DNS lookup is made per request, and ranges wider than /8 (IPv4) or /16 (IPv6) are refused.","Les résultats sont mémorisés 24 heures (5 minutes si non trouvé). Au plus une résolution DNS inverse est faite par requête, et les plages plus larges que /8 (IPv4) ou /16 (IPv6) sont refusées."
+"A download refused because of a limit shows a plain page (429, ""Too many downloads at once"", try again in a few seconds). Links to other websites, HEAD requests and ""not modified"" answers do not use a slot.","Un téléchargement refusé à cause d'une limite affiche une page simple (429, « Too many downloads at once », réessayez dans quelques secondes). Les liens vers d'autres sites, les requêtes HEAD et les réponses « non modifié » n'occupent pas de place."
+13. Download protection,13. Protection des téléchargements
+Stores > Configuration > SMCstylus > Product Attachments. The groups are:,Stores > Configuration > SMCstylus > Product Attachments. Les groupes sont :
+Group,Groupe
+What it sets,Ce que cela règle
+Enable Attachments (off hides the tab and answers 404 for every download) and the default mode of a new file.,Activer les pièces jointes (désactivé : l'onglet est masqué et tout téléchargement répond 404) et le mode par défaut d'un nouveau fichier.
+"Groups that see the tab, its title, position, and whether icons and sizes show.","Groupes qui voient l'onglet, son titre, sa position, et l'affichage des icônes et des tailles."
+Allowed Extensions and Maximum File Size (see Allowed files).,Extensions autorisées et taille maximale du fichier (voir Fichiers autorisés).
+"Show on the order page (yes by default) and in order emails (no by default, links only).","Affichage sur la page de commande (oui par défaut) et dans les e-mails de commande (non par défaut, liens seulement)."
+Months of raw downloads to keep (24; 0 forever) and whether robots are counted (no by default).,Mois de téléchargements bruts à conserver (24 ; 0 pour toujours) et comptage des robots (non par défaut).
+The per-customer limit for logged-in customers.,La limite par client pour les clients connectés.
+"Simultaneous limits, the cookie rule and the Indexing Robots table.","Les limites simultanées, la règle des cookies et le tableau des robots d'indexation."
+"Saving the settings cleans the product page cache, so the change shows at once.","Enregistrer les paramètres vide le cache des pages produit, le changement est donc visible aussitôt."
+14. Settings,14. Paramètres
+"Files are stored outside the public folder, under a random name, and are served by the module only through the private link. The link is never cached by the page cache or the CDN.","Les fichiers sont stockés hors du dossier public, sous un nom aléatoire, et servis par le module uniquement par le lien privé. Le lien n'est jamais mis en cache par le cache de page ou le CDN."
+"Every file is sent with its fixed type, a no-sniff header and a restrictive content policy, and is a download unless it is a PDF or an image shown in the browser, so a hidden script in an upload cannot run on your site.","Chaque fichier est envoyé avec son type fixe, un en-tête anti-détection de type et une politique de contenu restrictive, et il est téléchargé sauf s'il s'agit d'un PDF ou d'une image affichée dans le navigateur ; un script caché dans un fichier ne peut donc pas s'exécuter sur votre site."
+"A refused link, a hidden file, a missing file and a wrong token all give the same answer. IP addresses are never stored; the network limit uses a hash that lives only while the download runs.","Un lien refusé, un fichier masqué, un fichier absent et un mauvais jeton donnent la même réponse. Les adresses IP ne sont jamais stockées ; la limite par réseau utilise une empreinte qui ne vit que le temps du téléchargement."
+External links open in a new tab with `noopener noreferrer nofollow` and are marked with an arrow. Only web addresses starting with http or https are accepted.,Les liens externes s'ouvrent dans un nouvel onglet avec `noopener noreferrer nofollow` et sont marqués d'une flèche. Seules les adresses web commençant par http ou https sont acceptées.
+"If the shop sits behind a country redirect (GeoIP), exclude the path `/smcfile/`, or robots and visitors are sent to another address instead of the file.","Si la boutique est derrière une redirection par pays (GeoIP), excluez le chemin `/smcfile/`, sinon robots et visiteurs sont envoyés vers une autre adresse au lieu du fichier."
+15. Security notes,15. Notes de sécurité
+"The files list and form, the product Attachments section and the Help page.","La liste et le formulaire des fichiers, la section Attachments du produit et la page Aide."
+Delete files and run the mass actions.,Supprimer des fichiers et lancer les actions de masse.
+"Sections, Icons, Automatic Rules","Sections, icônes, règles automatiques"
+Each screen has its own permission.,Chaque écran a sa propre permission.
+The Import / Export page; exporting also needs the Files permission.,La page Import / Export ; exporter exige aussi la permission Fichiers.
+The Analytics page.,La page Statistiques.
+16. Permissions,16. Permissions
+(with robots),(avec les robots)
+"Deleting a file also deletes its download history, so it disappears from the Analytics totals.",Supprimer un fichier supprime aussi son historique de téléchargements : il disparaît des totaux des statistiques.

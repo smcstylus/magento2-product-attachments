@@ -1,0 +1,205 @@
+<?php
+/**
+ * SMCstylus_ProductAttachments – file form.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+declare(strict_types=1);
+
+/** @var \SMCstylus\ProductAttachments\Block\Adminhtml\File\Edit $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$a = $block->attachment();
+$new = $block->isNew();
+$e = static fn($v) => $escaper->escapeHtml((string)$v);
+$at = static fn($v) => $escaper->escapeHtmlAttr((string)$v);
+$type = (string)$block->value('type', $a->getType());
+$isLink = $type === 'link';
+$mode = (string)$block->value('mode', $a->getMode());
+$sectionId = (string)$block->value('section_id', (string)$a->getSectionId());
+$active = (bool)$block->value('is_active', $new ? true : $a->isActive());
+$review = (bool)$block->value('needs_review', $a->needsReview());
+$selected = $block->selectedGroups();
+$formUrl = $block->getUrl('smcattachments/file/save', $new ? [] : ['id' => $a->getId()]);
+$js = $block->jsConfig();
+?>
+<form id="smcatt-form" class="smcatt-form" method="post" enctype="multipart/form-data" action="<?= $escaper->escapeUrl($formUrl) ?>"
+      data-mage-init='{"SMCstylus_ProductAttachments/js/file-form": <?= $escaper->escapeHtmlAttr(json_encode($js, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)) ?>}'>
+    <input type="hidden" name="form_key" value="<?= $at($block->getFormKey()) ?>">
+    <div class="smcatt-bar">
+        <a class="action-default" href="<?= $escaper->escapeUrl($block->getUrl('smcattachments/file/index')) ?>"><?= $e(__('Back')) ?></a>
+        <?php if (!$new && $block->canManage()): ?>
+            <button type="button" class="action-default delete" id="smcatt-delete" data-url="<?= $escaper->escapeUrl($block->getUrl('smcattachments/file/delete', ['id' => $a->getId()])) ?>"><span><?= $e(__('Delete')) ?></span></button>
+        <?php endif; ?>
+        <button type="submit" class="action-default primary"><span><?= $e(__('Save')) ?></span></button>
+    </div>
+
+    <fieldset class="admin__fieldset">
+        <legend class="admin__legend"><span><?= $e(__('File')) ?></span></legend>
+        <?php if ($new): ?>
+            <div class="admin__field">
+                <label class="admin__field-label"><span><?= $e(__('Kind')) ?></span></label>
+                <div class="admin__field-control">
+                    <label class="smcatt-inline"><input type="radio" name="type" value="file" <?= $isLink ? '' : 'checked' ?> data-smcatt-type> <?= $e(__('Upload a file')) ?></label>
+                    <label class="smcatt-inline"><input type="radio" name="type" value="link" <?= $isLink ? 'checked' : '' ?> data-smcatt-type> <?= $e(__('External link')) ?></label>
+                </div>
+            </div>
+            <div class="admin__field" data-smcatt-when="file">
+                <label class="admin__field-label" for="smcatt-file"><span><?= $e(__('File')) ?></span></label>
+                <div class="admin__field-control">
+                    <input type="file" id="smcatt-file" name="file" class="admin__control-file">
+                    <div class="smcatt-hint"><?= $e(__('Allowed: %1. Maximum %2 MB.', $block->allowedExtensions(), $block->maxMb())) ?></div>
+                </div>
+            </div>
+        <?php elseif (!$isLink): ?>
+            <div class="admin__field">
+                <label class="admin__field-label"><span><?= $e(__('Current file')) ?></span></label>
+                <div class="admin__field-control smcatt-current">
+                    <strong><?= $e($a->getCode() . '.' . $a->getExt()) ?></strong>
+                    <span class="smcatt-muted"><?= $e(strtoupper($a->getExt())) ?> &middot; <?= $e($block->humanSize($a->getSize())) ?> &middot; SHA-256 <code><?= $e(substr($a->getSha256(), 0, 12)) ?></code></span>
+                    <a href="<?= $escaper->escapeUrl($block->previewUrl()) ?>" target="_blank" rel="noopener"><?= $e(__('Open the file')) ?></a>
+                    <span class="smcatt-muted"><?= $e(__('Public link')) ?>: <code><?= $e($block->downloadUrl()) ?></code></span>
+                </div>
+            </div>
+            <div class="admin__field">
+                <label class="admin__field-label" for="smcatt-replace"><span><?= $e(__('Replace file')) ?></span></label>
+                <div class="admin__field-control">
+                    <input type="file" id="smcatt-replace" name="file" class="admin__control-file">
+                    <div class="smcatt-hint"><?= $e(__('Leave empty to keep the current file. A replaced file gets a new public link; the old link stops working.')) ?></div>
+                </div>
+            </div>
+        <?php endif; ?>
+        <?php if ($new || $isLink): ?>
+            <div class="admin__field" data-smcatt-when="link">
+                <label class="admin__field-label" for="smcatt-url"><span><?= $e(__('Link address')) ?></span></label>
+                <div class="admin__field-control">
+                    <input type="url" id="smcatt-url" name="url" class="admin__control-text" placeholder="https://" value="<?= $at($block->value('url', $a->getPath())) ?>">
+                </div>
+            </div>
+        <?php endif; ?>
+        <div class="admin__field">
+            <label class="admin__field-label" for="smcatt-mode"><span><?= $e(__('Opens as')) ?></span></label>
+            <div class="admin__field-control">
+                <select id="smcatt-mode" name="mode" class="admin__control-select">
+                    <option value="download" <?= $mode === 'download' ? 'selected' : '' ?>><?= $e(__('Download')) ?></option>
+                    <option value="inline" <?= $mode === 'inline' ? 'selected' : '' ?>><?= $e(__('Open in the browser')) ?></option>
+                </select>
+            </div>
+        </div>
+        <div class="admin__field">
+            <label class="admin__field-label" for="smcatt-section"><span><?= $e(__('Section')) ?></span></label>
+            <div class="admin__field-control">
+                <select id="smcatt-section" name="section_id" class="admin__control-select">
+                    <option value=""><?= $e(__('No section')) ?></option>
+                    <?php foreach ($block->sections() as $sid => $title): ?>
+                        <option value="<?= (int)$sid ?>" <?= (string)$sid === $sectionId ? 'selected' : '' ?>><?= $e($title) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+        </div>
+        <div class="admin__field">
+            <label class="admin__field-label"><span><?= $e(__('Status')) ?></span></label>
+            <div class="admin__field-control">
+                <label class="smcatt-inline"><input type="checkbox" name="is_active" value="1" <?= $active ? 'checked' : '' ?>> <?= $e(__('Active')) ?></label>
+                <?php if ($a->needsReview() || $review): ?>
+                    <label class="smcatt-inline"><input type="checkbox" name="needs_review" value="1" <?= $review ? 'checked' : '' ?>> <?= $e(__('Needs review (untick when checked)')) ?></label>
+                <?php endif; ?>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset class="admin__fieldset">
+        <legend class="admin__legend"><span><?= $e(__('Who can see it')) ?></span></legend>
+        <div class="admin__field">
+            <label class="admin__field-label" for="smcatt-groups"><span><?= $e(__('Customer groups')) ?></span></label>
+            <div class="admin__field-control">
+                <select id="smcatt-groups" name="groups[]" multiple size="5" class="admin__control-multiselect">
+                    <?php foreach ($block->customerGroups() as $gid => $code): ?>
+                        <option value="<?= (int)$gid ?>" <?= in_array($gid, $selected, true) ? 'selected' : '' ?>><?= $e($code) ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <div class="smcatt-actions">
+                    <button type="button" class="action-default" data-smcatt-groups="all"><?= $e(__('Everyone')) ?></button>
+                    <button type="button" class="action-default" data-smcatt-groups="logged"><?= $e(__('Logged-in customers only')) ?></button>
+                </div>
+                <div class="smcatt-hint"><?= $e(__('Nothing selected means everyone, guests included.')) ?> <?= $e(__('Logged-in customers only')) ?>: <?= $e(__('Selects the current groups except NOT LOGGED IN.')) ?></div>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset class="admin__fieldset">
+        <legend class="admin__legend"><span><?= $e(__('Label and visibility per store view')) ?></span></legend>
+        <?php foreach ($block->stores() as $sid => $name):
+            $v = $block->storeValues($sid);
+            $p = 'stores[' . $sid . ']';
+            ?>
+            <details class="smcatt-store" <?= $sid === 0 ? 'open' : '' ?>>
+                <summary><?= $e($name) ?></summary>
+                <div class="admin__fieldset">
+                <?php foreach (['label' => __('Label'), 'filename' => __('Download name')] as $f => $title):
+                    $isDefault = $sid > 0 && $v[$f] === null;
+                    ?>
+                    <div class="admin__field">
+                        <label class="admin__field-label" for="smcatt-<?= $sid ?>-<?= $f ?>"><span><?= $e($title) ?></span></label>
+                        <div class="admin__field-control">
+                            <input type="text" id="smcatt-<?= $sid ?>-<?= $f ?>" name="<?= $at($p . '[' . $f . ']') ?>" maxlength="255" class="admin__control-text"
+                                   value="<?= $at($v[$f] ?? '') ?>" <?= $isDefault ? 'disabled' : '' ?>>
+                            <?php if ($sid > 0): ?>
+                                <label class="smcatt-inline"><input type="checkbox" name="<?= $at($p . '[default_' . $f . ']') ?>" value="1" <?= $isDefault ? 'checked' : '' ?> data-smcatt-default> <?= $e(__('Use default')) ?></label>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                <?php endforeach;
+                $isDefault = $sid > 0 && $v['is_visible'] === null;
+                ?>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="smcatt-<?= $sid ?>-vis"><span><?= $e(__('Visible')) ?></span></label>
+                    <div class="admin__field-control">
+                        <select id="smcatt-<?= $sid ?>-vis" name="<?= $at($p . '[is_visible]') ?>" class="admin__control-select" <?= $isDefault ? 'disabled' : '' ?>>
+                            <option value="1" <?= $v['is_visible'] === false ? '' : 'selected' ?>><?= $e(__('Yes')) ?></option>
+                            <option value="0" <?= $v['is_visible'] === false ? 'selected' : '' ?>><?= $e(__('No')) ?></option>
+                        </select>
+                        <?php if ($sid > 0): ?>
+                            <label class="smcatt-inline"><input type="checkbox" name="<?= $at($p . '[default_is_visible]') ?>" value="1" <?= $isDefault ? 'checked' : '' ?> data-smcatt-default> <?= $e(__('Use default')) ?></label>
+                        <?php endif; ?>
+                    </div>
+                </div>
+                </div>
+            </details>
+        <?php endforeach; ?>
+    </fieldset>
+
+    <fieldset class="admin__fieldset">
+        <legend class="admin__legend"><span><?= $e(__('Products')) ?></span></legend>
+        <div class="admin__field">
+            <label class="admin__field-label" for="smcatt-search"><span><?= $e(__('Find a product')) ?></span></label>
+            <div class="admin__field-control smcatt-picker">
+                <input type="search" id="smcatt-search" class="admin__control-text" autocomplete="off" placeholder="<?= $at(__('Type a SKU or a name')) ?>">
+                <ul id="smcatt-results" class="smcatt-results" hidden></ul>
+            </div>
+        </div>
+        <table class="data-grid smcatt-products" id="smcatt-products">
+            <thead><tr><th><?= $e(__('SKU')) ?></th><th><?= $e(__('Name')) ?></th><th><?= $e(__('Position')) ?></th><th></th></tr></thead>
+            <tbody>
+            <?php foreach ($block->linkedProducts() as $p): ?>
+                <tr data-id="<?= (int)$p['id'] ?>">
+                    <td><?= $e($p['sku']) ?></td>
+                    <td><?= $e($p['name']) ?></td>
+                    <td><input type="number" name="products[<?= (int)$p['id'] ?>]" value="<?= (int)$p['position'] ?>" class="admin__control-text smcatt-pos"></td>
+                    <td><button type="button" class="action-default" data-smcatt-remove><?= $e(__('Remove')) ?></button></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+        <div class="admin__field">
+            <label class="admin__field-label" for="smcatt-skus"><span><?= $e(__('Or paste SKUs')) ?></span></label>
+            <div class="admin__field-control">
+                <textarea id="smcatt-skus" name="sku_list" rows="3" class="admin__control-textarea"
+                          placeholder="<?= $at(__('One SKU per line, or separated by commas')) ?>"><?= $e($block->value('sku_list', '')) ?></textarea>
+                <div class="smcatt-hint"><?= $e(__('Added when you save. Unknown SKUs are reported and skipped.')) ?></div>
+            </div>
+        </div>
+    </fieldset>
+</form>

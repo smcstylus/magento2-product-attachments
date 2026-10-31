@@ -1,0 +1,80 @@
+{
+    "name": "smcstylus/module-product-attachments",
+    "description": "SMCstylus Product Attachments (Magento 2) – PDF datasheets and documents on the product page, secure token downloads and download analytics.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0",
+        "magento/framework": "*",
+        "magento/module-catalog": "*",
+        "magento/module-customer": "*",
+        "magento/module-rule": "*",
+        "smcstylus/module-main-core": ">=1.14.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "SMCstylus\\ProductAttachments\\": ""
+        }
+    },
+    "authors": [
+        {
+            "name": "Mihai Calin Simion",
+            "email": "simion.mihai.calin@gmail.com",
+            "homepage": "https://smcstylus.com",
+            "role": "Lead Developer"
+        },
+        {
+            "name": "SMCstylus Dev Team",
+            "homepage": "https://www.smcstylus.com/",
+            "role": "Maintainer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/smcstylus/magento2-product-attachments/issues",
+        "source": "https://github.com/smcstylus/magento2-product-attachments"
+    },
+    "homepage": "https://github.com/smcstylus/magento2-product-attachments",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "extra": {
+        "map": [
+            [
+                "*",
+                "SMCstylus/ProductAttachments"
+            ]
+        ],
+        "smcstylus": {
+            "icon_class": "ri-attachment-2",
+            "menu_group": "catalog",
+            "urls": {
+                "repository": "https://github.com/smcstylus/magento2-product-attachments",
+                "docs": "https://github.com/smcstylus/magento2-product-attachments#readme",
+                "changelog": "https://github.com/smcstylus/magento2-product-attachments/blob/main/CHANGELOG.md"
+            },
+            "release_date": "2026-10-31",
+            "magento": {
+                "min": "2.4.6",
+                "maxTested": "2.4.6-p15"
+            },
+            "php": {
+                "min": "8.1",
+                "maxTested": "8.1"
+            },
+            "requires": [
+                "SMCstylus_MainCore>=1.14.0"
+            ],
+            "keywords": [
+                "magento2",
+                "product-attachments",
+                "documents",
+                "datasheets",
+                "pdf",
+                "smcstylus"
+            ]
+        }
+    }
+}

@@ -1,0 +1,127 @@
+<?php
+/**
+ * SMCstylus_ProductAttachments – Amasty import page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+declare(strict_types=1);
+
+/** @var \SMCstylus\ProductAttachments\Block\Adminhtml\Import\Index $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php
+$e = static fn($v) => $escaper->escapeHtml((string)$v);
+$labels = ['create' => __('Create'), 'update' => __('Update'), 'skip' => __('No change'), 'error' => __('Error'), 'created' => __('Created'), 'updated' => __('Updated')];
+$sev = ['create' => 'notice', 'created' => 'notice', 'update' => 'minor', 'updated' => 'minor', 'skip' => 'minor', 'error' => 'critical'];
+$table = function (array $rows) use ($block, $e, $labels, $sev, $escaper): void {
+    $max = 500; ?>
+    <table class="data-grid smcatt-products">
+        <thead><tr>
+            <th class="data-grid-th"><?= $e(__('Record')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Code')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Result')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Changes')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Notes')) ?></th>
+        </tr></thead>
+        <tbody>
+        <?php foreach (array_slice($block->sortRows($rows), 0, $max) as $r): ?>
+            <tr>
+                <td><?= (int)$r['line'] ?></td>
+                <td><?= $e($r['code']) ?></td>
+                <td><span class="grid-severity-<?= $e($sev[$r['action']] ?? 'minor') ?>"><span><?= $e($labels[$r['action']] ?? $r['action']) ?></span></span></td>
+                <td><?= $e(implode(', ', $r['changes'] ?? [])) ?></td>
+                <td><?= $e(implode(' ', array_merge($r['errors'] ?? [], $r['warnings'] ?? []))) ?></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+    <?php if (count($rows) > $max): ?>
+        <p class="smcatt-muted"><?= $e(__('Showing the first %1 of %2 rows (errors first).', $max, count($rows))) ?></p>
+    <?php endif;
+};
+$count = static function (array $rows): array {
+    $n = [];
+    foreach ($rows as $r) {
+        $n[$r['action']] = ($n[$r['action']] ?? 0) + 1;
+    }
+    return $n;
+};
+$report = $block->csvReport();
+$preview = $block->csvPreview();
+$formKey = $escaper->escapeHtmlAttr($block->getFormKey());
+?>
+<div class="smcatt-form">
+    <h2><?= $e(__('CSV and ZIP import and export')) ?></h2>
+    <?php if ($report): $n = $count($report['rows']); ?>
+        <h3><?= $e(__('Import result')) ?></h3>
+        <p><?= $e(__('%1 created, %2 updated, %3 without change, %4 rejected.', $n['created'] ?? 0, $n['updated'] ?? 0, $n['skip'] ?? 0, $n['error'] ?? 0)) ?></p>
+        <?php foreach ($report['notes'] as $note): ?><p class="smcatt-muted"><?= $e($note) ?></p><?php endforeach; ?>
+        <?php $table($report['rows']); ?>
+    <?php endif; ?>
+    <?php if ($preview): $n = $count($preview['rows']); ?>
+        <h3><?= $e(__('Preview of %1', $preview['name'])) ?></h3>
+        <p><?= $e(__('%1 to create, %2 to update, %3 without change, %4 with errors. Nothing has been written yet.', $n['create'] ?? 0, $n['update'] ?? 0, $n['skip'] ?? 0, $n['error'] ?? 0)) ?></p>
+        <?php foreach ($preview['notes'] as $note): ?><p class="smcatt-muted"><?= $e($note) ?></p><?php endforeach; ?>
+        <?php $table($preview['rows']); ?>
+        <form method="post" class="smcatt-inline" action="<?= $escaper->escapeUrl($block->getUrl('*/*/apply')) ?>">
+            <input type="hidden" name="form_key" value="<?= $formKey ?>"/>
+            <input type="hidden" name="token" value="<?= $escaper->escapeHtmlAttr($block->csvToken()) ?>"/>
+            <button type="submit" class="action-default primary"><span><?= $e(__('Apply import')) ?></span></button>
+            <button type="submit" name="discard" value="1" class="action-default"><span><?= $e(__('Discard')) ?></span></button>
+        </form>
+        <p class="smcatt-hint"><?= $e(__('Rows with errors are skipped; the other rows are applied from the stored upload.')) ?></p>
+        <p class="smcatt-hint"><?= $e(__('Record numbers count the CSV records, the header being record 1; a cell with line breaks is still one record.')) ?></p>
+    <?php endif; ?>
+    <form method="post" enctype="multipart/form-data" action="<?= $escaper->escapeUrl($block->getUrl('*/*/preview')) ?>">
+        <input type="hidden" name="form_key" value="<?= $formKey ?>"/>
+        <fieldset class="admin__fieldset">
+            <div class="admin__field">
+                <label class="admin__field-label" for="smcatt-import-file"><span><?= $e(__('CSV or ZIP file')) ?></span></label>
+                <div class="admin__field-control">
+                    <input type="file" id="smcatt-import-file" name="import" accept=".csv,.zip" required/>
+                    <div class="smcatt-hint"><?= $e(__('A ZIP holds one CSV at its top level and the files in a files/ folder; the "file" column is the path inside files/. A plain CSV can only change existing attachments and add links.')) ?></div>
+                </div>
+            </div>
+        </fieldset>
+        <button type="submit" class="action-default primary"><span><?= $e(__('Preview import')) ?></span></button>
+    </form>
+    <?php if ($block->canExport()): ?>
+    <h3><?= $e(__('Export')) ?></h3>
+    <p><?= $e(__('Exports every attachment in the same format the import reads. To export only some, select them in the files grid and use the Export actions.')) ?></p>
+    <form method="post" class="smcatt-inline" action="<?= $escaper->escapeUrl($block->getUrl('*/*/export')) ?>">
+        <input type="hidden" name="form_key" value="<?= $formKey ?>"/>
+        <input type="hidden" name="all" value="1"/>
+        <button type="submit" class="action-default"><span><?= $e(__('Export CSV')) ?></span></button>
+        <button type="submit" name="with_files" value="1" class="action-default"><span><?= $e(__('Export ZIP with files')) ?></span></button>
+    </form>
+    <p class="smcatt-hint"><?= $e(__('Columns: file_code, type (file or link), file, url, mode, section (code), active (1 or 0), groups and skus (separated by |, a SKU with a position is SKU#position), label, filename and visible, and the same three with [store_view_code] for a store view. An empty cell in a store column means "use the default". Leave a column out to leave that field unchanged.')) ?></p>
+    <?php endif; ?>
+    <hr/>
+    <h2><?= $e(__('Import from Amasty')) ?></h2>
+    <p><?= $escaper->escapeHtml(__('The import copies the Amasty attachments, their labels, links, icons and download history into this module. Amasty tables and files are only read. It runs from the command line, because it copies many files.')) ?></p>
+    <p><?= $escaper->escapeHtml(__('Run this command on the server, as the web user:')) ?></p>
+    <pre>bin/magento smcstylus:attachments:import-amasty</pre>
+    <p><?= $escaper->escapeHtml(__('Running it again creates nothing twice. Add --dry-run to only see the report.')) ?></p>
+    <?php $c = $block->counts(); ?>
+    <?php if (!$c['available']): ?>
+        <p><?= $escaper->escapeHtml(__('The Amasty tables are not there; nothing to import.')) ?></p>
+    <?php else: ?>
+        <ul>
+            <li><?= $escaper->escapeHtml(__('Amasty files: %1', $c['files'])) ?></li>
+            <li><?= $escaper->escapeHtml(__('Products with attachments: %1', $c['products'])) ?></li>
+            <li><?= $escaper->escapeHtml(__('Download rows: %1', $c['downloads'])) ?></li>
+            <li><?= $escaper->escapeHtml(__('Already imported: %1', $c['imported'])) ?></li>
+        </ul>
+        <form method="post" action="<?= $escaper->escapeUrl($block->actionUrl()) ?>">
+            <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+            <button type="submit" class="action-default scalable"><span><?= $escaper->escapeHtml(__('Run dry-run')) ?></span></button>
+        </form>
+        <?php if ($block->isDryRunRequested()): ?>
+            <h3><?= $escaper->escapeHtml(__('Dry-run report')) ?></h3>
+            <pre><?= $escaper->escapeHtml($block->report()) ?></pre>
+        <?php endif; ?>
+    <?php endif; ?>
+</div>

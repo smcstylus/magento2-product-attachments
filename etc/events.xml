@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_ProductAttachments – events.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- after the commit: the category links are saved by then -->
+    <event name="catalog_product_save_commit_after">
+        <observer name="smcstylus_attachments_rules_product_save" instance="SMCstylus\ProductAttachments\Observer\RefreshRulesOnProductSave"/>
+    </event>
+    <event name="catalog_category_change_products">
+        <observer name="smcstylus_attachments_rules_category_products" instance="SMCstylus\ProductAttachments\Observer\RefreshRulesOnCategoryProducts"/>
+    </event>
+    <event name="catalog_product_import_bunch_save_after">
+        <observer name="smcstylus_attachments_rules_import" instance="SMCstylus\ProductAttachments\Observer\RefreshRulesOnImport"/>
+    </event>
+</config>

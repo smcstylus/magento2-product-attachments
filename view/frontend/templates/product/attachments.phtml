@@ -1,0 +1,53 @@
+<?php
+/**
+ * SMCstylus_ProductAttachments – product tab template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+/** @var \SMCstylus\ProductAttachments\Block\Product\Attachments $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$sections = $block->sections();
+if (!$sections) {
+    return;
+}
+$icon = $block->showIcon();
+$size = $block->showSize();
+?>
+<div class="smcatt">
+    <?php if ($heading = trim((string)$block->getData('heading'))): ?>
+        <h3 class="smcatt-heading"><?= $escaper->escapeHtml($heading) ?></h3>
+    <?php endif; ?>
+    <?php foreach ($sections as $section): ?>
+        <div class="smcatt-section">
+            <?php if ($section['title'] !== null): ?>
+                <h4 class="smcatt-section-title"><?= $escaper->escapeHtml($section['title']) ?></h4>
+            <?php endif; ?>
+            <ul class="smcatt-list">
+                <?php foreach ($section['items'] as $item): ?>
+                    <li class="smcatt-item">
+                        <a class="smcatt-link" href="<?= $escaper->escapeUrl($block->link($item)) ?>"
+                           <?= $item['type'] === 'link' ? 'target="_blank" rel="noopener noreferrer nofollow"' : ($item['mode'] === 'inline' ? 'target="_blank" rel="noopener"' : '') ?>>
+                            <?php if ($icon): ?>
+                                <?php if ($iconUrl = $block->iconUrl((string)$item['ext'])): ?>
+                                    <img class="smcatt-icon-img" src="<?= $escaper->escapeUrl($iconUrl) ?>" alt="" width="24" height="24" loading="lazy">
+                                <?php else: ?>
+                                    <span class="smcatt-icon" data-ext="<?= $escaper->escapeHtmlAttr($item['ext']) ?>" aria-hidden="true"><?= $escaper->escapeHtml($item['ext']) ?></span>
+                                <?php endif; ?>
+                            <?php endif; ?>
+                            <span class="smcatt-label"><?= $escaper->escapeHtml($item['label']) ?></span>
+                            <?php if ($item['type'] === 'link'): ?>
+                                <span class="smcatt-external" aria-hidden="true">&#8599;</span>
+                            <?php endif; ?>
+                            <?php if ($size && $item['size'] > 0): ?>
+                                <span class="smcatt-size"><?= $escaper->escapeHtml($block->size($item)) ?></span>
+                            <?php endif; ?>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    <?php endforeach; ?>
+</div>

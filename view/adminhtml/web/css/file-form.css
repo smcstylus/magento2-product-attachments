@@ -1,0 +1,20 @@
+/* SMCstylus_ProductAttachments - file form. Copyright (c) 2026 Mihai Calin Simion, MIT, see the LICENSE file. */
+.smcatt-form { max-width: 960px; }
+.smcatt-bar { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 16px; }
+.smcatt-bar .primary { order: 3; }
+.smcatt-hint, .smcatt-muted { color: #6b6b6b; font-size: 12px; margin-top: 4px; }
+.smcatt-muted { margin: 0 12px; }
+.smcatt-inline { display: inline-block; margin-right: 16px; }
+.smcatt-actions { margin-top: 8px; }
+.smcatt-store { border: 1px solid #e3e3e3; border-radius: 3px; margin-bottom: 8px; padding: 8px 12px; }
+.smcatt-store summary { cursor: pointer; font-weight: 600; }
+.smcatt-store .admin__fieldset { margin: 0; }
+.smcatt-products th, .smcatt-products td { padding: 8px 12px; text-align: left; }
+.smcatt-picker { position: relative; }
+.smcatt-results { background: #fff; border: 1px solid #ccc; box-shadow: 0 4px 12px rgba(0,0,0,.15); list-style: none; margin: 2px 0 0; max-height: 260px; overflow: auto; padding: 0; position: absolute; width: 100%; z-index: 20; }
+.smcatt-results li { cursor: pointer; padding: 8px 12px; }
+.smcatt-results li:hover, .smcatt-results li:focus { background: #f1f1f1; }
+.smcatt-results li.none { color: #6b6b6b; cursor: default; }
+.smcatt-products { margin: 8px 0 16px; width: 100%; }
+.smcatt-pos { width: 80px; }
+.smcatt-form [hidden] { display: none !important; }

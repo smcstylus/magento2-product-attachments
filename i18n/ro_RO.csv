@@ -1,0 +1,559 @@
+SMCstylus Product Attachments - Help,SMCstylus Product Attachments - Ajutor
+SMCstylus Product Attachments - About,SMCstylus Product Attachments - Despre
+SMCstylus Modules,Module SMCstylus
+Product Attachments,Atașamente produse
+View and Edit Files,Vizualizare și editare fișiere
+Delete Files and Mass Actions,Ștergere fișiere și acțiuni în masă
+Sections,Secțiuni
+Icons,Iconițe
+Import and Export,Import și export
+Automatic Rules,Reguli automate
+Download Analytics,Statistici descărcări
+Configuration,Configurare
+About Page,Pagina Despre
+Files,Fișiere
+Rules,Reguli
+Import / Export,Import / Export
+Analytics,Statistici
+Settings,Setări
+Help,Ajutor
+About,Despre
+General,General
+Enable Attachments,Activează atașamentele
+Off hides the tab on product pages and answers 404 for every download.,Oprit: ascunde tab-ul de pe paginile de produs și răspunde 404 la orice descărcare.
+Default Mode,Mod implicit
+How a new file opens: saved to disk or shown in the browser. Each file can override it.,Cum se deschide un fișier nou: salvat pe disc sau afișat în browser. Fiecare fișier îl poate schimba.
+Product Page Tab,Tab pe pagina produsului
+Customer Groups That See the Tab,Grupurile de clienți care văd tab-ul
+Nothing selected means all groups.,"Dacă nu selectezi nimic, toate grupurile."
+Tab Title,Titlul tab-ului
+The default title is translated for each store view language. Ignored when the theme's tab manager controls product tabs.,Titlul implicit este tradus în limba fiecărui magazin. Ignorat când managerul de taburi al temei controlează taburile produsului.
+Tab Position,Poziția tab-ului
+Show File Icon,Afișează iconița fișierului
+Show File Size,Afișează mărimea fișierului
+Uploads,Încărcări
+Allowed Extensions,Extensii permise
+"Comma separated. The file type is also checked from the content, so a renamed file is refused.","Separate prin virgulă. Tipul fișierului se verifică și după conținut, deci un fișier redenumit este refuzat."
+Maximum File Size (MB),Mărime maximă fișier (MB)
+The PHP and web server upload limits still apply.,Limitele de încărcare ale PHP și ale serverului web se aplică în continuare.
+Orders and Emails,Comenzi și emailuri
+Show on the Order Page,Afișează pe pagina comenzii
+Show in Order Emails,Afișează în emailurile comenzii
+"Links only, no files are attached.","Doar linkuri, nu se atașează fișiere."
+Keep Raw Downloads (months),Păstrează descărcările brute (luni)
+Daily totals are kept forever. 0 keeps the raw rows forever too.,Totalurile zilnice se păstrează pentru totdeauna. 0 păstrează și rândurile brute pentru totdeauna.
+Count Robots,Numără roboții
+Off leaves search engines and other robots out of the statistics.,Oprit: motoarele de căutare și ceilalți roboți nu intră în statistici.
+Download Limit,Limită de descărcări
+"Only for logged-in customers, per customer and file. Visitors are never limited.","Doar pentru clienții autentificați, per client și fișier. Vizitatorii nu sunt limitați niciodată."
+Limit Downloads,Limitează descărcările
+Downloads Allowed,Descărcări permise
+0 means no limit.,0 înseamnă fără limită.
+Period (days),Perioadă (zile)
+Download,Descărcare
+Preview in the browser,Previzualizare în browser
+After the description,După descriere
+Last tab,Ultimul tab
+Documents,Documente
+1. Overview,1. Prezentare
+Permission,Permisiune
+Allows,Permite
+The settings page.,Pagina de setări.
+What it does,Ce face
+Datasheets on the product page,Fișe tehnice pe pagina produsului
+"Shows the PDF datasheets and other documents of a product in a tab, with a label, icon and size for each store view.","Afișează fișele tehnice PDF și alte documente ale unui produs într-un tab, cu etichetă, iconiță și mărime pentru fiecare magazin."
+Secure downloads,Descărcări securizate
+"Files are kept outside the public folder and served only through a private link that checks the store view, the customer group and the file type.","Fișierele sunt păstrate în afara folderului public și se servesc doar printr-un link privat care verifică magazinul, grupul clientului și tipul fișierului."
+Download statistics,Statistici descărcări
+"Counts the downloads per file, product and store view, without storing any IP address.","Numără descărcările per fișier, produs și magazin, fără să păstreze nicio adresă IP."
+Attachment %1 does not exist.,Atașamentul %1 nu există.
+Attachment storage is not writable.,Spațiul de stocare al atașamentelor nu poate fi scris.
+Could not generate a unique attachment token.,Nu s-a putut genera un token unic pentru atașament.
+Invalid attachment file extension.,Extensie de fișier invalidă pentru atașament.
+Invalid attachment mode.,Mod de atașament invalid.
+Invalid attachment token.,Token de atașament invalid.
+Invalid attachment type.,Tip de atașament invalid.
+Invalid link address.,Adresă de link invalidă.
+The attachment file already exists.,Fișierul atașamentului există deja.
+The attachment file is missing.,Fișierul atașamentului lipsește.
+The attachment source file cannot be read.,Fișierul sursă al atașamentului nu poate fi citit.
+The path is outside the attachment storage.,Calea este în afara spațiului de stocare al atașamentelor.
+This attachment has no stored file.,Acest atașament nu are fișier stocat.
+"The token, extension and type of an attachment cannot be changed.","Tokenul, extensia și tipul unui atașament nu pot fi modificate."
+The file name contains a forbidden part (.%1).,Numele fișierului conține o parte interzisă (.%1).
+"The file type "".%1"" is not allowed.",Tipul de fișier „.%1” nu este permis.
+The file is missing or empty.,Fișierul lipsește sau este gol.
+The file is larger than %1 MB.,Fișierul depășește %1 MB.
+The file content does not match its extension.,Conținutul fișierului nu corespunde extensiei.
+The file contains active content (script or markup).,Fișierul conține conținut activ (script sau markup).
+The upload failed.,Încărcarea a eșuat.
+The file name contains invalid characters.,Numele fișierului conține caractere nevalide.
+The file is larger than the server upload limit.,Fișierul depășește limita de încărcare a serverului.
+No file was selected.,Nu a fost selectat niciun fișier.
+Nothing selected.,Nimic selectat.
+Assign files to products,Atribuie fișiere produselor
+%1 file(s) assigned to %2 product(s).,%1 fișier(e) atribuit(e) la %2 produs(e).
+These SKUs do not exist and were skipped: %1,Aceste SKU-uri nu există și au fost sărite: %1
+No SKU was given.,Nu a fost dat niciun SKU.
+%1 file(s) deleted.,%1 fișier(e) șters(e).
+Nothing deleted.,Nimic șters.
+The file was deleted.,Fișierul a fost șters.
+%1 file(s) deactivated.,%1 fișier(e) dezactivat(e).
+The file was saved.,Fișierul a fost salvat.
+Product Attachments - Files,Atașamente produs - Fișiere
+%1 file(s) activated.,%1 fișier(e) activat(e).
+New file,Fișier nou
+Activate,Activează
+Deactivate,Dezactivează
+Assign to products by SKU,Atribuie produselor după SKU
+Delete,Șterge
+Delete files,Șterge fișiere
+Delete the selected files and their stored copies? Product pages will stop showing them.,Ștergi fișierele selectate și copiile lor stocate? Paginile de produs nu le vor mai arăta.
+Code,Cod
+Label,Etichetă
+File,Fișier
+Link,Link
+Type,Tip
+Extension,Extensie
+Size,Mărime
+Products,Produse
+Downloads,Descărcări
+Active,Activ
+Needs review,Necesită verificare
+Customer groups,Grupuri de clienți
+Product SKUs,SKU-uri produse
+"One SKU per line, or separated by commas",Un SKU pe linie sau separate prin virgulă
+%1 file(s) will be added to every product listed. SKUs that do not exist are reported and skipped. Products that already have the file keep their position.,%1 fișier(e) vor fi adăugate la fiecare produs din listă. SKU-urile care nu există sunt raportate și sărite. Produsele care au deja fișierul își păstrează poziția.
+Assign,Atribuie
+Cancel,Anulează
+Back,Înapoi
+Save,Salvează
+Kind,Fel
+Upload a file,Încarcă un fișier
+External link,Link extern
+Allowed: %1. Maximum %2 MB.,Permise: %1. Maximum %2 MB.
+Current file,Fișier curent
+Replace file,Înlocuiește fișierul
+Leave empty to keep the current file. A replaced file gets a new public link; the old link stops working.,Lasă gol ca să păstrezi fișierul curent. Un fișier înlocuit primește un link public nou; linkul vechi nu mai funcționează.
+Link address,Adresa linkului
+Opens as,Se deschide ca
+Open in the browser,Deschide în browser
+Section,Secțiune
+No section,Fără secțiune
+Status,Stare
+Needs review (untick when checked),Necesită verificare (debifează după ce ai verificat)
+Who can see it,Cine îl poate vedea
+Everyone,Toată lumea
+Logged-in customers only,Doar clienții autentificați
+"Nothing selected means everyone, guests included.","Dacă nu selectezi nimic, îl văd toți, inclusiv vizitatorii neautentificați."
+Label and visibility per store view,Etichetă și vizibilitate pe magazin
+Download name,Nume la descărcare
+Use default,Folosește valoarea implicită
+Visible,Vizibil
+Yes,Da
+No,Nu
+Find a product,Caută un produs
+Type a SKU or a name,Scrie un SKU sau un nume
+SKU,SKU
+Name,Nume
+Position,Poziție
+Remove,Elimină
+Or paste SKUs,Sau lipește SKU-uri
+Added when you save. Unknown SKUs are reported and skipped.,Se adaugă la salvare. SKU-urile necunoscute sunt raportate și sărite.
+The file could not be saved.,Fișierul nu a putut fi salvat.
+The new file must have a new token.,Fișierul nou trebuie să aibă un token nou.
+The uploaded file data is invalid.,Datele fișierului încărcat sunt invalide.
+The file could not be replaced. The previous file was kept.,Fișierul nu a putut fi înlocuit. Fișierul anterior a fost păstrat.
+Add file,Adaugă fișier
+All store views (default values),Toate magazinele (valori implicite)
+No product found.,Niciun produs găsit.
+Delete file,Șterge fișierul
+Delete this file and its stored copy? Product pages will stop showing it.,Ștergi acest fișier și copia lui stocată? Paginile de produs nu îl vor mai arăta.
+Edit,Editează
+"Delete ""%1"" and its stored file? Product pages will stop showing it.",Ștergi „%1” și fișierul lui stocat? Paginile de produs nu îl vor mai arăta.
+"The other changes were saved, but the file was not replaced: %1","Celelalte modificări au fost salvate, dar fișierul nu a fost înlocuit: %1"
+The label can have at most 255 characters.,Eticheta poate avea cel mult 255 de caractere.
+The download name can have at most 255 characters.,Numele de descărcare poate avea cel mult 255 de caractere.
+These product IDs do not exist: %1,Aceste ID-uri de produs nu există: %1
+Selects the current groups except NOT LOGGED IN.,"Selectează grupurile actuale, în afară de NOT LOGGED IN."
+Attachments,Atașamente
+No files are linked to this product by hand.,Niciun fișier nu este legat manual de acest produs.
+Add an existing file: type a label or code,Adaugă un fișier existent: scrie o etichetă sau un cod
+No matching files.,Niciun fișier potrivit.
+Upload a new file,Încarcă un fișier nou
+Uploading...,Se încarcă...
+Added by rules (read-only),Adăugate de reguli (doar citire)
+Changes are saved with the product. A newly uploaded file is stored at once and appears in the Files list even if the product is not saved.,Modificările se salvează odată cu produsul. Un fișier încărcat acum este stocat imediat și apare în lista Fișiere chiar dacă produsul nu este salvat.
+"The product was saved, but its attachments were not.","Produsul a fost salvat, dar atașamentele nu."
+Ignored when the theme's tab manager controls product tabs.,Ignorat când managerul de taburi al temei controlează taburile produsului.
+The icon was deleted.,Pictograma a fost ștearsă.
+Choose an image to upload.,Alege o imagine de încărcat.
+"An icon for "".%1"" already exists. Use Replace in the list.",Există deja o pictogramă pentru „.%1”. Folosește Înlocuiește din listă.
+"The icon for "".%1"" was saved.",Pictograma pentru „.%1” a fost salvată.
+Product Attachments - Icons,Atașamente produs - Pictograme
+New image,Imagine nouă
+Image,Imagine
+"PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. It replaces the colored badge of that extension on the product page; extensions without an icon keep the badge.","PNG, JPG sau WebP, până la 512 KB și 512 x 512 pixeli. Înlocuiește insigna colorată a acelei extensii pe pagina produsului; extensiile fără pictogramă păstrează insigna."
+Replace icon,Înlocuiește pictograma
+Add icon,Adaugă pictogramă
+Preview,Previzualizare
+Updated,Actualizat
+Actions,Acțiuni
+Replace,Înlocuiește
+Delete this icon? The badge is shown again.,Ștergi această pictogramă? Insigna va fi afișată din nou.
+No icons yet. Every extension shows its colored badge.,Nicio pictogramă încă. Fiecare extensie afișează insigna ei colorată.
+The extension must be 1 to 10 letters or digits.,Extensia trebuie să aibă 1 până la 10 litere sau cifre.
+The icon folder is not writable.,Folderul pictogramelor nu poate fi scris.
+The icon could not be stored.,Pictograma nu a putut fi stocată.
+The icon is larger than %1 KB.,Pictograma este mai mare de %1 KB.
+"The icon must be a PNG, JPG or WebP image.","Pictograma trebuie să fie o imagine PNG, JPG sau WebP."
+The icon must be at most %1 x %1 pixels.,Pictograma poate avea cel mult %1 x %1 pixeli.
+No icon exists for this extension.,Nu există nicio pictogramă pentru această extensie.
+The icons are being changed by someone else. Try again.,Pictogramele sunt modificate de altcineva. Încearcă din nou.
+The icon could not be saved. See the log.,Pictograma nu a putut fi salvată. Vezi jurnalul.
+The icon could not be deleted. See the log.,Pictograma nu a putut fi ștearsă. Vezi jurnalul.
+Import from Amasty,Importă din Amasty
+"The import copies the Amasty attachments, their labels, links, icons and download history into this module. Amasty tables and files are only read. It runs from the command line, because it copies many files.","Importul copiază atașamentele Amasty, etichetele, legăturile, pictogramele și istoricul descărcărilor în acest modul. Tabelele și fișierele Amasty sunt doar citite. Rulează din linia de comandă, pentru că copiază multe fișiere."
+"Run this command on the server, as the web user:","Rulează această comandă pe server, ca utilizator web:"
+Running it again creates nothing twice. Add --dry-run to only see the report.,"Rulată din nou, nu creează nimic de două ori. Adaugă --dry-run ca să vezi doar raportul."
+Dry-run report,Raport de probă
+Amasty files: %1,Fișiere Amasty: %1
+Products with attachments: %1,Produse cu atașamente: %1
+Download rows: %1,Rânduri de descărcare: %1
+Already imported: %1,Deja importate: %1
+Run dry-run,Rulează simularea
+The Amasty tables are not there; nothing to import.,Tabelele Amasty nu există; nu e nimic de importat.
+The section was deleted. Its files are now without a section.,Secțiunea a fost ștearsă. Fișierele ei sunt acum fără secțiune.
+The section could not be deleted. See the log.,Secțiunea nu a putut fi ștearsă. Vezi jurnalul.
+The section was saved.,Secțiunea a fost salvată.
+The section could not be saved. See the log.,Secțiunea nu a putut fi salvată. Vezi jurnalul.
+Product Attachments - Sections,Product Attachments - Secțiuni
+"Letters a-z, digits, ""_"" and ""-"". Shown when a section has no title.","Litere a-z, cifre, „_” și „-”. Se afișează când o secțiune nu are titlu."
+Sections are shown from the lowest position up; files without a section come first.,Secțiunile se afișează de la cea mai mică poziție în sus; fișierele fără secțiune vin primele.
+Title (all store views),Titlu (toate vizualizările magazinului)
+Save section,Salvează secțiunea
+Add section,Adaugă secțiune
+"Delete this section? Its files stay, without a section.","Ștergi această secțiune? Fișierele rămân, fără secțiune."
+No sections yet. Files are listed without headings.,Nicio secțiune încă. Fișierele sunt listate fără titluri.
+"The code may only contain a-z, 0-9, ""_"" and ""-"" (up to 64 characters).","Codul poate conține doar a-z, 0-9, „_” și „-” (maximum 64 de caractere)."
+The default title is required.,Titlul implicit este obligatoriu.
+A section with this code already exists.,Există deja o secțiune cu acest cod.
+This section no longer exists.,Această secțiune nu mai există.
+The rule was deleted. The files it added are removed from those products.,Regula a fost ștearsă. Fișierele adăugate de ea sunt scoase de pe acele produse.
+The rule could not be deleted. See the log.,Regula nu a putut fi ștearsă. Vezi jurnalul.
+The rule was saved. It matches %1 product(s).,Regula a fost salvată. Se potrivește cu %1 produs(e).
+The rule could not be saved. See the log.,Regula nu a putut fi salvată. Vezi jurnalul.
+The rule was applied. It matches %1 product(s).,Regula a fost aplicată. Se potrivește cu %1 produs(e).
+This rule no longer exists.,Această regulă nu mai există.
+The rule could not be applied. See the log.,Regula nu a putut fi aplicată. Vezi jurnalul.
+Product Attachments - Rules,Product Attachments - Reguli
+Product Attachments - Rule,Product Attachments - Regulă
+Choose a file,Alege un fișier
+The file every matching product gets. A product that already has it linked by hand keeps its own position.,Fișierul pe care îl primește fiecare produs potrivit. Un produs care îl are deja legat manual își păstrează poziția.
+Priority,Prioritate
+"Orders the files that rules add on a product page: lowest first, after the files linked by hand.","Ordonează fișierele adăugate de reguli pe pagina produsului: cele mai mici primele, după fișierele legate manual."
+Category means the categories a product is assigned to directly. Attribute values are checked in the default scope.,Categorie înseamnă categoriile la care produsul este atribuit direct. Valorile atributelor se verifică în scopul implicit.
+Save and apply,Salvează și aplică
+Add rule,Adaugă regulă
+"A rule adds a file to every product that meets its conditions. It is re-checked when the rule or a product is saved, after imports and mass updates, and every night at 03:30.","O regulă adaugă un fișier fiecărui produs care îndeplinește condițiile ei. Este reverificată la salvarea regulii sau a unui produs, după importuri și actualizări în masă și în fiecare noapte la 03:30."
+Apply now,Aplică acum
+Delete this rule? The file is removed from the products it added.,Ștergi această regulă? Fișierul este scos de pe produsele la care l-a adăugat.
+No rules yet.,Nicio regulă încă.
+The rule needs a name.,Regula are nevoie de un nume.
+Choose the file this rule adds.,Alege fișierul pe care îl adaugă această regulă.
+The rule contains a condition this module does not know.,Regula conține o condiție necunoscută acestui modul.
+Add at least one condition: a rule without conditions would match nothing.,Adaugă cel puțin o condiție: o regulă fără condiții nu s-ar potrivi cu nimic.
+Conditions Combination,Combinație de condiții
+Product Attribute,Atribut de produs
+Attribute Set,Set de atribute
+Category,Categorie
+Conditions,Condiții
+The rule is nested too deeply.,Regula este imbricată prea adânc.
+Every condition group needs at least one condition.,Fiecare grup de condiții are nevoie de cel puțin o condiție.
+Disabled and not-visible products also match; the file only shows where the product is shown.,Se potrivesc și produsele dezactivate și nevizibile; fișierul apare doar acolo unde produsul este afișat.
+Attachments list,Listă de atașamente
+Download files picked by code or section,Fișiere de descărcat alese după cod sau secțiune
+Heading,Titlu
+File codes,Coduri de fișier
+"Comma separated, shown in this order.","Separate prin virgulă, afișate în această ordine."
+Section code,Cod secțiune
+All active files of this section.,Toate fișierele active ale acestei secțiuni.
+The file could not be read.,Fișierul nu a putut fi citit.
+There is no previewed upload. Upload the file again.,Nu există nicio încărcare previzualizată. Încarcă din nou fișierul.
+The upload was discarded. Nothing was changed.,Încărcarea a fost anulată. Nu s-a modificat nimic.
+The import failed. Nothing more was written.,Importul a eșuat. Nu s-a mai scris nimic.
+The export failed.,Exportul a eșuat.
+Export CSV,Exportă CSV
+Export ZIP with files,Exportă ZIP cu fișiere
+Create,Creează
+Update,Actualizează
+No change,Fără modificări
+Error,Eroare
+Created,Creat
+Result,Rezultat
+Changes,Modificări
+Notes,Observații
+Showing the first %1 of %2 rows (errors first).,Se afișează primele %1 din %2 rânduri (erorile primele).
+CSV and ZIP import and export,Import și export CSV și ZIP
+Import result,Rezultatul importului
+"%1 created, %2 updated, %3 without change, %4 rejected.","%1 create, %2 actualizate, %3 fără modificări, %4 respinse."
+Preview of %1,Previzualizare pentru %1
+"%1 to create, %2 to update, %3 without change, %4 with errors. Nothing has been written yet.","%1 de creat, %2 de actualizat, %3 fără modificări, %4 cu erori. Nu s-a scris încă nimic."
+Apply import,Aplică importul
+Discard,Renunță
+Rows with errors are skipped; the other rows are applied from the stored upload.,Rândurile cu erori sunt omise; celelalte rânduri se aplică din încărcarea stocată.
+CSV or ZIP file,Fișier CSV sau ZIP
+"A ZIP holds one CSV at its top level and the files in a files/ folder; the ""file"" column is the path inside files/. A plain CSV can only change existing attachments and add links.",Un ZIP conține un CSV la rădăcină și fișierele în folderul files/; coloana „file” este calea din files/. Un CSV simplu poate doar modifica atașamentele existente și adăuga linkuri.
+Preview import,Previzualizează importul
+Export,Export
+"Exports every attachment in the same format the import reads. To export only some, select them in the files grid and use the Export actions.","Exportă toate atașamentele în formatul pe care îl citește importul. Pentru a exporta doar o parte, selectează-le în grila de fișiere și folosește acțiunile de export."
+"Columns: file_code, type (file or link), file, url, mode, section (code), active (1 or 0), groups and skus (separated by |, a SKU with a position is SKU#position), label, filename and visible, and the same three with [store_view_code] for a store view. An empty cell in a store column means ""use the default"". Leave a column out to leave that field unchanged.","Coloane: file_code, type (file sau link), file, url, mode, section (cod), active (1 sau 0), groups și skus (separate prin |, un SKU cu poziție este SKU#poziție), label, filename și visible, iar aceleași trei cu [cod_store_view] pentru un store view. O celulă goală într-o coloană de store înseamnă „folosește valoarea implicită”. Omite o coloană pentru a lăsa câmpul neschimbat."
+Nothing to export.,Nimic de exportat.
+The export folder cannot be created.,Folderul de export nu poate fi creat.
+"No file was uploaded, or the upload failed.",Nu s-a încărcat niciun fișier sau încărcarea a eșuat.
+Upload a .csv or a .zip file.,Încarcă un fișier .csv sau .zip.
+The CSV is larger than %1 MB.,CSV-ul este mai mare de %1 MB.
+The upload could not be stored.,Încărcarea nu a putut fi stocată.
+The previewed upload is gone. Upload the file again.,Încărcarea previzualizată nu mai există. Încarcă din nou fișierul.
+The CSV must be UTF-8.,CSV-ul trebuie să fie UTF-8.
+The CSV has more than %1 rows.,CSV-ul are mai mult de %1 rânduri.
+The CSV is empty.,CSV-ul este gol.
+Unknown column: %1,Coloană necunoscută: %1
+Unknown store view code in column %1,Cod de store view necunoscut în coloana %1
+The CSV needs a file_code column.,CSV-ul are nevoie de o coloană file_code.
+"file_code is empty or has characters other than letters, digits, ""."", ""_"" and ""-"" (up to 64).","file_code este gol sau are alte caractere decât litere, cifre, „.”, „_” și „-” (maximum 64)."
+"type must be ""file"" or ""link"".",type trebuie să fie „file” sau „link”.
+The type of an existing attachment cannot change.,Tipul unui atașament existent nu poate fi schimbat.
+"mode must be ""download"" or ""inline"".",mode trebuie să fie „download” sau „inline”.
+active must be 1 or 0.,active trebuie să fie 1 sau 0.
+Unknown section: %1,Secțiune necunoscută: %1
+Unknown customer group: %1,Grup de clienți necunoscut: %1
+Unknown SKU: %1,SKU necunoscut: %1
+"visible must be 1, 0 or empty.","visible trebuie să fie 1, 0 sau gol."
+url must be an http(s) address.,url trebuie să fie o adresă http(s).
+A new file attachment needs a file.,Un atașament nou de tip fișier are nevoie de un fișier.
+"A new file needs a ZIP upload (files/ folder), a CSV has no files.",Un fișier nou are nevoie de un ZIP (folderul files/); un CSV nu conține fișiere.
+The file path is not allowed.,Calea fișierului nu este permisă.
+"File ""%1"" rejected: %2",Fișierul „%1” a fost respins: %2
+The row could not be saved.,Rândul nu a putut fi salvat.
+The import folder cannot be created.,Folderul de import nu poate fi creat.
+Invalid import token.,Token de import invalid.
+The ZIP is larger than %1 MB.,ZIP-ul este mai mare de %1 MB.
+The ZIP file cannot be read.,Fișierul ZIP nu poate fi citit.
+The ZIP has more than %1 entries.,ZIP-ul are mai mult de %1 intrări.
+ZIP entry skipped (unsafe path): %1,Intrare ZIP omisă (cale nesigură): %1
+ZIP entry skipped (duplicate name): %1,Intrare ZIP omisă (nume duplicat): %1
+The ZIP must contain exactly one CSV file at its top level.,ZIP-ul trebuie să conțină exact un fișier CSV la rădăcină.
+"The file ""%1"" is not in the ZIP (under files/).",Fișierul „%1” nu este în ZIP (sub files/).
+The ZIP entry cannot be read.,Intrarea ZIP nu poate fi citită.
+The ZIP entry is too large.,Intrarea ZIP este prea mare.
+Enable cookies to download this file.,Activați cookie-urile pentru a descărca acest fișier.
+Too many downloads at once. Try again in a few seconds.,Prea multe descărcări simultane. Încercați din nou peste câteva secunde.
+The file could not be opened.,Fișierul nu a putut fi deschis.
+Open the file,Deschide fișierul
+Public link,Link public
+Download Protection,Protecția descărcărilor
+Keeps robots and download tools from hammering the server. Administrators opening a file from the admin are never limited or counted.,Împiedică roboții și programele de descărcare să suprasolicite serverul. Administratorii care deschid un fișier din panou nu sunt niciodată limitați sau numărați.
+Simultaneous Downloads per Visitor,Descărcări simultane per vizitator
+"How many files one visitor can download at the same moment (a logged-in customer, or a guest's browser). Further downloads are refused with ""Too many downloads at once"" until one finishes. 0 means no limit.",Câte fișiere poate descărca un vizitator în același timp (un client autentificat sau browserul unui vizitator). Următoarele descărcări sunt refuzate cu „Prea multe descărcări simultane” până se termină una. 0 înseamnă fără limită.
+Simultaneous Downloads per Network,Descărcări simultane per rețea
+"The same, for everyone behind one internet address (also catches clients that refuse cookies). Verified robots are limited by this too. The address is hashed and never stored. 0 means no limit.","Același lucru, pentru toți cei din spatele unei adrese de internet (prinde și clienții care refuză cookie-urile). Roboții verificați sunt limitați și ei de aceasta. Adresa este criptată (hash) și nu se stochează niciodată. 0 înseamnă fără limită."
+Require Cookies to Download,Cookie-uri obligatorii pentru descărcare
+"Yes: a visitor whose browser refuses cookies gets ""Enable cookies to download this file"" instead of the file. The cookie (smcatt_dev) is a random code that lasts until the browser closes and is linked to nothing. Links to other websites are not affected.",Da: un vizitator al cărui browser refuză cookie-urile primește „Activați cookie-urile pentru a descărca acest fișier” în loc de fișier. Cookie-ul (smcatt_dev) este un cod aleatoriu care ține până se închide browserul și nu este legat de nimic. Link-urile către alte site-uri nu sunt afectate.
+Let Verified Indexing Robots Download Without Cookies,Permite roboților de indexare verificați să descarce fără cookie-uri
+Yes keeps your files searchable. A robot is accepted only when its user-agent matches a row below AND its address is proven (see the table).,Da păstrează fișierele căutabile. Un robot este acceptat doar dacă user-agent-ul său se potrivește cu un rând de mai jos ȘI adresa lui este dovedită (vezi tabelul).
+Indexing Robots,Roboți de indexare
+"<b>User-agent contains</b>: text found in the robot's name (case-insensitive; several separated by commas). <b>Host ends in</b>: domains its address must resolve to (reverse DNS, confirmed by a forward lookup), separated by commas. <b>IP ranges</b>: addresses or CIDR ranges (IPv4 / IPv6) separated by commas. <b>Official IP list URL</b>: an https address of the list the robot's operator publishes (JSON); it is downloaded every day and a failed download keeps the previous list. A robot is verified when the user-agent matches AND the address is proven by any of the three. An active row needs at least one. Rows marked inactive are kept as a reminder: their operator publishes nothing that can be checked.","<b>User-agent contains</b>: textul din numele robotului (fără diferență majuscule/minuscule; mai multe separate prin virgulă). <b>Host ends in</b>: domeniile către care trebuie să se rezolve adresa lui (DNS invers, confirmat printr-o căutare directă), separate prin virgulă. <b>IP ranges</b>: adrese sau intervale CIDR (IPv4 / IPv6) separate prin virgulă. <b>Official IP list URL</b>: adresa https a listei publicate de operatorul robotului (JSON); se descarcă zilnic, iar o descărcare eșuată păstrează lista anterioară. Un robot este verificat când user-agent-ul se potrivește ȘI adresa este dovedită prin oricare din cele trei. Un rând activ are nevoie de cel puțin una. Rândurile inactive sunt păstrate ca aducere-aminte: operatorul lor nu publică nimic ce poate fi verificat."
+Robots: every row needs a name.,Roboți: fiecare rând are nevoie de un nume.
+"Robots, ""%1"": the user-agent text is required (at least 3 characters per word, no spaces; separate several with commas).","Roboți, „%1”: textul user-agent este obligatoriu (cel puțin 3 caractere per cuvânt, fără spații; mai multe separate prin virgulă)."
+"Robots, ""%1"": ""%2"" is not a valid domain.","Roboți, „%1”: „%2” nu este un domeniu valid."
+"Robots, ""%1"": ""%2"" is not a valid IP range.","Roboți, „%1”: „%2” nu este un interval IP valid."
+"Robots, ""%1"": the IP list address must be a valid https:// URL.","Roboți, „%1”: adresa listei de IP-uri trebuie să fie un URL https:// valid."
+"Robots, ""%1"": an active row needs a domain, an IP range or an IP list address, otherwise anyone could pretend to be this robot.","Roboți, „%1”: un rând activ are nevoie de un domeniu, un interval IP sau o adresă de listă IP, altfel oricine s-ar putea da drept acest robot."
+User-agent contains,User-agent conține
+Host ends in,Host se termină în
+IP ranges,Intervale IP
+Official IP list URL,URL listă oficială IP
+Add robot,Adaugă robot
+Record,Înregistrare
+"Record numbers count the CSV records, the header being record 1; a cell with line breaks is still one record.","Numerele numără înregistrările din CSV, antetul fiind înregistrarea 1; o celulă cu întreruperi de rând rămâne o singură înregistrare."
+The same file_code appears again (first in record %1).,Același file_code apare din nou (prima dată în înregistrarea %1).
+A CSV record has more than %1 columns or is longer than %2 KB.,O înregistrare din CSV are mai mult de %1 coloane sau depășește %2 KB.
+The product links of this attachment were left unchanged because of the unknown SKU(s).,Legăturile cu produsele ale acestui atașament au rămas neschimbate din cauza SKU-urilor necunoscute.
+The ZIP is refused: an entry is compressed more than %1 times.,ZIP-ul este refuzat: o intrare este comprimată de mai mult de %1 ori.
+The ZIP expands to more than %1 MB.,ZIP-ul se dezarhivează la mai mult de %1 MB.
+The ZIP entry cannot be written (disk full?).,Intrarea din ZIP nu poate fi scrisă (disc plin?).
+The ZIP entry is damaged (shorter than its header says).,Intrarea din ZIP este deteriorată (mai scurtă decât indică antetul).
+The export ZIP cannot be created.,ZIP-ul de export nu poate fi creat.
+The export file cannot be created.,Fișierul de export nu poate fi creat.
+The ZIP has two entries with the same name.,ZIP-ul conține două intrări cu același nume.
+Simultaneous downloads must be a whole number from 0 to 50.,Descărcările simultane trebuie să fie un număr întreg între 0 și 50.
+"Robots, ""%1"": ""%2"" is too wide (at least /8 for IPv4, /16 for IPv6).","Roboți, „%1”: „%2” este prea larg (cel puțin /8 pentru IPv4, /16 pentru IPv6)."
+Attachments Analytics,Statistici atașamente
+Last 7 days,Ultimele 7 zile
+Last 30 days,Ultimele 30 de zile
+Last 90 days,Ultimele 90 de zile
+This year,Anul acesta
+All time,Tot timpul
+Custom range,Interval ales
+Period,Perioadă
+From,De la
+To,Până la
+Store view,Store view
+All store views,Toate store view-urile
+Customer group,Grup de clienți
+All groups,Toate grupurile
+Chart by,Grafic pe
+Automatic,Automat
+Day,Zi
+Week,Săptămână
+Month,Lună
+day,zi
+week,săptămână
+month,lună
+Include robots,Include roboții
+Show,Arată
+Period %1 to %2. Days are UTC calendar days. Downloads by administrators are never counted.,Perioada %1 – %2. Zilele sunt zile calendaristice UTC. Descărcările făcute de administratori nu se numără niciodată.
+Total downloads,Total descărcări
+Files downloaded,Fișiere descărcate
+Unknown,Necunoscut
+Top store view,Store view-ul de top
+Downloads per %1,Descărcări pe %1
+No downloads in this period.,Nicio descărcare în această perioadă.
+Show the data as a table,Arată datele ca tabel
+Top files,Cele mai descărcate fișiere
+Top products,Cele mai descărcate produse
+Product,Produs
+By store view,Pe store view
+By customer group,Pe grup de clienți
+%1 downloads from %2 to %3. The same numbers are in the table below the chart.,%1 descărcări între %2 și %3. Aceleași cifre sunt în tabelul de sub grafic.
+Product Attachments - Import / Export,Atașamente produse - Import / Export
+"Product Attachments puts documents (datasheets, manuals, certificates, images) on product pages. Every file is kept outside the public folder and is downloaded only through a private link of the form `/smcfile/get/<token>/<file name>`; nobody can guess or list these links.","Product Attachments pune documente (fișe tehnice, manuale, certificate, imagini) pe paginile de produs. Fiecare fișier este păstrat în afara folderului public și se descarcă doar printr-un link privat de forma `/smcfile/get/<token>/<nume fișier>`; linkurile nu pot fi ghicite sau listate."
+"The menu is Catalog > Product Attachments (SMCstylus Modules): Files, Sections, Icons, Rules, Import / Export, Analytics, Settings, Help and About. Analytics is also under Reports > Products. Each screen is explained below.","Meniul este Catalog > Product Attachments (Module SMCstylus): Fișiere, Secțiuni, Iconițe, Reguli, Import / Export, Statistici, Setări, Ajutor și Despre. Statisticile sunt și în Rapoarte > Produse. Fiecare ecran este explicat mai jos."
+"A file is stored once and can be shown on many products. The list shows the code, the label, the type, the size, how many products use it, how many times it was downloaded, who sees it and whether it is active. Search, filters and the mass actions Activate, Deactivate, Assign to products by SKU, Delete, Export CSV and Export ZIP work on the selected rows, or on every row that matches the search when you choose Select All.","Un fișier se stochează o singură dată și poate apărea la multe produse. Lista arată codul, eticheta, tipul, mărimea, câte produse îl folosesc, de câte ori a fost descărcat, cine îl vede și dacă este activ. Căutarea, filtrele și acțiunile în masă Activează, Dezactivează, Atribuie produselor după SKU, Șterge, Export CSV și Export ZIP lucrează pe rândurile bifate sau, cu Selectează tot, pe toate rândurile care se potrivesc căutării."
+Adding and editing a file,Adăugarea și editarea unui fișier
+"Add file: upload a file from your computer, or enter an external link (a web address). A link is not stored here; the visitor is sent to it after the same checks as a file, and it counts as a download.",Adaugă fișier: încarcă un fișier de pe calculator sau introdu un link extern (o adresă web). Linkul nu este stocat aici; vizitatorul este trimis la el după aceleași verificări ca la un fișier și se numără ca descărcare.
+"Code: a short unique name (the same code is used by the CSV, the widget and the rules). Label: the name visitors see. File name: the name the browser saves it under; empty uses the label.","Cod: un nume scurt și unic (același cod îl folosesc CSV-ul, widgetul și regulile). Etichetă: numele pe care îl văd vizitatorii. Nume fișier: numele sub care îl salvează browserul; gol înseamnă eticheta."
+"Mode: Download saves the file; Preview in the browser opens it in the tab, but only for PDF, PNG, JPEG and WebP (every other type is always downloaded).","Mod: Descărcare salvează fișierul; Previzualizare în browser îl deschide în tab, dar doar pentru PDF, PNG, JPEG și WebP (orice alt tip se descarcă mereu)."
+Section: where the file is listed on the product page (see Sections). Active: an inactive file is hidden and its link answers 404. Needs review: set by the Amasty import for files that need a human look; untick it when you have checked the file.,"Secțiune: unde apare fișierul pe pagina produsului (vezi Secțiuni). Activ: un fișier inactiv este ascuns, iar linkul lui răspunde 404. Necesită verificare: bifat de importul Amasty pentru fișierele care cer o privire umană; debifează după ce ai verificat fișierul."
+"Replace file: upload a new version. The file gets a new private link and the old link stops working; the label, products and statistics stay.","Înlocuire fișier: încarcă o versiune nouă. Fișierul primește un link privat nou, iar cel vechi nu mai merge; eticheta, produsele și statisticile rămân."
+"Customer groups: who may see and download it (Everyone, Logged-in customers only, or chosen groups).","Grupuri de clienți: cine îl poate vedea și descărca (Toată lumea, Doar clienții autentificați sau grupuri alese)."
+"Per store view: label, file name and Visible, each with Use default. Untick Use default to give one store view its own text (for example the German label) or to hide the file there.","Pe vizualizare de magazin: etichetă, nume fișier și Vizibil, fiecare cu Folosește valoarea implicită. Debifează Folosește valoarea implicită ca să dai unei vizualizări textul ei (de exemplu eticheta germană) sau ca să ascunzi fișierul acolo."
+"Products: search by SKU or name and add them, set the order with the position number, or paste a list of SKUs. The ""Open the file"" link on an existing file shows it as an administrator (it is not counted and not limited); the public link is shown as text.","Produse: caută după SKU sau nume și adaugă-le, stabilește ordinea cu numărul de poziție sau lipește o listă de SKU-uri. Linkul „Deschide fișierul” de la un fișier existent îl arată ca administrator (nu se numără și nu se limitează); linkul public apare ca text."
+Deleting a file removes it from the server and from every product. This cannot be undone; use Deactivate to hide a file for a while.,Ștergerea unui fișier îl elimină de pe server și de la toate produsele. Nu se poate anula; folosește Dezactivează ca să ascunzi un fișier pentru o vreme.
+2. Files: the list and the form,2. Fișiere: lista și formularul
+"Only these file types can be uploaded by default: pdf, doc, docx, xls, xlsx, ppt, pptx, odt, ods, txt, csv, jpg, jpeg, png, webp and zip. The default maximum size is 50 MB per file.","Implicit se pot încărca doar aceste tipuri: pdf, doc, docx, xls, xlsx, ppt, pptx, odt, ods, txt, csv, jpg, jpeg, png, webp și zip. Mărimea maximă implicită este 50 MB per fișier."
+"The content is checked, not only the name. A file called report.pdf must really be a PDF; Office files must be real Office or OpenDocument files; images must really be that image type; txt and csv files must be plain text without scripts. A renamed file is refused with the reason shown on the form.","Se verifică conținutul, nu doar numele. Un fișier numit raport.pdf trebuie să fie într-adevăr PDF; fișierele Office trebuie să fie reale Office sau OpenDocument; imaginile trebuie să fie chiar de tipul lor; fișierele txt și csv trebuie să fie text simplu, fără scripturi. Un fișier redenumit este refuzat, iar motivul apare în formular."
+Always refused,Mereu refuzate
+"Names with a double extension such as x.php.pdf: any part of the name that is php, phtml, phar, html, htm, js, svg, shtml, cgi, pl, py, sh or exe makes the file refused, whatever the last extension is.","Numele cu extensie dublă, de exemplu x.php.pdf: orice parte din nume care este php, phtml, phar, html, htm, js, svg, shtml, cgi, pl, py, sh sau exe duce la refuz, oricare ar fi ultima extensie."
+"SVG, HTML and PHP files, always, even if their type is added to the list.","Fișierele SVG, HTML și PHP, mereu, chiar dacă tipul lor ar fi adăugat în listă."
+"A file whose content does not match its extension, an empty file, a file above the maximum size, and a txt or csv file that contains script, PHP or HTML tags.","Un fișier al cărui conținut nu corespunde extensiei, un fișier gol, un fișier peste mărimea maximă și un fișier txt sau csv care conține scripturi, PHP sau etichete HTML."
+"To change the list or the size, go to Stores > Configuration > SMCstylus > Product Attachments > Uploads (Allowed Extensions, Maximum File Size). You can remove types from the list at any time. A type can be added only if the module knows how to check its content; any other type, for example mp4 or rtf, is refused even when it is in the list (it fails closed). The PHP and web server upload limits still apply on top of the maximum size.","Lista sau mărimea se schimbă în Stores > Configuration > SMCstylus > Product Attachments > Uploads (Extensii permise, Mărime maximă fișier). Poți scoate tipuri din listă oricând. Un tip se poate adăuga doar dacă modulul știe să-i verifice conținutul; orice alt tip, de exemplu mp4 sau rtf, este refuzat chiar dacă e în listă (eșuează închis). Limitele de încărcare ale PHP și ale serverului web se aplică în plus peste mărimea maximă."
+3. Allowed files,3. Fișiere permise
+"The product edit page has an Attachments section (for administrators who may edit files). It lists the files of the product with their position, lets you remove one, add an existing file by searching it, or upload a new one. Changes are saved with the product. A file uploaded here exists at once as an active file even if you leave the product without saving; it is then simply not linked to any product.","Pagina de editare a produsului are o secțiune Attachments (pentru administratorii care pot edita fișiere). Ea listează fișierele produsului cu poziția lor, permite eliminarea unuia, adăugarea unui fișier existent prin căutare sau încărcarea unuia nou. Modificările se salvează odată cu produsul. Un fișier încărcat aici există imediat ca fișier activ chiar dacă pleci fără să salvezi produsul; atunci pur și simplu nu e legat de niciun produs."
+The product grid has an Attachments column with the number of distinct active files of each product (hand-made and from rules). Duplicating a product copies its hand-made file links.,Grila de produse are o coloană Attachments cu numărul de fișiere active distincte ale fiecărui produs (manuale și din reguli). Duplicarea unui produs copiază legăturile manuale cu fișiere.
+4. On the product: the Attachments section,4. La produs: secțiunea Attachments
+"Sections group the files in the tab, for example Manuals and Certificates. A section has a code, a position and a title for each store view (Use default keeps the default title). Files without a section are listed first, then the sections by position. Deleting a section keeps its files; they simply become unsectioned.","Secțiunile grupează fișierele din tab, de exemplu Manuale și Certificate. O secțiune are un cod, o poziție și un titlu pentru fiecare vizualizare de magazin (Folosește valoarea implicită păstrează titlul implicit). Fișierele fără secțiune apar primele, apoi secțiunile după poziție. Ștergerea unei secțiuni păstrează fișierele; ele rămân pur și simplu fără secțiune."
+5. Sections,5. Secțiuni
+"An icon is the small image shown before a file in the tab, one per extension (for example pdf). Without an icon the tab shows a coloured badge with the extension. Upload a PNG, JPEG or WebP up to 512 KB and 512 x 512 pixels; SVG and GIF are refused. The image is re-encoded on the server. Replace or delete an icon from the table. The setting Show File Icon turns icons off.","O iconiță este imaginea mică afișată înaintea unui fișier în tab, câte una pentru fiecare extensie (de exemplu pdf). Fără iconiță, tabul arată o insignă colorată cu extensia. Încarcă un PNG, JPEG sau WebP de până la 512 KB și 512 x 512 pixeli; SVG și GIF sunt refuzate. Imaginea este recodată pe server. Înlocuiește sau șterge o iconiță din tabel. Setarea Afișează iconița fișierului dezactivează iconițele."
+6. Icons,6. Iconițe
+"A rule adds one file to every product that matches its conditions, so you do not link the same datasheet by hand to hundreds of products. Build the conditions like a catalog price rule: any product attribute, attribute set, product type, SKU or category. A rule needs a name, a file, a priority (the lower number is listed first) and at least one condition; a rule without conditions is refused, it never means every product.","O regulă adaugă un fișier la fiecare produs care îi respectă condițiile, astfel încât să nu legi manual aceeași fișă tehnică la sute de produse. Condițiile se construiesc ca la o regulă de preț de catalog: orice atribut de produs, set de atribute, tip de produs, SKU sau categorie. O regulă cere un nume, un fișier, o prioritate (numărul mai mic apare primul) și cel puțin o condiție; o regulă fără condiții este refuzată, nu înseamnă niciodată toate produsele."
+Category means the categories the product is directly assigned to; products of subcategories do not match unless they are also assigned to the category itself. Attribute values are read on the default scope.,Categorie înseamnă categoriile la care produsul este atribuit direct; produsele din subcategorii nu se potrivesc decât dacă sunt atribuite și categoriei înseși. Valorile atributelor se citesc la nivelul implicit.
+"Disabled products match too, so the file is already there when the product is switched on.","Produsele dezactivate se potrivesc și ele, deci fișierul este deja acolo când produsul este pornit."
+"A file linked by hand to a product always wins over a rule for the same file, including its position. A rule-linked file is not copied when a product is duplicated; rules decide again when the copy is saved.","Un fișier legat manual de un produs câștigă mereu în fața unei reguli pentru același fișier, inclusiv ca poziție. Un fișier legat prin regulă nu se copiază la duplicarea produsului; regulile decid din nou la salvarea copiei."
+"Matches are kept up to date when a rule is saved or applied, when a product is saved, changed in bulk or imported, and by a nightly rebuild at 03:30. Apply now on the rules list recalculates one rule at once.","Potrivirile se actualizează la salvarea sau aplicarea unei reguli, la salvarea, modificarea în masă sau importul unui produs și printr-o reconstruire nocturnă la 03:30. Aplică acum din lista de reguli recalculează imediat o regulă."
+7. Automatic rules,7. Reguli automate
+"Use it to create or change many files in a spreadsheet. Export first (all files from the Import / Export page, or the selected rows of the Files list, as CSV or as ZIP with the files), edit the CSV, then upload it. Files are matched by the `file_code` column: an existing code is updated, a new code is created.","Folosește-l ca să creezi sau să modifici multe fișiere într-un tabel. Exportă mai întâi (toate fișierele de pe pagina Import / Export sau rândurile bifate din lista Fișiere, ca CSV sau ca ZIP cu fișierele), editează CSV-ul, apoi încarcă-l. Fișierele se potrivesc după coloana `file_code`: un cod existent se actualizează, un cod nou se creează."
+Column,Coloană
+Meaning,Înțeles
+file_code,file_code
+Unique code of the file (required).,Codul unic al fișierului (obligatoriu).
+"type, file, url","type, file, url"
+file or link; the file name inside the ZIP (`files/...`); the web address of a link. The type of an existing file cannot change.,file sau link; numele fișierului din ZIP (`files/...`); adresa web a unui link. Tipul unui fișier existent nu se poate schimba.
+"mode, section, active","mode, section, active"
+download or inline; a section code; 1 or 0.,download sau inline; un cod de secțiune; 1 sau 0.
+"groups, skus","groups, skus"
+"Customer group codes and product SKUs, separated by `|`; a SKU can carry its position as `SKU#3`.","Coduri de grup de clienți și SKU-uri de produs, separate prin `|`; un SKU poate purta poziția sa, `SKU#3`."
+"label, filename, visible","label, filename, visible"
+"Default values; add a store view code in brackets for a store view value, for example `label[de]`. An empty store cell means Use default.","Valori implicite; adaugă codul vizualizării în paranteze pătrate pentru o valoare pe vizualizare, de exemplu `label[de]`. O celulă goală pe vizualizare înseamnă Folosește valoarea implicită."
+A column you leave out changes nothing; a column that is present with an empty cell clears that value.,O coloană pe care o omiți nu schimbă nimic; o coloană prezentă cu celula goală șterge acea valoare.
+"Upload the CSV, or a ZIP that holds one CSV and a `files/` folder. You always get a preview first: each row is shown as Create, Update, No change or Error, with the reasons. Nothing is written until you press Apply; Discard throws the upload away. A bad row is rejected on its own, the others still apply.","Încarcă CSV-ul sau un ZIP cu un CSV și un folder `files/`. Primești mereu întâi o previzualizare: fiecare rând apare ca Creare, Actualizare, Fără schimbare sau Eroare, cu motivele. Nu se scrie nimic până nu apeși Aplică; Renunță aruncă încărcarea. Un rând greșit este respins singur, celelalte se aplică."
+"An unknown SKU is a warning, not an error: the other SKUs of the row are applied. On an existing file, an unknown SKU leaves that file's product links unchanged.","Un SKU necunoscut este un avertisment, nu o eroare: celelalte SKU-uri din rând se aplică. La un fișier existent, un SKU necunoscut lasă neschimbate legăturile fișierului cu produsele."
+"Limits: CSV up to 20 MB and 5000 rows; ZIP up to ten times the maximum file size, 500 entries, one CSV. Unsafe entries (paths with `..`, absolute paths, links) are skipped and reported. A new file needs a ZIP; a CSV alone can only change existing files and links. A new file on an existing code replaces the stored file.","Limite: CSV până la 20 MB și 5000 de rânduri; ZIP până la de zece ori mărimea maximă a fișierului, 500 de intrări, un singur CSV. Intrările nesigure (căi cu `..`, căi absolute, linkuri) sunt sărite și raportate. Un fișier nou cere un ZIP; un CSV singur poate schimba doar fișiere și linkuri existente. Un fișier nou pe un cod existent înlocuiește fișierul stocat."
+Exporting needs both the Import and Export permission and the Files permission. Cells that start with = + - @ get an apostrophe so a spreadsheet never runs them as a formula.,"Exportul cere atât permisiunea de Import și Export, cât și permisiunea Fișiere. Celulele care încep cu = + - @ primesc un apostrof, ca tabelul să nu le execute niciodată ca formulă."
+8. Import / Export (CSV and ZIP),8. Import / Export (CSV și ZIP)
+"This moves everything from Amasty Product Attachments into this module. Amasty is only read, never changed: its tables and files stay as they are, so you can go back. The import runs from the command line only (it copies many files), the Import / Export page shows the numbers and runs the dry-run report.","Aceasta mută tot ce are Amasty Product Attachments în acest modul. Amasty este doar citit, niciodată modificat: tabelele și fișierele lui rămân cum sunt, deci te poți întoarce. Importul rulează doar din linia de comandă (copiază multe fișiere); pagina Import / Export arată numerele și rulează raportul de probă."
+"Dry-run first: `bin/magento smcstylus:attachments:import-amasty --dry-run` (or the Run dry-run button on the page). Nothing is written; the report counts the files, products, store values, downloads and icons and lists every problem.","Mai întâi proba: `bin/magento smcstylus:attachments:import-amasty --dry-run` (sau butonul Rulează proba de pe pagină). Nu se scrie nimic; raportul numără fișierele, produsele, valorile pe vizualizare, descărcările și iconițele și listează fiecare problemă."
+"Then the real import: `bin/magento smcstylus:attachments:import-amasty` (optionally `--ids=1,2,3` for some files only). It can be run again safely: files already imported are skipped.","Apoi importul real: `bin/magento smcstylus:attachments:import-amasty` (opțional `--ids=1,2,3` doar pentru unele fișiere). Se poate rula din nou în siguranță: fișierele deja importate sunt sărite."
+"Check the result: the numbers of the report, then the Files list. Files that failed a check are imported inactive with Needs review and the reason in the report.","Verifică rezultatul: numerele din raport, apoi lista Fișiere. Fișierele care au picat o verificare sunt importate inactive, cu Necesită verificare și motivul în raport."
+What is kept,Ce se păstrează
+"The files themselves (byte for byte), labels and file names, the products each file is linked to with their order, the values per store view (a link saved for one store view stays visible in that store view only, as before), the icons per extension and the whole download history with its dates. Category links are not imported (Amasty did not use them). Files with a mixed scope are imported inactive and marked Needs review, with a warning that names the dropped values.","Fișierele însele (octet cu octet), etichetele și numele fișierelor, produsele la care e legat fiecare fișier cu ordinea lor, valorile pe vizualizare (o legătură salvată pentru o vizualizare rămâne vizibilă doar în acea vizualizare, ca înainte), iconițele pe extensie și tot istoricul descărcărilor cu datele lui. Legăturile cu categorii nu se importă (Amasty nu le folosea). Fișierele cu domeniu mixt se importă inactive și marcate Necesită verificare, cu un avertisment care numește valorile abandonate."
+The old Amasty download links are NOT redirected. After the switch they stop working and answer an error; search engines learn the new links over time as they reindex the product pages. Do not expect old bookmarks or old links in emails to keep working.,"Linkurile vechi de descărcare Amasty NU sunt redirecționate. După trecere nu mai funcționează și răspund cu eroare; motoarele de căutare învață linkurile noi în timp, pe măsură ce reindexează paginile de produs. Nu te aștepta ca vechile semne de carte sau linkurile din emailuri să mai meargă."
+9. Import from Amasty,9. Import din Amasty
+"Analytics (also under Reports > Products) shows how often files are downloaded: totals, a line chart per day, week or month, the top files, the top products, and the split by store view and by customer group. Pick a period (7, 30 or 90 days, a year, all time or your own dates), a store view or a customer group, and choose whether robots are counted. The current view can be downloaded as a CSV.","Statisticile (și în Rapoarte > Produse) arată cât de des sunt descărcate fișierele: totaluri, un grafic liniar pe zi, săptămână sau lună, cele mai descărcate fișiere, cele mai descărcate produse și împărțirea pe vizualizare de magazin și pe grup de clienți. Alege o perioadă (7, 30 sau 90 de zile, un an, tot timpul sau datele tale), o vizualizare sau un grup și dacă roboții se numără. Vizualizarea curentă se poate descărca ca CSV."
+"Days are UTC calendar days, not the store time zone, so a download just after local midnight may belong to the previous day.","Zilele sunt zile calendaristice UTC, nu fusul orar al magazinului; o descărcare imediat după miezul nopții local poate aparține zilei precedente."
+"Every download is stored with its time, store view, customer group and kind of visitor (browser, robot, unknown). No IP address is stored. Today is shown from the raw rows; each night (02:40) the finished days are added up into daily totals.","Fiecare descărcare se stochează cu ora, vizualizarea de magazin, grupul de clienți și felul vizitatorului (browser, robot, necunoscut). Nu se stochează nicio adresă IP. Ziua curentă se arată din rândurile brute; în fiecare noapte (02:40) zilele încheiate se adună în totaluri zilnice."
+"Retention: the daily totals are kept forever. The raw rows are deleted after the number of months in Settings > Analytics (24 by default, 0 keeps them forever), always in whole days that were added up first, so deleting never lowers a total.","Retenție: totalurile zilnice se păstrează pentru totdeauna. Rândurile brute se șterg după numărul de luni din Setări > Statistici (implicit 24, 0 le păstrează pentru totdeauna), mereu în zile întregi adunate înainte, deci ștergerea nu scade niciodată un total."
+Downloads by an administrator who opens a file from the admin are never counted. Command line: `bin/magento smcstylus:attachments:aggregate [--from=YYYY-MM-DD] [--to=YYYY-MM-DD]` recounts the daily totals.,Descărcările făcute de un administrator care deschide un fișier din admin nu se numără niciodată. Linia de comandă: `bin/magento smcstylus:attachments:aggregate [--from=AAAA-LL-ZZ] [--to=AAAA-LL-ZZ]` recalculează totalurile zilnice.
+10. Analytics,10. Statistici
+"A visitor sees a file in the tab, and can download it, only when all of this is true:",Un vizitator vede un fișier în tab și îl poate descărca doar dacă toate acestea sunt adevărate:
+"The module is enabled (Settings > General), and the file is active.","Modulul este activat (Setări > General), iar fișierul este activ."
+The file is Visible for the store view the visitor is in (a store view value wins over the default).,Fișierul este Vizibil pentru vizualizarea de magazin în care se află vizitatorul (valoarea vizualizării bate valoarea implicită).
+The customer group of the visitor is among the groups of the file (no group chosen means everyone) and among the groups that see the tab (Settings > Product Page Tab; nothing selected means all groups).,Grupul de clienți al vizitatorului este printre grupurile fișierului (niciun grup ales înseamnă toată lumea) și printre grupurile care văd tabul (Setări > Tab pe pagina produsului; nimic selectat înseamnă toate grupurile).
+"If the customer download limit is on, the customer has not used it up (see Download Protection).","Dacă limita de descărcări pentru clienți este activă, clientul nu a epuizat-o (vezi Protecția descărcărilor)."
+"A link that fails any of these answers the same plain ""Not found"" page as a link that never existed, so nobody can find out which files exist. The files of a disabled product are still served at their link.","Un link care pică oricare dintre acestea răspunde cu aceeași pagină simplă „Not found” ca un link care n-a existat niciodată, deci nimeni nu poate afla ce fișiere există. Fișierele unui produs dezactivat sunt în continuare servite la linkul lor."
+11. Who sees a file,11. Cine vede un fișier
+"The files are shown in the product page under a tab. On this store the theme tab manager (TabManager) decides which tabs exist, so the files are shown inside the existing tab ""Detalii tehnice"" (technical details). The tab content contains this directive, written for each store view:","Fișierele apar pe pagina de produs sub un tab. În acest magazin managerul de taburi al temei (TabManager) hotărăște ce taburi există, deci fișierele apar în tabul existent „Detalii tehnice”. Conținutul tabului conține această directivă, scrisă pentru fiecare vizualizare de magazin:"
+"Edit the heading text there (Content in TabManager > the tab ""date-produs"", one value per store view). The heading is shown only when the product has files.","Textul din heading se editează acolo (Conținut în TabManager > tabul „date-produs”, câte o valoare pe vizualizare de magazin). Titlul apare doar dacă produsul are fișiere."
+"Alternative, a tab of its own: in TabManager add a tab of type Theme with the child `smcstylus_attachments`, and then take the directive out of ""Detalii tehnice"". Do not use both, or the files appear twice.","Alternativă, un tab separat: în TabManager adaugă un tab de tip Theme cu copilul `smcstylus_attachments` și apoi scoate directiva din „Detalii tehnice”. Nu folosi ambele variante, altfel fișierele apar de două ori."
+"Without a tab manager the module adds its own tab. Its title, position (After the description or Last tab), the groups that see it, and whether icons and sizes show are in Settings > Product Page Tab. These are ignored when the tab manager controls the tabs.","Fără manager de taburi, modulul își adaugă propriul tab. Titlul, poziția (După descriere sau Ultimul tab), grupurile care îl văd și dacă se arată iconițe și mărimi sunt în Setări > Tab pe pagina produsului. Sunt ignorate când managerul de taburi controlează taburile."
+"Orders: the files of the ordered products can be listed on the customer order page and, as links only (nothing is attached), in order emails (Settings > Orders and Emails).","Comenzi: fișierele produselor comandate pot fi listate pe pagina comenzii clientului și, doar ca linkuri (nu se atașează nimic), în emailurile de comandă (Setări > Comenzi și emailuri)."
+The widget,Widgetul
+"Content > Widgets (or Insert Widget in a CMS page or block) has the widget ""Attachments list"". It lists files anywhere: give a heading, a list of file codes (in that order), a section code, or both (listed codes first, then the other files of the section). The same visibility rules apply. At most 100 codes.","Content > Widgets (sau Insert Widget într-o pagină sau un bloc CMS) are widgetul „Attachments list”. Listează fișiere oriunde: dă un titlu, o listă de coduri de fișiere (în ordinea aceea), un cod de secțiune sau ambele (întâi codurile listate, apoi celelalte fișiere ale secțiunii). Se aplică aceleași reguli de vizibilitate. Cel mult 100 de coduri."
+"Do not set a cache lifetime on a CMS block that holds the widget. The page cache is cleaned when files change, but a block cache lifetime would keep showing the old list.","Nu seta o durată de cache pe un bloc CMS care conține widgetul. Cache-ul de pagină se curăță când se schimbă fișierele, dar o durată de cache a blocului ar continua să arate lista veche."
+12. How files appear on the site,12. Cum apar fișierele pe site
+Download protection keeps robots and download tools from hammering the server. Settings are in Stores > Configuration > SMCstylus > Product Attachments > Download Protection.,Protecția descărcărilor împiedică roboții și uneltele de descărcare să încarce serverul. Setările sunt în Stores > Configuration > SMCstylus > Product Attachments > Download Protection.
+"Simultaneous Downloads per Visitor (default 3): how many files one visitor can have downloading at the same moment. A visitor is a logged-in customer or, for a guest, the browser (a random cookie). The next download is refused with ""Too many downloads at once"" until one finishes. 0 means no limit; the highest value is 50.","Descărcări simultane per vizitator (implicit 3): câte fișiere poate descărca un vizitator în același moment. Vizitator este un client autentificat sau, pentru un oaspete, browserul (un cookie aleatoriu). Următoarea descărcare este refuzată cu „Too many downloads at once” până se termină una. 0 înseamnă fără limită; valoarea maximă este 50."
+"Simultaneous Downloads per Network (default 10): the same for everyone behind one internet address, which also catches clients that refuse cookies. Verified robots are limited by this too. The address is hashed and never stored. 0 means no limit; the highest value is 50.","Descărcări simultane per rețea (implicit 10): la fel pentru toți cei din spatele unei adrese de internet, ceea ce prinde și clienții care refuză cookie-urile. Roboții verificați sunt limitați și de aceasta. Adresa este transformată în amprentă și nu se stochează niciodată. 0 înseamnă fără limită; valoarea maximă este 50."
+"Require Cookies to Download (default Yes): a visitor whose browser refuses cookies sees ""Enable cookies to download this file"" instead of the file. The cookie `smcatt_dev` is a random code, signed, kept until the browser closes and linked to nothing. Links to other websites are not affected.","Cere cookie-uri pentru descărcare (implicit Da): un vizitator al cărui browser refuză cookie-urile vede „Enable cookies to download this file” în loc de fișier. Cookie-ul `smcatt_dev` este un cod aleatoriu, semnat, păstrat până la închiderea browserului și nelegat de nimic. Linkurile către alte site-uri nu sunt afectate."
+"Let Verified Indexing Robots Download Without Cookies (default Yes): keeps your files searchable. A robot is accepted only when its user-agent matches a row of the Indexing Robots table AND its address is proven. A verified robot needs no cookie and skips the per-visitor limit, but stays under the per-network limit.","Lasă roboții de indexare verificați să descarce fără cookie-uri (implicit Da): păstrează fișierele căutabile. Un robot este acceptat doar când user-agentul lui se potrivește cu un rând din tabelul Roboți de indexare ȘI adresa lui este dovedită. Un robot verificat nu are nevoie de cookie și scapă de limita per vizitator, dar rămâne sub limita per rețea."
+"Administrators are never limited and never counted: opening a file with the admin ""Open the file"" link bypasses the limits, the cookie rule and the statistics.","Administratorii nu sunt niciodată limitați și nu se numără: deschiderea unui fișier cu linkul „Deschide fișierul” din admin ocolește limitele, regula cookie-urilor și statisticile."
+"Download Limit for logged-in customers (Settings > Download Limit, off by default): a customer may download the same file only a set number of times in a set number of days (every served download counts, whatever the browser says). The next one is refused with the same ""Not found"" page as any other refusal. Guests are never limited by this.","Limita de descărcări pentru clienții autentificați (Setări > Limita descărcărilor, dezactivată implicit): un client poate descărca același fișier doar de un număr stabilit de ori într-un număr stabilit de zile (se numără orice descărcare servită, orice ar spune browserul). Următoarea este refuzată cu aceeași pagină „Not found” ca orice altă refuzare. Oaspeții nu sunt limitați niciodată de aceasta."
+The Indexing Robots table,Tabelul Roboți de indexare
+"The table is editable and comes filled with the known search engines and crawlers. Each row has a name, the text its user-agent contains, and the ways to prove the address, then an Active switch. A robot is verified when the user-agent matches AND the address is proven by any one of the methods below. An active row needs at least one method.","Tabelul este editabil și vine completat cu motoarele de căutare și crawlerele cunoscute. Fiecare rând are un nume, textul pe care îl conține user-agentul și modurile de a dovedi adresa, apoi un comutator Activ. Un robot este verificat când user-agentul se potrivește ȘI adresa este dovedită prin oricare dintre metodele de mai jos. Un rând activ are nevoie de cel puțin o metodă."
+Method,Metodă
+How the address is proven,Cum se dovedește adresa
+Reverse DNS of the address ends with a listed domain and a forward lookup returns the same address (for example googlebot.com).,"DNS-ul invers al adresei se termină cu un domeniu din listă, iar o căutare directă dă aceeași adresă (de exemplu googlebot.com)."
+"The address is inside a listed range (IPv4 or IPv6, CIDR form such as 66.249.64.0/19, or single addresses).","Adresa este într-un interval din listă (IPv4 sau IPv6, formă CIDR precum 66.249.64.0/19, sau adrese singure)."
+An https address of the list the robot's operator publishes (JSON). It is downloaded every day at 04:10; if a download fails the previous list is kept.,"O adresă https a listei publicate de operatorul robotului (JSON). Se descarcă în fiecare zi la 04:10; dacă o descărcare eșuează, se păstrează lista precedentă."
+"A robot whose operator publishes nothing that can be checked is kept as an inactive row (a reminder). Do not activate it without adding a method: a user-agent alone proves nothing, anyone can write it.","Un robot al cărui operator nu publică nimic ce se poate verifica este păstrat ca rând inactiv (un memento). Nu-l activa fără să adaugi o metodă: un user-agent singur nu dovedește nimic, oricine îl poate scrie."
+"Results are remembered for 24 hours (5 minutes when not found). At most one reverse DNS lookup is made per request, and ranges wider than /8 (IPv4) or /16 (IPv6) are refused.","Rezultatele se rețin 24 de ore (5 minute când nu a fost găsit). Se face cel mult o căutare DNS inversă per cerere, iar intervalele mai largi de /8 (IPv4) sau /16 (IPv6) sunt refuzate."
+"A download refused because of a limit shows a plain page (429, ""Too many downloads at once"", try again in a few seconds). Links to other websites, HEAD requests and ""not modified"" answers do not use a slot.","O descărcare refuzată din cauza unei limite arată o pagină simplă (429, „Too many downloads at once”, încearcă din nou peste câteva secunde). Linkurile către alte site-uri, cererile HEAD și răspunsurile „nemodificat” nu ocupă un loc."
+13. Download protection,13. Protecția descărcărilor
+Stores > Configuration > SMCstylus > Product Attachments. The groups are:,Stores > Configuration > SMCstylus > Product Attachments. Grupurile sunt:
+Group,Grup
+What it sets,Ce stabilește
+Enable Attachments (off hides the tab and answers 404 for every download) and the default mode of a new file.,Activează atașamentele (oprit ascunde tabul și răspunde 404 la orice descărcare) și modul implicit al unui fișier nou.
+"Groups that see the tab, its title, position, and whether icons and sizes show.","Grupurile care văd tabul, titlul, poziția și dacă se arată iconițe și mărimi."
+Allowed Extensions and Maximum File Size (see Allowed files).,Extensii permise și mărimea maximă a fișierului (vezi Fișiere permise).
+"Show on the order page (yes by default) and in order emails (no by default, links only).","Afișare pe pagina comenzii (implicit da) și în emailurile de comandă (implicit nu, doar linkuri)."
+Months of raw downloads to keep (24; 0 forever) and whether robots are counted (no by default).,Câte luni de descărcări brute se păstrează (24; 0 pentru totdeauna) și dacă roboții se numără (implicit nu).
+The per-customer limit for logged-in customers.,Limita pe client pentru clienții autentificați.
+"Simultaneous limits, the cookie rule and the Indexing Robots table.","Limitele simultane, regula cookie-urilor și tabelul Roboți de indexare."
+"Saving the settings cleans the product page cache, so the change shows at once.","Salvarea setărilor curăță cache-ul paginilor de produs, deci schimbarea se vede imediat."
+14. Settings,14. Setări
+"Files are stored outside the public folder, under a random name, and are served by the module only through the private link. The link is never cached by the page cache or the CDN.","Fișierele sunt stocate în afara folderului public, sub un nume aleatoriu, și sunt servite de modul doar prin linkul privat. Linkul nu este niciodată pus în cache de cache-ul de pagină sau de CDN."
+"Every file is sent with its fixed type, a no-sniff header and a restrictive content policy, and is a download unless it is a PDF or an image shown in the browser, so a hidden script in an upload cannot run on your site.","Fiecare fișier este trimis cu tipul lui fix, antet împotriva ghicirii tipului și o politică de conținut restrictivă și este descărcare, în afară de PDF-uri sau imagini afișate în browser, deci un script ascuns într-o încărcare nu poate rula pe site-ul tău."
+"A refused link, a hidden file, a missing file and a wrong token all give the same answer. IP addresses are never stored; the network limit uses a hash that lives only while the download runs.","Un link refuzat, un fișier ascuns, un fișier lipsă și un token greșit dau același răspuns. Adresele IP nu se stochează niciodată; limita pe rețea folosește o amprentă care trăiește doar cât rulează descărcarea."
+External links open in a new tab with `noopener noreferrer nofollow` and are marked with an arrow. Only web addresses starting with http or https are accepted.,Linkurile externe se deschid într-un tab nou cu `noopener noreferrer nofollow` și sunt marcate cu o săgeată. Se acceptă doar adrese web care încep cu http sau https.
+"If the shop sits behind a country redirect (GeoIP), exclude the path `/smcfile/`, or robots and visitors are sent to another address instead of the file.","Dacă magazinul este în spatele unei redirecționări pe țară (GeoIP), exclude calea `/smcfile/`, altfel roboții și vizitatorii sunt trimiși la altă adresă în loc de fișier."
+15. Security notes,15. Note de securitate
+"The files list and form, the product Attachments section and the Help page.","Lista și formularul de fișiere, secțiunea Attachments a produsului și pagina Ajutor."
+Delete files and run the mass actions.,Șterge fișiere și rulează acțiunile în masă.
+"Sections, Icons, Automatic Rules","Secțiuni, iconițe, reguli automate"
+Each screen has its own permission.,Fiecare ecran are permisiunea lui.
+The Import / Export page; exporting also needs the Files permission.,Pagina Import / Export; exportul cere și permisiunea Fișiere.
+The Analytics page.,Pagina Statistici.
+16. Permissions,16. Permisiuni
+(with robots),(cu roboți)
+"Deleting a file also deletes its download history, so it disappears from the Analytics totals.","Ștergerea unui fișier șterge și istoricul descărcărilor lui, deci dispare din totalurile statisticilor."

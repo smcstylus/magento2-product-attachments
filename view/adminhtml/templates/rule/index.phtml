@@ -1,0 +1,65 @@
+<?php
+/**
+ * SMCstylus_ProductAttachments – rules page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+declare(strict_types=1);
+
+/** @var \SMCstylus\ProductAttachments\Block\Adminhtml\Rule\Index $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+$e = [$escaper, 'escapeHtml'];
+$key = $escaper->escapeHtmlAttr($block->getFormKey());
+$rows = $block->rows();
+?>
+<div class="smcatt-form">
+    <div class="smcatt-bar">
+        <a class="action-default primary" href="<?= $escaper->escapeUrl($block->getUrl('smcattachments/rule/edit')) ?>"><span><?= $e(__('Add rule')) ?></span></a>
+    </div>
+    <p class="smcatt-hint"><?= $e(__('A rule adds a file to every product that meets its conditions. It is re-checked when the rule or a product is saved, after imports and mass updates, and every night at 03:30.')) ?></p>
+    <table class="data-grid smcatt-products">
+        <thead><tr>
+            <th class="data-grid-th"><?= $e(__('Name')) ?></th>
+            <th class="data-grid-th"><?= $e(__('File')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Active')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Priority')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Products')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Actions')) ?></th>
+        </tr></thead>
+        <tbody>
+        <?php foreach ($rows as $row): ?>
+            <tr>
+                <td><?= $e($row['name']) ?></td>
+                <td><?= $e($row['attachment_label']) ?></td>
+                <td><?= $e((int)$row['is_active'] ? __('Yes') : __('No')) ?></td>
+                <td><?= (int)$row['priority'] ?></td>
+                <td><?= (int)$row['matched'] ?></td>
+                <td>
+                    <a href="<?= $escaper->escapeUrl($block->getUrl('smcattachments/rule/edit', ['id' => $row['rule_id']])) ?>"><?= $e(__('Edit')) ?></a>
+                    <form method="post" class="smcatt-inline" action="<?= $escaper->escapeUrl($block->getUrl('smcattachments/rule/apply')) ?>">
+                        <input type="hidden" name="form_key" value="<?= $key ?>">
+                        <input type="hidden" name="rule_id" value="<?= (int)$row['rule_id'] ?>">
+                        <button type="submit" class="action-default"><span><?= $e(__('Apply now')) ?></span></button>
+                    </form>
+                    <form method="post" class="smcatt-inline smcatt-confirm" action="<?= $escaper->escapeUrl($block->getUrl('smcattachments/rule/delete')) ?>"
+                          data-confirm="<?= $escaper->escapeHtmlAttr(__('Delete this rule? The file is removed from the products it added.')) ?>">
+                        <input type="hidden" name="form_key" value="<?= $key ?>">
+                        <input type="hidden" name="rule_id" value="<?= (int)$row['rule_id'] ?>">
+                        <button type="submit" class="action-default"><span><?= $e(__('Delete')) ?></span></button>
+                    </form>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        <?php if (!$rows): ?>
+            <tr><td colspan="6" class="smcatt-muted"><?= $e(__('No rules yet.')) ?></td></tr>
+        <?php endif; ?>
+        </tbody>
+    </table>
+</div>
+<?php $script = "document.querySelectorAll('form.smcatt-confirm').forEach(function (f) {\n"
+    . "    f.addEventListener('submit', function (e) { if (!window.confirm(f.getAttribute('data-confirm'))) { e.preventDefault(); } });\n});\n"; ?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], $script, false) ?>

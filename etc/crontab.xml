@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_ProductAttachments – cron.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="smcstylus_attachments_rebuild_rules" instance="SMCstylus\ProductAttachments\Cron\RebuildRules" method="execute">
+            <schedule>30 3 * * *</schedule>
+        </job>
+        <job name="smcstylus_attachments_refresh_robot_lists" instance="SMCstylus\ProductAttachments\Cron\RefreshRobotLists" method="execute">
+            <schedule>10 4 * * *</schedule>
+        </job>
+        <job name="smcstylus_attachments_aggregate_downloads" instance="SMCstylus\ProductAttachments\Cron\AggregateDownloads" method="execute">
+            <schedule>40 2 * * *</schedule>
+        </job>
+    </group>
+</config>

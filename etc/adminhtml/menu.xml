@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_ProductAttachments – Admin Menu Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="SMCstylus_ProductAttachments::section" title="Product Attachments" module="SMCstylus_ProductAttachments"
+             parent="SMCstylus_MainCore::root" sortOrder="280" resource="Magento_Backend::admin"/>
+        <add id="SMCstylus_ProductAttachments::files" title="Files" module="SMCstylus_ProductAttachments"
+             parent="SMCstylus_ProductAttachments::section" action="smcattachments/file/index" sortOrder="281"
+             resource="SMCstylus_ProductAttachments::files"/>
+        <add id="SMCstylus_ProductAttachments::sections" title="Sections" module="SMCstylus_ProductAttachments"
+             parent="SMCstylus_ProductAttachments::section" action="smcattachments/section/index" sortOrder="282"
+             resource="SMCstylus_ProductAttachments::sections"/>
+        <add id="SMCstylus_ProductAttachments::icons" title="Icons" module="SMCstylus_ProductAttachments"
+             parent="SMCstylus_ProductAttachments::section" action="smcattachments/icon/index" sortOrder="283"
+             resource="SMCstylus_ProductAttachments::icons"/>
+        <add id="SMCstylus_ProductAttachments::rules" title="Rules" module="SMCstylus_ProductAttachments"
+             parent="SMCstylus_ProductAttachments::section" action="smcattachments/rule/index" sortOrder="284"
+             resource="SMCstylus_ProductAttachments::rules"/>
+        <add id="SMCstylus_ProductAttachments::import" title="Import / Export" module="SMCstylus_ProductAttachments"
+             parent="SMCstylus_ProductAttachments::section" action="smcattachments/import/index" sortOrder="285"
+             resource="SMCstylus_ProductAttachments::import"/>
+        <add id="SMCstylus_ProductAttachments::analytics" title="Analytics" module="SMCstylus_ProductAttachments"
+             parent="SMCstylus_ProductAttachments::section" action="smcattachments/analytics/index" sortOrder="286"
+             resource="SMCstylus_ProductAttachments::analytics"/>
+        <add id="SMCstylus_ProductAttachments::report" title="Attachments Analytics" module="SMCstylus_ProductAttachments"
+             parent="Magento_Reports::report_products" action="smcattachments/analytics/index" sortOrder="90"
+             resource="SMCstylus_ProductAttachments::analytics"/>
+        <add id="SMCstylus_ProductAttachments::config" title="Settings" module="SMCstylus_ProductAttachments"
+             parent="SMCstylus_ProductAttachments::section" action="adminhtml/system_config/edit/section/smc_attachments"
+             sortOrder="287" resource="SMCstylus_ProductAttachments::config"/>
+        <add id="SMCstylus_ProductAttachments::help" title="Help" module="SMCstylus_ProductAttachments"
+             parent="SMCstylus_ProductAttachments::section" action="smcattachments/help/index" sortOrder="288"
+             resource="SMCstylus_ProductAttachments::files"/>
+        <add id="SMCstylus_ProductAttachments::about" title="About" module="SMCstylus_ProductAttachments"
+             parent="SMCstylus_ProductAttachments::section" action="smcattachments/about/index" sortOrder="289"
+             resource="SMCstylus_ProductAttachments::about"/>
+    </menu>
+</config>

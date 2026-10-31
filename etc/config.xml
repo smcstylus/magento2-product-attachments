@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_ProductAttachments – Default Settings.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <smc_attachments>
+            <general>
+                <enabled>1</enabled>
+                <default_mode>download</default_mode>
+            </general>
+            <tab>
+                <groups></groups>
+                <title>Documents</title>
+                <position>after description</position>
+                <show_icon>1</show_icon>
+                <show_size>1</show_size>
+            </tab>
+            <files>
+                <allowed_ext>pdf,doc,docx,xls,xlsx,ppt,pptx,odt,ods,txt,csv,jpg,jpeg,png,webp,zip</allowed_ext>
+                <max_mb>50</max_mb>
+            </files>
+            <orders>
+                <show_on_order>1</show_on_order>
+                <show_in_email>0</show_in_email>
+            </orders>
+            <analytics>
+                <raw_retention_months>24</raw_retention_months>
+                <count_bots>0</count_bots>
+            </analytics>
+            <limits>
+                <enabled>0</enabled>
+                <count>0</count>
+                <period_days>30</period_days>
+            </limits>
+            <protection>
+                <device_limit>3</device_limit>
+                <network_limit>10</network_limit>
+                <require_cookies>1</require_cookies>
+                <allow_robots>1</allow_robots>
+                <robots>{"_default_00":{"name":"Googlebot and Google crawlers","ua":"googlebot,googleother,storebot-google,google-inspectiontool","hosts":"googlebot.com,google.com","ranges":"","url":"https://developers.google.com/static/search/apis/ipranges/googlebot.json","active":"1"},"_default_01":{"name":"Google special crawlers (ads)","ua":"adsbot-google,mediapartners-google,apis-google","hosts":"googlebot.com,google.com","ranges":"","url":"https://developers.google.com/search/apis/ipranges/special-crawlers.json","active":"1"},"_default_02":{"name":"Bingbot","ua":"bingbot,msnbot","hosts":"search.msn.com","ranges":"","url":"https://www.bing.com/toolbox/bingbot.json","active":"1"},"_default_03":{"name":"BingPreview","ua":"bingpreview","hosts":"search.msn.com","ranges":"","url":"https://www.bing.com/toolbox/bingbot.json","active":"1"},"_default_04":{"name":"Applebot","ua":"applebot","hosts":"applebot.apple.com","ranges":"","url":"https://search.developer.apple.com/applebot.json","active":"1"},"_default_05":{"name":"DuckDuckBot","ua":"duckduckbot","hosts":"","ranges":"","url":"https://duckduckgo.com/duckduckbot.json","active":"1"},"_default_06":{"name":"YandexBot","ua":"yandex","hosts":"yandex.ru,yandex.net,yandex.com","ranges":"","url":"","active":"1"},"_default_07":{"name":"Baiduspider","ua":"baiduspider","hosts":"baidu.com,baidu.jp","ranges":"","url":"","active":"1"},"_default_08":{"name":"Yahoo Slurp","ua":"slurp","hosts":"crawl.yahoo.net","ranges":"","url":"","active":"1"},"_default_09":{"name":"SeznamBot","ua":"seznambot","hosts":"seznam.cz","ranges":"","url":"","active":"1"},"_default_10":{"name":"Naver Yeti","ua":"yeti","hosts":"naver.com","ranges":"","url":"","active":"1"},"_default_11":{"name":"Sogou","ua":"sogou","hosts":"sogou.com","ranges":"","url":"","active":"1"},"_default_12":{"name":"PetalBot","ua":"petalbot","hosts":"aspiegel.com,petalsearch.com","ranges":"","url":"","active":"1"},"_default_13":{"name":"Amazonbot","ua":"amazonbot","hosts":"crawl.amazonbot.amazon","ranges":"","url":"","active":"1"},"_default_14":{"name":"Qwant","ua":"qwantify,qwantbot","hosts":"qwant.com","ranges":"","url":"","active":"1"},"_default_15":{"name":"Pinterestbot","ua":"pinterestbot","hosts":"pinterest.com,pinterestcrawler.com","ranges":"","url":"","active":"1"},"_default_16":{"name":"Mojeek","ua":"mojeekbot","hosts":"mojeek.com","ranges":"","url":"","active":"1"},"_default_17":{"name":"Kagi","ua":"kagibot","hosts":"kagibot.org","ranges":"216.18.205.234, 35.212.27.76, 104.254.65.50, 209.151.156.194","url":"","active":"1"},"_default_18":{"name":"YepBot (Ahrefs)","ua":"yepbot","hosts":"","ranges":"","url":"https://api.ahrefs.com/v3/public/crawler-ip-ranges","active":"1"},"_default_19":{"name":"Common Crawl","ua":"ccbot","hosts":"","ranges":"","url":"https://index.commoncrawl.org/ccbot.json","active":"1"},"_default_20":{"name":"OpenAI GPTBot","ua":"gptbot","hosts":"","ranges":"","url":"https://openai.com/gptbot.json","active":"1"},"_default_21":{"name":"OpenAI OAI-SearchBot","ua":"oai-searchbot","hosts":"","ranges":"","url":"https://openai.com/searchbot.json","active":"1"},"_default_22":{"name":"OpenAI ChatGPT-User","ua":"chatgpt-user","hosts":"","ranges":"","url":"https://openai.com/chatgpt-user.json","active":"1"},"_default_23":{"name":"Anthropic","ua":"claudebot,claude-searchbot,claude-user","hosts":"","ranges":"160.79.104.0/21","url":"","active":"1"},"_default_24":{"name":"PerplexityBot","ua":"perplexitybot","hosts":"","ranges":"","url":"https://www.perplexity.ai/perplexitybot.json","active":"1"},"_default_25":{"name":"Perplexity-User","ua":"perplexity-user","hosts":"","ranges":"","url":"https://www.perplexity.ai/perplexity-user.json","active":"1"},"_default_26":{"name":"Meta (no official list: only the AS32934 routes)","ua":"meta-externalagent,facebookexternalhit","hosts":"","ranges":"","url":"","active":"0"},"_default_27":{"name":"Internet Archive (no official verification)","ua":"archive.org_bot,ia_archiver","hosts":"","ranges":"","url":"","active":"0"},"_default_28":{"name":"You.com YouBot (no official verification)","ua":"youbot","hosts":"","ranges":"","url":"","active":"0"},"_default_29":{"name":"Brave Search (no distinct robot, nothing to verify)","ua":"bravebot","hosts":"","ranges":"","url":"","active":"0"},"_default_30":{"name":"Ecosia (uses other engines, no own robot)","ua":"ecosiabot","hosts":"","ranges":"","url":"","active":"0"},"_default_31":{"name":"ByteDance Bytespider (aggressive, no official verification)","ua":"bytespider","hosts":"","ranges":"","url":"","active":"0"}}</robots>
+            </protection>
+        </smc_attachments>
+    </default>
+</config>

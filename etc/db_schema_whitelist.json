@@ -1,0 +1,172 @@
+{
+    "smcstylus_attachment": {
+        "column": {
+            "attachment_id": true,
+            "code": true,
+            "type": true,
+            "path": true,
+            "ext": true,
+            "mime": true,
+            "size": true,
+            "sha256": true,
+            "token": true,
+            "mode": true,
+            "section_id": true,
+            "is_active": true,
+            "needs_review": true,
+            "source": true,
+            "source_id": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "SMCSTYLUS_ATTACHMENT_SOURCE_SOURCE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_ATTACHMENT_CODE": true,
+            "SMCSTYLUS_ATTACHMENT_TOKEN": true,
+            "FK_1D77E159B2C13A9C27B3B1C316F13907": true,
+            "SMCSTYLUS_ATTACHMENT_SOURCE_SOURCE_ID": true
+        }
+    },
+    "smcstylus_attachment_store": {
+        "column": {
+            "attachment_id": true,
+            "store_id": true,
+            "label": true,
+            "filename": true,
+            "is_visible": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_3D02B101A5DA4DB88C1236A5AB0C24CD": true,
+            "SMCSTYLUS_ATTACHMENT_STORE_STORE_ID_STORE_STORE_ID": true
+        }
+    },
+    "smcstylus_attachment_group": {
+        "column": {
+            "attachment_id": true,
+            "customer_group_id": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_816BD8A0F6B3F830565E4C4A869409B8": true,
+            "FK_6716DC4C0F67AC821A3BAEA9A0EC5453": true
+        }
+    },
+    "smcstylus_attachment_product": {
+        "column": {
+            "attachment_id": true,
+            "product_id": true,
+            "position": true
+        },
+        "index": {
+            "SMCSTYLUS_ATTACHMENT_PRODUCT_PRODUCT_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_1A0D3C5953AB66C74484CA5108070D1F": true,
+            "SMCSTYLUS_ATTACHMENT_PRD_PRD_ID_CAT_PRD_ENTT_ENTT_ID": true
+        }
+    },
+    "smcstylus_attachment_rule": {
+        "column": {
+            "rule_id": true,
+            "attachment_id": true,
+            "name": true,
+            "conditions": true,
+            "is_active": true,
+            "priority": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_BE6C39628BBDDD34AA88E7D582563484": true
+        }
+    },
+    "smcstylus_attachment_rule_product": {
+        "column": {
+            "rule_id": true,
+            "attachment_id": true,
+            "product_id": true
+        },
+        "index": {
+            "SMCSTYLUS_ATTACHMENT_RULE_PRODUCT_PRODUCT_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_BD390CAE6AEBE154EA285B6AFEB70D66": true,
+            "FK_E507FA5B3540AC049B64F2BA660C0FCA": true,
+            "SMCSTYLUS_ATTACHMENT_RULE_PRD_PRD_ID_CAT_PRD_ENTT_ENTT_ID": true
+        }
+    },
+    "smcstylus_attachment_section": {
+        "column": {
+            "section_id": true,
+            "code": true,
+            "position": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_ATTACHMENT_SECTION_CODE": true
+        }
+    },
+    "smcstylus_attachment_section_store": {
+        "column": {
+            "section_id": true,
+            "store_id": true,
+            "title": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_01A71E8E301BF3F55F2B771F87E9F1D7": true,
+            "SMCSTYLUS_ATTACHMENT_SECTION_STORE_STORE_ID_STORE_STORE_ID": true
+        }
+    },
+    "smcstylus_attachment_icon": {
+        "column": {
+            "icon_id": true,
+            "extension": true,
+            "path": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_ATTACHMENT_ICON_EXTENSION": true
+        }
+    },
+    "smcstylus_attachment_download": {
+        "column": {
+            "download_id": true,
+            "attachment_id": true,
+            "product_id": true,
+            "store_id": true,
+            "customer_group_id": true,
+            "customer_id": true,
+            "agent_class": true,
+            "created_at": true
+        },
+        "index": {
+            "SMCSTYLUS_ATTACHMENT_DOWNLOAD_CREATED_AT": true,
+            "SMCSTYLUS_ATTACHMENT_DOWNLOAD_CUSTOMER_ID_ATTACHMENT_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_DED73FDDA683D3D8C41F3AABDE7437C4": true
+        }
+    },
+    "smcstylus_attachment_download_daily": {
+        "column": {
+            "day": true,
+            "attachment_id": true,
+            "product_id": true,
+            "store_id": true,
+            "customer_group_id": true,
+            "agent_class": true,
+            "count": true
+        },
+        "constraint": {
+            "UNQ_34E80A2702982D1B014CFD0DB2B6EA4E": true,
+            "FK_7F5991FDDA5B2A73599B5EE4EDEDC3D3": true
+        }
+    }
+}

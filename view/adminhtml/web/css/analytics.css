@@ -1,0 +1,27 @@
+/* SMCstylus_ProductAttachments - analytics page. Copyright (c) 2026 Mihai Calin Simion, MIT, see the LICENSE file. */
+.smcan { max-width: 1100px; }
+.smcan-filter { align-items: flex-end; display: flex; flex-wrap: wrap; gap: 12px 16px; margin-bottom: 20px; }
+.smcan-filter label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+.smcan-filter .smcan-check label { display: inline; font-weight: 400; font-size: 13px; }
+.smcan-filter .smcan-check { align-self: center; }
+.smcan-note { color: #6b6b6b; font-size: 12px; margin: 0 0 16px; }
+.smcan-kpis { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.smcan-kpi { border: 1px solid #d6d6d6; border-radius: 3px; min-width: 180px; padding: 12px 16px; }
+.smcan-kpi b { display: block; font-size: 26px; line-height: 1.2; }
+.smcan-kpi span { color: #6b6b6b; font-size: 12px; }
+.smcan-chart { background: #fff; border: 1px solid #d6d6d6; border-radius: 3px; display: block; height: auto; max-width: 100%; width: 100%; }
+.smcan-grid { stroke: #e3e3e3; stroke-width: 1; }
+.smcan-tick { fill: #6b6b6b; font-size: 11px; }
+.smcan-line { fill: none; stroke: #1979c3; stroke-linejoin: round; stroke-width: 2; }
+.smcan-area { fill: #1979c3; fill-opacity: .1; }
+.smcan-dot { fill: #1979c3; stroke: #fff; stroke-width: 1.5; }
+.smcan details { margin: 8px 0 24px; }
+.smcan summary { cursor: pointer; font-weight: 600; }
+.smcan-tables { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+.smcan h3 { font-size: 16px; margin: 0 0 8px; }
+.smcan table { width: 100%; }
+.smcan th, .smcan td { padding: 6px 10px; text-align: left; }
+.smcan td.num, .smcan th.num { text-align: right; }
+.smcan td small { color: #6b6b6b; }
+.smcan-scroll { max-height: 320px; overflow: auto; }
+@media (max-width: 640px) { .smcan-tables { grid-template-columns: 1fr; } }

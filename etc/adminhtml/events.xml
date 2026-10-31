@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_ProductAttachments – admin events.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="catalog_product_save_after">
+        <observer name="smcstylus_attachments_save_product" instance="SMCstylus\ProductAttachments\Observer\SaveProductAttachments"/>
+    </event>
+    <event name="admin_system_config_changed_section_smc_attachments">
+        <observer name="smcstylus_attachments_clean_pages_config" instance="SMCstylus\ProductAttachments\Observer\CleanPagesOnConfig"/>
+    </event>
+</config>

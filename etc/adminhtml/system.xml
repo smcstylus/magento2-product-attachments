@@ -1,0 +1,146 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_ProductAttachments – System Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="smc_attachments" translate="label" sortOrder="280" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Product Attachments</label>
+            <tab>smcstylus</tab>
+            <resource>SMCstylus_ProductAttachments::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Enable Attachments</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Off hides the tab on product pages and answers 404 for every download.</comment>
+                </field>
+                <field id="default_mode" translate="label comment" type="select" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Default Mode</label>
+                    <source_model>SMCstylus\ProductAttachments\Model\Config\Source\Mode</source_model>
+                    <comment>How a new file opens: saved to disk or shown in the browser. Each file can override it.</comment>
+                </field>
+            </group>
+            <group id="tab" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Product Page Tab</label>
+                <field id="groups" translate="label comment" type="multiselect" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Customer Groups That See the Tab</label>
+                    <source_model>Magento\Customer\Model\Config\Source\Group\Multiselect</source_model>
+                    <comment>Nothing selected means all groups.</comment>
+                </field>
+                <field id="title" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Tab Title</label>
+                    <comment>The default title is translated for each store view language. Ignored when the theme's tab manager controls product tabs.</comment>
+                </field>
+                <field id="position" translate="label comment" type="select" sortOrder="30" showInDefault="1" canRestore="1">
+                    <label>Tab Position</label>
+                    <comment>Ignored when the theme's tab manager controls product tabs.</comment>
+                    <source_model>SMCstylus\ProductAttachments\Model\Config\Source\Position</source_model>
+                </field>
+                <field id="show_icon" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show File Icon</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="show_size" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show File Size</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="files" translate="label" sortOrder="30" showInDefault="1">
+                <label>Uploads</label>
+                <field id="allowed_ext" translate="label comment" type="text" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Allowed Extensions</label>
+                    <validate>required-entry</validate>
+                    <comment>Comma separated. The file type is also checked from the content, so a renamed file is refused.</comment>
+                </field>
+                <field id="max_mb" translate="label comment" type="text" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Maximum File Size (MB)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>The PHP and web server upload limits still apply.</comment>
+                </field>
+            </group>
+            <group id="orders" translate="label" sortOrder="40" showInDefault="1">
+                <label>Orders and Emails</label>
+                <field id="show_on_order" translate="label" type="select" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Show on the Order Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="show_in_email" translate="label comment" type="select" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Show in Order Emails</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Links only, no files are attached.</comment>
+                </field>
+            </group>
+            <group id="analytics" translate="label" sortOrder="50" showInDefault="1">
+                <label>Analytics</label>
+                <field id="raw_retention_months" translate="label comment" type="text" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Keep Raw Downloads (months)</label>
+                    <validate>required-entry validate-digits</validate>
+                    <comment>Daily totals are kept forever. 0 keeps the raw rows forever too.</comment>
+                </field>
+                <field id="count_bots" translate="label comment" type="select" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Count Robots</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Off leaves search engines and other robots out of the statistics.</comment>
+                </field>
+            </group>
+            <group id="limits" translate="label comment" sortOrder="60" showInDefault="1">
+                <label>Download Limit</label>
+                <comment>Only for logged-in customers, per customer and file. Visitors are never limited.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Limit Downloads</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="count" translate="label comment" type="text" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Downloads Allowed</label>
+                    <validate>required-entry validate-digits</validate>
+                    <comment>0 means no limit.</comment>
+                </field>
+                <field id="period_days" translate="label" type="text" sortOrder="30" showInDefault="1" canRestore="1">
+                    <label>Period (days)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+            </group>
+            <group id="protection" translate="label comment" sortOrder="70" showInDefault="1">
+                <label>Download Protection</label>
+                <comment>Keeps robots and download tools from hammering the server. Administrators opening a file from the admin are never limited or counted.</comment>
+                <field id="device_limit" translate="label comment" type="text" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Simultaneous Downloads per Visitor</label>
+                    <validate>required-entry validate-digits validate-number-range number-range-0-50</validate>
+                    <backend_model>SMCstylus\ProductAttachments\Model\Config\Backend\Limit</backend_model>
+                    <comment>How many files one visitor can download at the same moment (a logged-in customer, or a guest's browser). Further downloads are refused with "Too many downloads at once" until one finishes. 0 means no limit.</comment>
+                </field>
+                <field id="network_limit" translate="label comment" type="text" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Simultaneous Downloads per Network</label>
+                    <validate>required-entry validate-digits validate-number-range number-range-0-50</validate>
+                    <backend_model>SMCstylus\ProductAttachments\Model\Config\Backend\Limit</backend_model>
+                    <comment>The same, for everyone behind one internet address (also catches clients that refuse cookies). Verified robots are limited by this too. The address is hashed and never stored. 0 means no limit.</comment>
+                </field>
+                <field id="require_cookies" translate="label comment" type="select" sortOrder="30" showInDefault="1" canRestore="1">
+                    <label>Require Cookies to Download</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Yes: a visitor whose browser refuses cookies gets "Enable cookies to download this file" instead of the file. The cookie (smcatt_dev) is a random code that lasts until the browser closes and is linked to nothing. Links to other websites are not affected.</comment>
+                </field>
+                <field id="allow_robots" translate="label comment" type="select" sortOrder="40" showInDefault="1" canRestore="1">
+                    <label>Let Verified Indexing Robots Download Without Cookies</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Yes keeps your files searchable. A robot is accepted only when its user-agent matches a row below AND its address is proven (see the table).</comment>
+                </field>
+                <field id="robots" translate="label comment" sortOrder="50" showInDefault="1">
+                    <label>Indexing Robots</label>
+                    <frontend_model>SMCstylus\ProductAttachments\Block\Adminhtml\System\Config\Robots</frontend_model>
+                    <backend_model>SMCstylus\ProductAttachments\Model\Config\Backend\Robots</backend_model>
+                    <comment><![CDATA[<b>User-agent contains</b>: text found in the robot's name (case-insensitive; several separated by commas). <b>Host ends in</b>: domains its address must resolve to (reverse DNS, confirmed by a forward lookup), separated by commas. <b>IP ranges</b>: addresses or CIDR ranges (IPv4 / IPv6) separated by commas. <b>Official IP list URL</b>: an https address of the list the robot's operator publishes (JSON); it is downloaded every day and a failed download keeps the previous list. A robot is verified when the user-agent matches AND the address is proven by any of the three. An active row needs at least one. Rows marked inactive are kept as a reminder: their operator publishes nothing that can be checked.]]></comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

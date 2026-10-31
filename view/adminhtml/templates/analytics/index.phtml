@@ -1,0 +1,102 @@
+<?php
+/**
+ * SMCstylus_ProductAttachments – analytics page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+declare(strict_types=1);
+
+/** @var \SMCstylus\ProductAttachments\Block\Adminhtml\Analytics\Index $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$f = $block->filter();
+$r = $block->result();
+$q = $block->query();
+$presets = ['7' => __('Last 7 days'), '30' => __('Last 30 days'), '90' => __('Last 90 days'), 'year' => __('This year'), 'all' => __('All time'), 'custom' => __('Custom range')];
+$num = static fn($n) => number_format((int)$n);
+$topStore = $r['tops']['stores'][0] ?? null;
+$sel = static fn($a, $b) => (string)$a === (string)$b ? ' selected' : '';
+?>
+<div class="smcan">
+    <form method="get" class="smcan-filter" action="<?= $escaper->escapeUrl($block->getUrl('smcattachments/analytics/index')) ?>">
+        <input type="hidden" name="f" value="1">
+        <div><label for="smcan-preset"><?= $escaper->escapeHtml(__('Period')) ?></label>
+            <select id="smcan-preset" name="preset" class="admin__control-select">
+                <?php foreach ($presets as $k => $label): ?><option value="<?= $escaper->escapeHtmlAttr($k) ?>"<?= $sel($f['preset'], $k) ?>><?= $escaper->escapeHtml($label) ?></option><?php endforeach; ?>
+            </select></div>
+        <div><label for="smcan-from"><?= $escaper->escapeHtml(__('From')) ?></label>
+            <input type="date" id="smcan-from" name="from" class="admin__control-text" value="<?= $escaper->escapeHtmlAttr($f['from']) ?>"></div>
+        <div><label for="smcan-to"><?= $escaper->escapeHtml(__('To')) ?></label>
+            <input type="date" id="smcan-to" name="to" class="admin__control-text" value="<?= $escaper->escapeHtmlAttr($f['to']) ?>"></div>
+        <div><label for="smcan-store"><?= $escaper->escapeHtml(__('Store view')) ?></label>
+            <select id="smcan-store" name="store" class="admin__control-select">
+                <option value="0"><?= $escaper->escapeHtml(__('All store views')) ?></option>
+                <?php foreach ($block->stores() as $id => $name): ?><option value="<?= (int)$id ?>"<?= $sel($f['store'], $id) ?>><?= $escaper->escapeHtml($name) ?></option><?php endforeach; ?>
+            </select></div>
+        <div><label for="smcan-group"><?= $escaper->escapeHtml(__('Customer group')) ?></label>
+            <select id="smcan-group" name="group" class="admin__control-select">
+                <option value=""><?= $escaper->escapeHtml(__('All groups')) ?></option>
+                <?php foreach ($block->groups() as $id => $name): ?><option value="<?= (int)$id ?>"<?= $f['group'] === (int)$id ? ' selected' : '' ?>><?= $escaper->escapeHtml($name) ?></option><?php endforeach; ?>
+            </select></div>
+        <div><label for="smcan-gran"><?= $escaper->escapeHtml(__('Chart by')) ?></label>
+            <select id="smcan-gran" name="gran" class="admin__control-select">
+                <?php foreach (['auto' => __('Automatic'), 'day' => __('Day'), 'week' => __('Week'), 'month' => __('Month')] as $k => $label): ?>
+                    <option value="<?= $k ?>"<?= $sel($f['gran'], $k) ?>><?= $escaper->escapeHtml($label) ?></option>
+                <?php endforeach; ?>
+            </select></div>
+        <div class="smcan-check"><input type="checkbox" id="smcan-bots" name="bots" value="1"<?= $f['bots'] ? ' checked' : '' ?>>
+            <label for="smcan-bots"><?= $escaper->escapeHtml(__('Include robots')) ?></label></div>
+        <button type="submit" class="action-default primary"><span><?= $escaper->escapeHtml(__('Show')) ?></span></button>
+        <a class="action-default" href="<?= $escaper->escapeUrl($block->getUrl('smcattachments/analytics/export', $q)) ?>"><span><?= $escaper->escapeHtml(__('Export CSV')) ?></span></a>
+    </form>
+    <p class="smcan-note"><?= $escaper->escapeHtml(__('Period %1 to %2. Days are UTC calendar days. Downloads by administrators are never counted.', $f['from'], $f['to'])) ?></p>
+
+    <div class="smcan-kpis">
+        <div class="smcan-kpi"><b><?= $num($r['total']) ?></b><span><?= $escaper->escapeHtml(__('Total downloads')) ?></span></div>
+        <div class="smcan-kpi"><b><?= $num($r['files']) ?></b><span><?= $escaper->escapeHtml(__('Files downloaded')) ?></span></div>
+        <div class="smcan-kpi"><b><?= $escaper->escapeHtml($topStore ? ($topStore['label'] ?: __('Unknown')) : '-') ?></b><span><?= $escaper->escapeHtml(__('Top store view')) ?></span></div>
+    </div>
+
+    <h3><?= $escaper->escapeHtml($block->title()) ?></h3>
+    <?php if ($r['total'] === 0): ?>
+        <p><?= $escaper->escapeHtml(__('No downloads in this period.')) ?></p>
+    <?php else: ?>
+        <?= /* @noEscape SVG built with escaped text and numbers only */ $block->chart() ?>
+        <details>
+            <summary><?= $escaper->escapeHtml(__('Show the data as a table')) ?></summary>
+            <div class="smcan-scroll"><table class="data-grid">
+                <thead><tr><th class="data-grid-th"><?= $escaper->escapeHtml(__('Period')) ?></th><th class="data-grid-th num"><?= $escaper->escapeHtml(__('Downloads')) ?></th></tr></thead>
+                <tbody><?php foreach ($r['series'] as $p): ?><tr><td><?= $escaper->escapeHtml($p['label']) ?></td><td class="num"><?= $num($p['n']) ?></td></tr><?php endforeach; ?></tbody>
+            </table></div>
+        </details>
+    <?php endif; ?>
+
+    <div class="smcan-tables">
+        <div><h3><?= $escaper->escapeHtml(__('Top files')) ?></h3>
+            <table class="data-grid"><thead><tr>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('File')) ?></th><th class="data-grid-th num"><?= $escaper->escapeHtml(__('Downloads')) ?></th></tr></thead><tbody>
+                <?php foreach ($r['tops']['files'] as $x): ?><tr>
+                    <td><a href="<?= $escaper->escapeUrl($block->getUrl('smcattachments/file/edit', ['id' => (int)$x['attachment_id']])) ?>"><?= $escaper->escapeHtml($x['label']) ?></a><br><small><?= $escaper->escapeHtml($x['code']) ?></small></td>
+                    <td class="num"><?= $num($x['n']) ?></td></tr><?php endforeach; ?>
+            </tbody></table></div>
+        <div><h3><?= $escaper->escapeHtml(__('Top products')) ?></h3>
+            <table class="data-grid"><thead><tr>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Product')) ?></th><th class="data-grid-th num"><?= $escaper->escapeHtml(__('Downloads')) ?></th></tr></thead><tbody>
+                <?php foreach ($r['tops']['products'] as $x): ?><tr>
+                    <td><a href="<?= $escaper->escapeUrl($block->getUrl('catalog/product/edit', ['id' => (int)$x['entity_id']])) ?>"><?= $escaper->escapeHtml($x['label'] ?: $x['sku']) ?></a><br><small><?= $escaper->escapeHtml($x['sku']) ?></small></td>
+                    <td class="num"><?= $num($x['n']) ?></td></tr><?php endforeach; ?>
+            </tbody></table></div>
+        <div><h3><?= $escaper->escapeHtml(__('By store view')) ?></h3>
+            <table class="data-grid"><thead><tr>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Store view')) ?></th><th class="data-grid-th num"><?= $escaper->escapeHtml(__('Downloads')) ?></th></tr></thead><tbody>
+                <?php foreach ($r['tops']['stores'] as $x): ?><tr><td><?= $escaper->escapeHtml($x['label'] ?: __('Unknown')) ?></td><td class="num"><?= $num($x['n']) ?></td></tr><?php endforeach; ?>
+            </tbody></table></div>
+        <div><h3><?= $escaper->escapeHtml(__('By customer group')) ?></h3>
+            <table class="data-grid"><thead><tr>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Customer group')) ?></th><th class="data-grid-th num"><?= $escaper->escapeHtml(__('Downloads')) ?></th></tr></thead><tbody>
+                <?php foreach ($r['tops']['groups'] as $x): ?><tr><td><?= $escaper->escapeHtml($x['label'] ?: __('Unknown')) ?></td><td class="num"><?= $num($x['n']) ?></td></tr><?php endforeach; ?>
+            </tbody></table></div>
+    </div>
+</div>

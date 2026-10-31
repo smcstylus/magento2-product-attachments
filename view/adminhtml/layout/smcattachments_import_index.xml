@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_ProductAttachments – Import page layout.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      layout="admin-1column"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="smc_admin_page"/>
+    <head>
+        <css src="SMCstylus_ProductAttachments::css/file-form.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="SMCstylus\ProductAttachments\Block\Adminhtml\Import\Index" name="smcattachments_import"
+                   template="SMCstylus_ProductAttachments::import/index.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

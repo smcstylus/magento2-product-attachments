@@ -1,0 +1,201 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_ProductAttachments – Files listing.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+-->
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">smcattachments_file_listing.smcattachments_file_listing_data_source</item>
+        </item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="add">
+                <url path="*/*/new"/>
+                <class>primary</class>
+                <label translate="true">Add file</label>
+            </button>
+            <button name="import_amasty">
+                <url path="*/import/index"/>
+                <label translate="true">Import from Amasty</label>
+            </button>
+        </buttons>
+        <spinner>smcattachments_file_columns</spinner>
+        <deps>
+            <dep>smcattachments_file_listing.smcattachments_file_listing_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="smcattachments_file_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">attachment_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>SMCstylus_ProductAttachments::files</aclResource>
+        <dataProvider class="SMCstylus\ProductAttachments\Ui\DataProvider\FilesDataProvider" name="smcattachments_file_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>attachment_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filterSearch name="fulltext"/>
+        <filters name="listing_filters"/>
+        <massaction name="listing_massaction">
+            <action name="activate">
+                <settings>
+                    <url path="smcattachments/file/massActivate"/>
+                    <type>activate</type>
+                    <label translate="true">Activate</label>
+                </settings>
+            </action>
+            <action name="deactivate">
+                <settings>
+                    <url path="smcattachments/file/massDeactivate"/>
+                    <type>deactivate</type>
+                    <label translate="true">Deactivate</label>
+                </settings>
+            </action>
+            <action name="assign">
+                <settings>
+                    <url path="smcattachments/file/massAssign"/>
+                    <type>assign</type>
+                    <label translate="true">Assign to products by SKU</label>
+                </settings>
+            </action>
+            <action name="export">
+                <settings>
+                    <url path="smcattachments/import/export"/>
+                    <type>export</type>
+                    <label translate="true">Export CSV</label>
+                </settings>
+            </action>
+            <action name="export_zip">
+                <settings>
+                    <url path="smcattachments/import/export/with_files/1"/>
+                    <type>export_zip</type>
+                    <label translate="true">Export ZIP with files</label>
+                </settings>
+            </action>
+            <action name="delete">
+                <settings>
+                    <url path="smcattachments/file/massDelete"/>
+                    <type>delete</type>
+                    <label translate="true">Delete</label>
+                    <confirm>
+                        <title translate="true">Delete files</title>
+                        <message translate="true">Delete the selected files and their stored copies? Product pages will stop showing them.</message>
+                    </confirm>
+                </settings>
+            </action>
+        </massaction>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+    <columns name="smcattachments_file_columns">
+        <selectionsColumn name="ids">
+            <settings>
+                <indexField>attachment_id</indexField>
+            </settings>
+        </selectionsColumn>
+        <column name="code">
+            <settings>
+                <label translate="true">Code</label>
+                <filter>text</filter>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="label">
+            <settings>
+                <label translate="true">Label</label>
+                <filter>text</filter>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="type" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <options>
+                    <option name="file" xsi:type="array">
+                        <item name="value" xsi:type="string">file</item>
+                        <item name="label" xsi:type="string" translate="true">File</item>
+                    </option>
+                    <option name="link" xsi:type="array">
+                        <item name="value" xsi:type="string">link</item>
+                        <item name="label" xsi:type="string" translate="true">Link</item>
+                    </option>
+                </options>
+                <dataType>select</dataType>
+                <filter>select</filter>
+                <label translate="true">Type</label>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="ext">
+            <settings>
+                <label translate="true">Extension</label>
+                <filter>text</filter>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="size_h">
+            <settings>
+                <label translate="true">Size</label>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+        <column name="products_count">
+            <settings>
+                <label translate="true">Products</label>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="downloads">
+            <settings>
+                <label translate="true">Downloads</label>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="is_active" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <options class="Magento\Config\Model\Config\Source\Yesno"/>
+                <dataType>select</dataType>
+                <filter>select</filter>
+                <label translate="true">Active</label>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="needs_review" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <options class="Magento\Config\Model\Config\Source\Yesno"/>
+                <dataType>select</dataType>
+                <filter>select</filter>
+                <label translate="true">Needs review</label>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="groups">
+            <settings>
+                <label translate="true">Customer groups</label>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+        <actionsColumn name="actions" class="SMCstylus\ProductAttachments\Ui\Component\Listing\Column\Actions">
+            <settings>
+                <indexField>attachment_id</indexField>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>

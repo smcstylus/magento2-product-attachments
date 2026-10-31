@@ -1,0 +1,61 @@
+<?php
+/**
+ * SMCstylus_ProductAttachments – rule form.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+declare(strict_types=1);
+
+/** @var \SMCstylus\ProductAttachments\Block\Adminhtml\Rule\Edit $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$e = [$escaper, 'escapeHtml'];
+$v = $block->values();
+?>
+<div class="smcatt-form">
+    <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('smcattachments/rule/save')) ?>">
+        <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+        <input type="hidden" name="rule_id" value="<?= (int)$v['rule_id'] ?>">
+        <fieldset class="admin__fieldset">
+            <div class="admin__field">
+                <label class="admin__field-label" for="smcatt-rule-name"><span><?= $e(__('Name')) ?></span></label>
+                <div class="admin__field-control">
+                    <input type="text" id="smcatt-rule-name" name="name" class="admin__control-text" required maxlength="255" value="<?= $escaper->escapeHtmlAttr($v['name']) ?>">
+                </div>
+            </div>
+            <div class="admin__field">
+                <label class="admin__field-label" for="smcatt-rule-file"><span><?= $e(__('File')) ?></span></label>
+                <div class="admin__field-control">
+                    <select id="smcatt-rule-file" name="attachment_id" class="admin__control-select" required>
+                        <option value=""><?= $e(__('Choose a file')) ?></option>
+                        <?php foreach ($block->attachments() as $id => $label): ?>
+                            <option value="<?= (int)$id ?>"<?= (int)$id === (int)$v['attachment_id'] ? ' selected' : '' ?>><?= $e($label) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <div class="smcatt-hint"><?= $e(__('The file every matching product gets. A product that already has it linked by hand keeps its own position.')) ?></div>
+                </div>
+            </div>
+            <div class="admin__field">
+                <label class="admin__field-label" for="smcatt-rule-active"><span><?= $e(__('Active')) ?></span></label>
+                <div class="admin__field-control">
+                    <input type="checkbox" id="smcatt-rule-active" name="is_active" value="1"<?= (int)$v['is_active'] ? ' checked' : '' ?>>
+                </div>
+            </div>
+            <div class="admin__field">
+                <label class="admin__field-label" for="smcatt-rule-priority"><span><?= $e(__('Priority')) ?></span></label>
+                <div class="admin__field-control">
+                    <input type="number" id="smcatt-rule-priority" name="priority" class="admin__control-text" value="<?= (int)$v['priority'] ?>">
+                    <div class="smcatt-hint"><?= $e(__('Orders the files that rules add on a product page: lowest first, after the files linked by hand.')) ?></div>
+                </div>
+            </div>
+        </fieldset>
+        <p class="smcatt-hint"><?= $e(__('Category means the categories a product is assigned to directly. Attribute values are checked in the default scope.')) ?> <?= $e(__('Disabled and not-visible products also match; the file only shows where the product is shown.')) ?></p>
+        <?= /* @noEscape */ $block->conditionsHtml() ?>
+        <div class="smcatt-actions">
+            <button type="submit" class="action-default primary"><span><?= $e(__('Save and apply')) ?></span></button>
+            <a class="action-default" href="<?= $escaper->escapeUrl($block->getUrl('smcattachments/rule/index')) ?>"><?= $e(__('Back')) ?></a>
+        </div>
+    </form>
+</div>

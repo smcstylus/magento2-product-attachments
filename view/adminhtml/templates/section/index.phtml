@@ -1,0 +1,97 @@
+<?php
+/**
+ * SMCstylus_ProductAttachments – Sections admin page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+declare(strict_types=1);
+
+/** @var \SMCstylus\ProductAttachments\Block\Adminhtml\Section\Index $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$e = [$escaper, 'escapeHtml'];
+$key = $escaper->escapeHtmlAttr($block->getFormKey());
+$cur = $block->current();
+$rows = $block->rows();
+?>
+<div class="smcatt-form">
+    <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('smcattachments/section/save')) ?>">
+        <input type="hidden" name="form_key" value="<?= $key ?>">
+        <input type="hidden" name="section_id" value="<?= (int)$cur['id'] ?>">
+        <fieldset class="admin__fieldset">
+            <div class="admin__field">
+                <label class="admin__field-label" for="smcatt-code"><span><?= $e(__('Code')) ?></span></label>
+                <div class="admin__field-control">
+                    <input type="text" id="smcatt-code" name="code" class="admin__control-text" required maxlength="64" pattern="[a-z0-9_\-]{1,64}"
+                           placeholder="manuals" value="<?= $escaper->escapeHtmlAttr($cur['code']) ?>">
+                    <div class="smcatt-hint"><?= $e(__('Letters a-z, digits, "_" and "-". Shown when a section has no title.')) ?></div>
+                </div>
+            </div>
+            <div class="admin__field">
+                <label class="admin__field-label" for="smcatt-position"><span><?= $e(__('Position')) ?></span></label>
+                <div class="admin__field-control">
+                    <input type="number" id="smcatt-position" name="position" class="admin__control-text" value="<?= (int)$cur['position'] ?>">
+                    <div class="smcatt-hint"><?= $e(__('Sections are shown from the lowest position up; files without a section come first.')) ?></div>
+                </div>
+            </div>
+            <div class="admin__field">
+                <label class="admin__field-label" for="smcatt-title-0"><span><?= $e(__('Title (all store views)')) ?></span></label>
+                <div class="admin__field-control">
+                    <input type="text" id="smcatt-title-0" name="title[0]" class="admin__control-text" required maxlength="255"
+                           value="<?= $escaper->escapeHtmlAttr($cur['titles'][0] ?? '') ?>">
+                </div>
+            </div>
+            <?php foreach ($block->stores() as $storeId => $name): ?>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="smcatt-title-<?= (int)$storeId ?>"><span><?= $e($name) ?></span></label>
+                    <div class="admin__field-control">
+                        <?php $own = isset($cur['titles'][$storeId]); ?>
+                        <input type="text" id="smcatt-title-<?= (int)$storeId ?>" name="title[<?= (int)$storeId ?>]" class="admin__control-text" maxlength="255"
+                               value="<?= $escaper->escapeHtmlAttr($cur['titles'][$storeId] ?? '') ?>" <?= $own ? '' : 'disabled' ?>>
+                        <label class="admin__field-label">
+                            <input type="checkbox" name="use_default[<?= (int)$storeId ?>]" value="1" <?= $own ? '' : 'checked' ?>
+                                   onchange="var i=document.getElementById('smcatt-title-<?= (int)$storeId ?>');i.disabled=this.checked;">
+                            <?= $e(__('Use default')) ?>
+                        </label>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </fieldset>
+        <button type="submit" class="action-default primary"><span><?= $e($cur['id'] ? __('Save section') : __('Add section')) ?></span></button>
+        <?php if ($cur['id']): ?>
+            <a class="action-default" href="<?= $escaper->escapeUrl($block->getUrl('smcattachments/section/index')) ?>"><?= $e(__('Cancel')) ?></a>
+        <?php endif; ?>
+    </form>
+
+    <table class="data-grid smcatt-products">
+        <thead><tr>
+            <th class="data-grid-th"><?= $e(__('Position')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Code')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Title (all store views)')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Actions')) ?></th>
+        </tr></thead>
+        <tbody>
+        <?php foreach ($rows as $row): ?>
+            <tr>
+                <td><?= (int)$row['position'] ?></td>
+                <td><?= $e($row['code']) ?></td>
+                <td><?= $e($row['titles'][0] ?? '') ?></td>
+                <td>
+                    <a href="<?= $escaper->escapeUrl($block->getUrl('smcattachments/section/index', ['id' => $row['id']])) ?>"><?= $e(__('Edit')) ?></a>
+                    <form method="post" class="smcatt-inline" action="<?= $escaper->escapeUrl($block->getUrl('smcattachments/section/delete')) ?>"
+                          onsubmit="return confirm(<?= $escaper->escapeHtmlAttr(json_encode((string)__('Delete this section? Its files stay, without a section.'))) ?>);">
+                        <input type="hidden" name="form_key" value="<?= $key ?>">
+                        <input type="hidden" name="section_id" value="<?= (int)$row['id'] ?>">
+                        <button type="submit" class="action-default"><span><?= $e(__('Delete')) ?></span></button>
+                    </form>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        <?php if (!$rows): ?>
+            <tr><td colspan="4" class="smcatt-muted"><?= $e(__('No sections yet. Files are listed without headings.')) ?></td></tr>
+        <?php endif; ?>
+        </tbody>
+    </table>
+</div>

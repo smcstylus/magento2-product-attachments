@@ -1,0 +1,559 @@
+SMCstylus Product Attachments - Help,SMCstylus Product Attachments - Help
+SMCstylus Product Attachments - About,SMCstylus Product Attachments - About
+SMCstylus Modules,SMCstylus Modules
+Product Attachments,Product Attachments
+View and Edit Files,View and Edit Files
+Delete Files and Mass Actions,Delete Files and Mass Actions
+Sections,Sections
+Icons,Icons
+Import and Export,Import and Export
+Automatic Rules,Automatic Rules
+Download Analytics,Download Analytics
+Configuration,Configuration
+About Page,About Page
+Files,Files
+Rules,Rules
+Import / Export,Import / Export
+Analytics,Analytics
+Settings,Settings
+Help,Help
+About,About
+General,General
+Enable Attachments,Enable Attachments
+Off hides the tab on product pages and answers 404 for every download.,Off hides the tab on product pages and answers 404 for every download.
+Default Mode,Default Mode
+How a new file opens: saved to disk or shown in the browser. Each file can override it.,How a new file opens: saved to disk or shown in the browser. Each file can override it.
+Product Page Tab,Product Page Tab
+Customer Groups That See the Tab,Customer Groups That See the Tab
+Nothing selected means all groups.,Nothing selected means all groups.
+Tab Title,Tab Title
+The default title is translated for each store view language. Ignored when the theme's tab manager controls product tabs.,The default title is translated for each store view language. Ignored when the theme's tab manager controls product tabs.
+Tab Position,Tab Position
+Show File Icon,Show File Icon
+Show File Size,Show File Size
+Uploads,Uploads
+Allowed Extensions,Allowed Extensions
+"Comma separated. The file type is also checked from the content, so a renamed file is refused.","Comma separated. The file type is also checked from the content, so a renamed file is refused."
+Maximum File Size (MB),Maximum File Size (MB)
+The PHP and web server upload limits still apply.,The PHP and web server upload limits still apply.
+Orders and Emails,Orders and Emails
+Show on the Order Page,Show on the Order Page
+Show in Order Emails,Show in Order Emails
+"Links only, no files are attached.","Links only, no files are attached."
+Keep Raw Downloads (months),Keep Raw Downloads (months)
+Daily totals are kept forever. 0 keeps the raw rows forever too.,Daily totals are kept forever. 0 keeps the raw rows forever too.
+Count Robots,Count Robots
+Off leaves search engines and other robots out of the statistics.,Off leaves search engines and other robots out of the statistics.
+Download Limit,Download Limit
+"Only for logged-in customers, per customer and file. Visitors are never limited.","Only for logged-in customers, per customer and file. Visitors are never limited."
+Limit Downloads,Limit Downloads
+Downloads Allowed,Downloads Allowed
+0 means no limit.,0 means no limit.
+Period (days),Period (days)
+Download,Download
+Preview in the browser,Preview in the browser
+After the description,After the description
+Last tab,Last tab
+Documents,Documents
+1. Overview,1. Overview
+Permission,Permission
+Allows,Allows
+The settings page.,The settings page.
+What it does,What it does
+Datasheets on the product page,Datasheets on the product page
+"Shows the PDF datasheets and other documents of a product in a tab, with a label, icon and size for each store view.","Shows the PDF datasheets and other documents of a product in a tab, with a label, icon and size for each store view."
+Secure downloads,Secure downloads
+"Files are kept outside the public folder and served only through a private link that checks the store view, the customer group and the file type.","Files are kept outside the public folder and served only through a private link that checks the store view, the customer group and the file type."
+Download statistics,Download statistics
+"Counts the downloads per file, product and store view, without storing any IP address.","Counts the downloads per file, product and store view, without storing any IP address."
+Attachment %1 does not exist.,Attachment %1 does not exist.
+Attachment storage is not writable.,Attachment storage is not writable.
+Could not generate a unique attachment token.,Could not generate a unique attachment token.
+Invalid attachment file extension.,Invalid attachment file extension.
+Invalid attachment mode.,Invalid attachment mode.
+Invalid attachment token.,Invalid attachment token.
+Invalid attachment type.,Invalid attachment type.
+Invalid link address.,Invalid link address.
+The attachment file already exists.,The attachment file already exists.
+The attachment file is missing.,The attachment file is missing.
+The attachment source file cannot be read.,The attachment source file cannot be read.
+The path is outside the attachment storage.,The path is outside the attachment storage.
+This attachment has no stored file.,This attachment has no stored file.
+"The token, extension and type of an attachment cannot be changed.","The token, extension and type of an attachment cannot be changed."
+The file name contains a forbidden part (.%1).,The file name contains a forbidden part (.%1).
+"The file type "".%1"" is not allowed.","The file type "".%1"" is not allowed."
+The file is missing or empty.,The file is missing or empty.
+The file is larger than %1 MB.,The file is larger than %1 MB.
+The file content does not match its extension.,The file content does not match its extension.
+The file contains active content (script or markup).,The file contains active content (script or markup).
+The upload failed.,The upload failed.
+The file name contains invalid characters.,The file name contains invalid characters.
+The file is larger than the server upload limit.,The file is larger than the server upload limit.
+No file was selected.,No file was selected.
+Nothing selected.,Nothing selected.
+Assign files to products,Assign files to products
+%1 file(s) assigned to %2 product(s).,%1 file(s) assigned to %2 product(s).
+These SKUs do not exist and were skipped: %1,These SKUs do not exist and were skipped: %1
+No SKU was given.,No SKU was given.
+%1 file(s) deleted.,%1 file(s) deleted.
+Nothing deleted.,Nothing deleted.
+The file was deleted.,The file was deleted.
+%1 file(s) deactivated.,%1 file(s) deactivated.
+The file was saved.,The file was saved.
+Product Attachments - Files,Product Attachments - Files
+%1 file(s) activated.,%1 file(s) activated.
+New file,New file
+Activate,Activate
+Deactivate,Deactivate
+Assign to products by SKU,Assign to products by SKU
+Delete,Delete
+Delete files,Delete files
+Delete the selected files and their stored copies? Product pages will stop showing them.,Delete the selected files and their stored copies? Product pages will stop showing them.
+Code,Code
+Label,Label
+File,File
+Link,Link
+Type,Type
+Extension,Extension
+Size,Size
+Products,Products
+Downloads,Downloads
+Active,Active
+Needs review,Needs review
+Customer groups,Customer groups
+Product SKUs,Product SKUs
+"One SKU per line, or separated by commas","One SKU per line, or separated by commas"
+%1 file(s) will be added to every product listed. SKUs that do not exist are reported and skipped. Products that already have the file keep their position.,%1 file(s) will be added to every product listed. SKUs that do not exist are reported and skipped. Products that already have the file keep their position.
+Assign,Assign
+Cancel,Cancel
+Back,Back
+Save,Save
+Kind,Kind
+Upload a file,Upload a file
+External link,External link
+Allowed: %1. Maximum %2 MB.,Allowed: %1. Maximum %2 MB.
+Current file,Current file
+Replace file,Replace file
+Leave empty to keep the current file. A replaced file gets a new public link; the old link stops working.,Leave empty to keep the current file. A replaced file gets a new public link; the old link stops working.
+Link address,Link address
+Opens as,Opens as
+Open in the browser,Open in the browser
+Section,Section
+No section,No section
+Status,Status
+Needs review (untick when checked),Needs review (untick when checked)
+Who can see it,Who can see it
+Everyone,Everyone
+Logged-in customers only,Logged-in customers only
+"Nothing selected means everyone, guests included.","Nothing selected means everyone, guests included."
+Label and visibility per store view,Label and visibility per store view
+Download name,Download name
+Use default,Use default
+Visible,Visible
+Yes,Yes
+No,No
+Find a product,Find a product
+Type a SKU or a name,Type a SKU or a name
+SKU,SKU
+Name,Name
+Position,Position
+Remove,Remove
+Or paste SKUs,Or paste SKUs
+Added when you save. Unknown SKUs are reported and skipped.,Added when you save. Unknown SKUs are reported and skipped.
+The file could not be saved.,The file could not be saved.
+The new file must have a new token.,The new file must have a new token.
+The uploaded file data is invalid.,The uploaded file data is invalid.
+The file could not be replaced. The previous file was kept.,The file could not be replaced. The previous file was kept.
+Add file,Add file
+All store views (default values),All store views (default values)
+No product found.,No product found.
+Delete file,Delete file
+Delete this file and its stored copy? Product pages will stop showing it.,Delete this file and its stored copy? Product pages will stop showing it.
+Edit,Edit
+"Delete ""%1"" and its stored file? Product pages will stop showing it.","Delete ""%1"" and its stored file? Product pages will stop showing it."
+"The other changes were saved, but the file was not replaced: %1","The other changes were saved, but the file was not replaced: %1"
+The label can have at most 255 characters.,The label can have at most 255 characters.
+The download name can have at most 255 characters.,The download name can have at most 255 characters.
+These product IDs do not exist: %1,These product IDs do not exist: %1
+Selects the current groups except NOT LOGGED IN.,Selects the current groups except NOT LOGGED IN.
+Attachments,Attachments
+No files are linked to this product by hand.,No files are linked to this product by hand.
+Add an existing file: type a label or code,Add an existing file: type a label or code
+No matching files.,No matching files.
+Upload a new file,Upload a new file
+Uploading...,Uploading...
+Added by rules (read-only),Added by rules (read-only)
+Changes are saved with the product. A newly uploaded file is stored at once and appears in the Files list even if the product is not saved.,Changes are saved with the product. A newly uploaded file is stored at once and appears in the Files list even if the product is not saved.
+"The product was saved, but its attachments were not.","The product was saved, but its attachments were not."
+Ignored when the theme's tab manager controls product tabs.,Ignored when the theme's tab manager controls product tabs.
+The icon was deleted.,The icon was deleted.
+Choose an image to upload.,Choose an image to upload.
+"An icon for "".%1"" already exists. Use Replace in the list.","An icon for "".%1"" already exists. Use Replace in the list."
+"The icon for "".%1"" was saved.","The icon for "".%1"" was saved."
+Product Attachments - Icons,Product Attachments - Icons
+New image,New image
+Image,Image
+"PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. It replaces the colored badge of that extension on the product page; extensions without an icon keep the badge.","PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. It replaces the colored badge of that extension on the product page; extensions without an icon keep the badge."
+Replace icon,Replace icon
+Add icon,Add icon
+Preview,Preview
+Updated,Updated
+Actions,Actions
+Replace,Replace
+Delete this icon? The badge is shown again.,Delete this icon? The badge is shown again.
+No icons yet. Every extension shows its colored badge.,No icons yet. Every extension shows its colored badge.
+The extension must be 1 to 10 letters or digits.,The extension must be 1 to 10 letters or digits.
+The icon folder is not writable.,The icon folder is not writable.
+The icon could not be stored.,The icon could not be stored.
+The icon is larger than %1 KB.,The icon is larger than %1 KB.
+"The icon must be a PNG, JPG or WebP image.","The icon must be a PNG, JPG or WebP image."
+The icon must be at most %1 x %1 pixels.,The icon must be at most %1 x %1 pixels.
+No icon exists for this extension.,No icon exists for this extension.
+The icons are being changed by someone else. Try again.,The icons are being changed by someone else. Try again.
+The icon could not be saved. See the log.,The icon could not be saved. See the log.
+The icon could not be deleted. See the log.,The icon could not be deleted. See the log.
+Import from Amasty,Import from Amasty
+"The import copies the Amasty attachments, their labels, links, icons and download history into this module. Amasty tables and files are only read. It runs from the command line, because it copies many files.","The import copies the Amasty attachments, their labels, links, icons and download history into this module. Amasty tables and files are only read. It runs from the command line, because it copies many files."
+"Run this command on the server, as the web user:","Run this command on the server, as the web user:"
+Running it again creates nothing twice. Add --dry-run to only see the report.,Running it again creates nothing twice. Add --dry-run to only see the report.
+Dry-run report,Dry-run report
+Amasty files: %1,Amasty files: %1
+Products with attachments: %1,Products with attachments: %1
+Download rows: %1,Download rows: %1
+Already imported: %1,Already imported: %1
+Run dry-run,Run dry-run
+The Amasty tables are not there; nothing to import.,The Amasty tables are not there; nothing to import.
+The section was deleted. Its files are now without a section.,The section was deleted. Its files are now without a section.
+The section could not be deleted. See the log.,The section could not be deleted. See the log.
+The section was saved.,The section was saved.
+The section could not be saved. See the log.,The section could not be saved. See the log.
+Product Attachments - Sections,Product Attachments - Sections
+"Letters a-z, digits, ""_"" and ""-"". Shown when a section has no title.","Letters a-z, digits, ""_"" and ""-"". Shown when a section has no title."
+Sections are shown from the lowest position up; files without a section come first.,Sections are shown from the lowest position up; files without a section come first.
+Title (all store views),Title (all store views)
+Save section,Save section
+Add section,Add section
+"Delete this section? Its files stay, without a section.","Delete this section? Its files stay, without a section."
+No sections yet. Files are listed without headings.,No sections yet. Files are listed without headings.
+"The code may only contain a-z, 0-9, ""_"" and ""-"" (up to 64 characters).","The code may only contain a-z, 0-9, ""_"" and ""-"" (up to 64 characters)."
+The default title is required.,The default title is required.
+A section with this code already exists.,A section with this code already exists.
+This section no longer exists.,This section no longer exists.
+The rule was deleted. The files it added are removed from those products.,The rule was deleted. The files it added are removed from those products.
+The rule could not be deleted. See the log.,The rule could not be deleted. See the log.
+The rule was saved. It matches %1 product(s).,The rule was saved. It matches %1 product(s).
+The rule could not be saved. See the log.,The rule could not be saved. See the log.
+The rule was applied. It matches %1 product(s).,The rule was applied. It matches %1 product(s).
+This rule no longer exists.,This rule no longer exists.
+The rule could not be applied. See the log.,The rule could not be applied. See the log.
+Product Attachments - Rules,Product Attachments - Rules
+Product Attachments - Rule,Product Attachments - Rule
+Choose a file,Choose a file
+The file every matching product gets. A product that already has it linked by hand keeps its own position.,The file every matching product gets. A product that already has it linked by hand keeps its own position.
+Priority,Priority
+"Orders the files that rules add on a product page: lowest first, after the files linked by hand.","Orders the files that rules add on a product page: lowest first, after the files linked by hand."
+Category means the categories a product is assigned to directly. Attribute values are checked in the default scope.,Category means the categories a product is assigned to directly. Attribute values are checked in the default scope.
+Save and apply,Save and apply
+Add rule,Add rule
+"A rule adds a file to every product that meets its conditions. It is re-checked when the rule or a product is saved, after imports and mass updates, and every night at 03:30.","A rule adds a file to every product that meets its conditions. It is re-checked when the rule or a product is saved, after imports and mass updates, and every night at 03:30."
+Apply now,Apply now
+Delete this rule? The file is removed from the products it added.,Delete this rule? The file is removed from the products it added.
+No rules yet.,No rules yet.
+The rule needs a name.,The rule needs a name.
+Choose the file this rule adds.,Choose the file this rule adds.
+The rule contains a condition this module does not know.,The rule contains a condition this module does not know.
+Add at least one condition: a rule without conditions would match nothing.,Add at least one condition: a rule without conditions would match nothing.
+Conditions Combination,Conditions Combination
+Product Attribute,Product Attribute
+Attribute Set,Attribute Set
+Category,Category
+Conditions,Conditions
+The rule is nested too deeply.,The rule is nested too deeply.
+Every condition group needs at least one condition.,Every condition group needs at least one condition.
+Disabled and not-visible products also match; the file only shows where the product is shown.,Disabled and not-visible products also match; the file only shows where the product is shown.
+Attachments list,Attachments list
+Download files picked by code or section,Download files picked by code or section
+Heading,Heading
+File codes,File codes
+"Comma separated, shown in this order.","Comma separated, shown in this order."
+Section code,Section code
+All active files of this section.,All active files of this section.
+The file could not be read.,The file could not be read.
+There is no previewed upload. Upload the file again.,There is no previewed upload. Upload the file again.
+The upload was discarded. Nothing was changed.,The upload was discarded. Nothing was changed.
+The import failed. Nothing more was written.,The import failed. Nothing more was written.
+The export failed.,The export failed.
+Export CSV,Export CSV
+Export ZIP with files,Export ZIP with files
+Create,Create
+Update,Update
+No change,No change
+Error,Error
+Created,Created
+Result,Result
+Changes,Changes
+Notes,Notes
+Showing the first %1 of %2 rows (errors first).,Showing the first %1 of %2 rows (errors first).
+CSV and ZIP import and export,CSV and ZIP import and export
+Import result,Import result
+"%1 created, %2 updated, %3 without change, %4 rejected.","%1 created, %2 updated, %3 without change, %4 rejected."
+Preview of %1,Preview of %1
+"%1 to create, %2 to update, %3 without change, %4 with errors. Nothing has been written yet.","%1 to create, %2 to update, %3 without change, %4 with errors. Nothing has been written yet."
+Apply import,Apply import
+Discard,Discard
+Rows with errors are skipped; the other rows are applied from the stored upload.,Rows with errors are skipped; the other rows are applied from the stored upload.
+CSV or ZIP file,CSV or ZIP file
+"A ZIP holds one CSV at its top level and the files in a files/ folder; the ""file"" column is the path inside files/. A plain CSV can only change existing attachments and add links.","A ZIP holds one CSV at its top level and the files in a files/ folder; the ""file"" column is the path inside files/. A plain CSV can only change existing attachments and add links."
+Preview import,Preview import
+Export,Export
+"Exports every attachment in the same format the import reads. To export only some, select them in the files grid and use the Export actions.","Exports every attachment in the same format the import reads. To export only some, select them in the files grid and use the Export actions."
+"Columns: file_code, type (file or link), file, url, mode, section (code), active (1 or 0), groups and skus (separated by |, a SKU with a position is SKU#position), label, filename and visible, and the same three with [store_view_code] for a store view. An empty cell in a store column means ""use the default"". Leave a column out to leave that field unchanged.","Columns: file_code, type (file or link), file, url, mode, section (code), active (1 or 0), groups and skus (separated by |, a SKU with a position is SKU#position), label, filename and visible, and the same three with [store_view_code] for a store view. An empty cell in a store column means ""use the default"". Leave a column out to leave that field unchanged."
+Nothing to export.,Nothing to export.
+The export folder cannot be created.,The export folder cannot be created.
+"No file was uploaded, or the upload failed.","No file was uploaded, or the upload failed."
+Upload a .csv or a .zip file.,Upload a .csv or a .zip file.
+The CSV is larger than %1 MB.,The CSV is larger than %1 MB.
+The upload could not be stored.,The upload could not be stored.
+The previewed upload is gone. Upload the file again.,The previewed upload is gone. Upload the file again.
+The CSV must be UTF-8.,The CSV must be UTF-8.
+The CSV has more than %1 rows.,The CSV has more than %1 rows.
+The CSV is empty.,The CSV is empty.
+Unknown column: %1,Unknown column: %1
+Unknown store view code in column %1,Unknown store view code in column %1
+The CSV needs a file_code column.,The CSV needs a file_code column.
+"file_code is empty or has characters other than letters, digits, ""."", ""_"" and ""-"" (up to 64).","file_code is empty or has characters other than letters, digits, ""."", ""_"" and ""-"" (up to 64)."
+"type must be ""file"" or ""link"".","type must be ""file"" or ""link""."
+The type of an existing attachment cannot change.,The type of an existing attachment cannot change.
+"mode must be ""download"" or ""inline"".","mode must be ""download"" or ""inline""."
+active must be 1 or 0.,active must be 1 or 0.
+Unknown section: %1,Unknown section: %1
+Unknown customer group: %1,Unknown customer group: %1
+Unknown SKU: %1,Unknown SKU: %1
+"visible must be 1, 0 or empty.","visible must be 1, 0 or empty."
+url must be an http(s) address.,url must be an http(s) address.
+A new file attachment needs a file.,A new file attachment needs a file.
+"A new file needs a ZIP upload (files/ folder), a CSV has no files.","A new file needs a ZIP upload (files/ folder), a CSV has no files."
+The file path is not allowed.,The file path is not allowed.
+"File ""%1"" rejected: %2","File ""%1"" rejected: %2"
+The row could not be saved.,The row could not be saved.
+The import folder cannot be created.,The import folder cannot be created.
+Invalid import token.,Invalid import token.
+The ZIP is larger than %1 MB.,The ZIP is larger than %1 MB.
+The ZIP file cannot be read.,The ZIP file cannot be read.
+The ZIP has more than %1 entries.,The ZIP has more than %1 entries.
+ZIP entry skipped (unsafe path): %1,ZIP entry skipped (unsafe path): %1
+ZIP entry skipped (duplicate name): %1,ZIP entry skipped (duplicate name): %1
+The ZIP must contain exactly one CSV file at its top level.,The ZIP must contain exactly one CSV file at its top level.
+"The file ""%1"" is not in the ZIP (under files/).","The file ""%1"" is not in the ZIP (under files/)."
+The ZIP entry cannot be read.,The ZIP entry cannot be read.
+The ZIP entry is too large.,The ZIP entry is too large.
+Enable cookies to download this file.,Enable cookies to download this file.
+Too many downloads at once. Try again in a few seconds.,Too many downloads at once. Try again in a few seconds.
+The file could not be opened.,The file could not be opened.
+Open the file,Open the file
+Public link,Public link
+Download Protection,Download Protection
+Keeps robots and download tools from hammering the server. Administrators opening a file from the admin are never limited or counted.,Keeps robots and download tools from hammering the server. Administrators opening a file from the admin are never limited or counted.
+Simultaneous Downloads per Visitor,Simultaneous Downloads per Visitor
+"How many files one visitor can download at the same moment (a logged-in customer, or a guest's browser). Further downloads are refused with ""Too many downloads at once"" until one finishes. 0 means no limit.","How many files one visitor can download at the same moment (a logged-in customer, or a guest's browser). Further downloads are refused with ""Too many downloads at once"" until one finishes. 0 means no limit."
+Simultaneous Downloads per Network,Simultaneous Downloads per Network
+"The same, for everyone behind one internet address (also catches clients that refuse cookies). Verified robots are limited by this too. The address is hashed and never stored. 0 means no limit.","The same, for everyone behind one internet address (also catches clients that refuse cookies). Verified robots are limited by this too. The address is hashed and never stored. 0 means no limit."
+Require Cookies to Download,Require Cookies to Download
+"Yes: a visitor whose browser refuses cookies gets ""Enable cookies to download this file"" instead of the file. The cookie (smcatt_dev) is a random code that lasts until the browser closes and is linked to nothing. Links to other websites are not affected.","Yes: a visitor whose browser refuses cookies gets ""Enable cookies to download this file"" instead of the file. The cookie (smcatt_dev) is a random code that lasts until the browser closes and is linked to nothing. Links to other websites are not affected."
+Let Verified Indexing Robots Download Without Cookies,Let Verified Indexing Robots Download Without Cookies
+Yes keeps your files searchable. A robot is accepted only when its user-agent matches a row below AND its address is proven (see the table).,Yes keeps your files searchable. A robot is accepted only when its user-agent matches a row below AND its address is proven (see the table).
+Indexing Robots,Indexing Robots
+"<b>User-agent contains</b>: text found in the robot's name (case-insensitive; several separated by commas). <b>Host ends in</b>: domains its address must resolve to (reverse DNS, confirmed by a forward lookup), separated by commas. <b>IP ranges</b>: addresses or CIDR ranges (IPv4 / IPv6) separated by commas. <b>Official IP list URL</b>: an https address of the list the robot's operator publishes (JSON); it is downloaded every day and a failed download keeps the previous list. A robot is verified when the user-agent matches AND the address is proven by any of the three. An active row needs at least one. Rows marked inactive are kept as a reminder: their operator publishes nothing that can be checked.","<b>User-agent contains</b>: text found in the robot's name (case-insensitive; several separated by commas). <b>Host ends in</b>: domains its address must resolve to (reverse DNS, confirmed by a forward lookup), separated by commas. <b>IP ranges</b>: addresses or CIDR ranges (IPv4 / IPv6) separated by commas. <b>Official IP list URL</b>: an https address of the list the robot's operator publishes (JSON); it is downloaded every day and a failed download keeps the previous list. A robot is verified when the user-agent matches AND the address is proven by any of the three. An active row needs at least one. Rows marked inactive are kept as a reminder: their operator publishes nothing that can be checked."
+Robots: every row needs a name.,Robots: every row needs a name.
+"Robots, ""%1"": the user-agent text is required (at least 3 characters per word, no spaces; separate several with commas).","Robots, ""%1"": the user-agent text is required (at least 3 characters per word, no spaces; separate several with commas)."
+"Robots, ""%1"": ""%2"" is not a valid domain.","Robots, ""%1"": ""%2"" is not a valid domain."
+"Robots, ""%1"": ""%2"" is not a valid IP range.","Robots, ""%1"": ""%2"" is not a valid IP range."
+"Robots, ""%1"": the IP list address must be a valid https:// URL.","Robots, ""%1"": the IP list address must be a valid https:// URL."
+"Robots, ""%1"": an active row needs a domain, an IP range or an IP list address, otherwise anyone could pretend to be this robot.","Robots, ""%1"": an active row needs a domain, an IP range or an IP list address, otherwise anyone could pretend to be this robot."
+User-agent contains,User-agent contains
+Host ends in,Host ends in
+IP ranges,IP ranges
+Official IP list URL,Official IP list URL
+Add robot,Add robot
+Record,Record
+"Record numbers count the CSV records, the header being record 1; a cell with line breaks is still one record.","Record numbers count the CSV records, the header being record 1; a cell with line breaks is still one record."
+The same file_code appears again (first in record %1).,The same file_code appears again (first in record %1).
+A CSV record has more than %1 columns or is longer than %2 KB.,A CSV record has more than %1 columns or is longer than %2 KB.
+The product links of this attachment were left unchanged because of the unknown SKU(s).,The product links of this attachment were left unchanged because of the unknown SKU(s).
+The ZIP is refused: an entry is compressed more than %1 times.,The ZIP is refused: an entry is compressed more than %1 times.
+The ZIP expands to more than %1 MB.,The ZIP expands to more than %1 MB.
+The ZIP entry cannot be written (disk full?).,The ZIP entry cannot be written (disk full?).
+The ZIP entry is damaged (shorter than its header says).,The ZIP entry is damaged (shorter than its header says).
+The export ZIP cannot be created.,The export ZIP cannot be created.
+The export file cannot be created.,The export file cannot be created.
+The ZIP has two entries with the same name.,The ZIP has two entries with the same name.
+Simultaneous downloads must be a whole number from 0 to 50.,Simultaneous downloads must be a whole number from 0 to 50.
+"Robots, ""%1"": ""%2"" is too wide (at least /8 for IPv4, /16 for IPv6).","Robots, ""%1"": ""%2"" is too wide (at least /8 for IPv4, /16 for IPv6)."
+Attachments Analytics,Attachments Analytics
+Last 7 days,Last 7 days
+Last 30 days,Last 30 days
+Last 90 days,Last 90 days
+This year,This year
+All time,All time
+Custom range,Custom range
+Period,Period
+From,From
+To,To
+Store view,Store view
+All store views,All store views
+Customer group,Customer group
+All groups,All groups
+Chart by,Chart by
+Automatic,Automatic
+Day,Day
+Week,Week
+Month,Month
+day,day
+week,week
+month,month
+Include robots,Include robots
+Show,Show
+Period %1 to %2. Days are UTC calendar days. Downloads by administrators are never counted.,Period %1 to %2. Days are UTC calendar days. Downloads by administrators are never counted.
+Total downloads,Total downloads
+Files downloaded,Files downloaded
+Unknown,Unknown
+Top store view,Top store view
+Downloads per %1,Downloads per %1
+No downloads in this period.,No downloads in this period.
+Show the data as a table,Show the data as a table
+Top files,Top files
+Top products,Top products
+Product,Product
+By store view,By store view
+By customer group,By customer group
+%1 downloads from %2 to %3. The same numbers are in the table below the chart.,%1 downloads from %2 to %3. The same numbers are in the table below the chart.
+Product Attachments - Import / Export,Product Attachments - Import / Export
+"Product Attachments puts documents (datasheets, manuals, certificates, images) on product pages. Every file is kept outside the public folder and is downloaded only through a private link of the form `/smcfile/get/<token>/<file name>`; nobody can guess or list these links.","Product Attachments puts documents (datasheets, manuals, certificates, images) on product pages. Every file is kept outside the public folder and is downloaded only through a private link of the form `/smcfile/get/<token>/<file name>`; nobody can guess or list these links."
+"The menu is Catalog > Product Attachments (SMCstylus Modules): Files, Sections, Icons, Rules, Import / Export, Analytics, Settings, Help and About. Analytics is also under Reports > Products. Each screen is explained below.","The menu is Catalog > Product Attachments (SMCstylus Modules): Files, Sections, Icons, Rules, Import / Export, Analytics, Settings, Help and About. Analytics is also under Reports > Products. Each screen is explained below."
+"A file is stored once and can be shown on many products. The list shows the code, the label, the type, the size, how many products use it, how many times it was downloaded, who sees it and whether it is active. Search, filters and the mass actions Activate, Deactivate, Assign to products by SKU, Delete, Export CSV and Export ZIP work on the selected rows, or on every row that matches the search when you choose Select All.","A file is stored once and can be shown on many products. The list shows the code, the label, the type, the size, how many products use it, how many times it was downloaded, who sees it and whether it is active. Search, filters and the mass actions Activate, Deactivate, Assign to products by SKU, Delete, Export CSV and Export ZIP work on the selected rows, or on every row that matches the search when you choose Select All."
+Adding and editing a file,Adding and editing a file
+"Add file: upload a file from your computer, or enter an external link (a web address). A link is not stored here; the visitor is sent to it after the same checks as a file, and it counts as a download.","Add file: upload a file from your computer, or enter an external link (a web address). A link is not stored here; the visitor is sent to it after the same checks as a file, and it counts as a download."
+"Code: a short unique name (the same code is used by the CSV, the widget and the rules). Label: the name visitors see. File name: the name the browser saves it under; empty uses the label.","Code: a short unique name (the same code is used by the CSV, the widget and the rules). Label: the name visitors see. File name: the name the browser saves it under; empty uses the label."
+"Mode: Download saves the file; Preview in the browser opens it in the tab, but only for PDF, PNG, JPEG and WebP (every other type is always downloaded).","Mode: Download saves the file; Preview in the browser opens it in the tab, but only for PDF, PNG, JPEG and WebP (every other type is always downloaded)."
+Section: where the file is listed on the product page (see Sections). Active: an inactive file is hidden and its link answers 404. Needs review: set by the Amasty import for files that need a human look; untick it when you have checked the file.,Section: where the file is listed on the product page (see Sections). Active: an inactive file is hidden and its link answers 404. Needs review: set by the Amasty import for files that need a human look; untick it when you have checked the file.
+"Replace file: upload a new version. The file gets a new private link and the old link stops working; the label, products and statistics stay.","Replace file: upload a new version. The file gets a new private link and the old link stops working; the label, products and statistics stay."
+"Customer groups: who may see and download it (Everyone, Logged-in customers only, or chosen groups).","Customer groups: who may see and download it (Everyone, Logged-in customers only, or chosen groups)."
+"Per store view: label, file name and Visible, each with Use default. Untick Use default to give one store view its own text (for example the German label) or to hide the file there.","Per store view: label, file name and Visible, each with Use default. Untick Use default to give one store view its own text (for example the German label) or to hide the file there."
+"Products: search by SKU or name and add them, set the order with the position number, or paste a list of SKUs. The ""Open the file"" link on an existing file shows it as an administrator (it is not counted and not limited); the public link is shown as text.","Products: search by SKU or name and add them, set the order with the position number, or paste a list of SKUs. The ""Open the file"" link on an existing file shows it as an administrator (it is not counted and not limited); the public link is shown as text."
+Deleting a file removes it from the server and from every product. This cannot be undone; use Deactivate to hide a file for a while.,Deleting a file removes it from the server and from every product. This cannot be undone; use Deactivate to hide a file for a while.
+2. Files: the list and the form,2. Files: the list and the form
+"Only these file types can be uploaded by default: pdf, doc, docx, xls, xlsx, ppt, pptx, odt, ods, txt, csv, jpg, jpeg, png, webp and zip. The default maximum size is 50 MB per file.","Only these file types can be uploaded by default: pdf, doc, docx, xls, xlsx, ppt, pptx, odt, ods, txt, csv, jpg, jpeg, png, webp and zip. The default maximum size is 50 MB per file."
+"The content is checked, not only the name. A file called report.pdf must really be a PDF; Office files must be real Office or OpenDocument files; images must really be that image type; txt and csv files must be plain text without scripts. A renamed file is refused with the reason shown on the form.","The content is checked, not only the name. A file called report.pdf must really be a PDF; Office files must be real Office or OpenDocument files; images must really be that image type; txt and csv files must be plain text without scripts. A renamed file is refused with the reason shown on the form."
+Always refused,Always refused
+"Names with a double extension such as x.php.pdf: any part of the name that is php, phtml, phar, html, htm, js, svg, shtml, cgi, pl, py, sh or exe makes the file refused, whatever the last extension is.","Names with a double extension such as x.php.pdf: any part of the name that is php, phtml, phar, html, htm, js, svg, shtml, cgi, pl, py, sh or exe makes the file refused, whatever the last extension is."
+"SVG, HTML and PHP files, always, even if their type is added to the list.","SVG, HTML and PHP files, always, even if their type is added to the list."
+"A file whose content does not match its extension, an empty file, a file above the maximum size, and a txt or csv file that contains script, PHP or HTML tags.","A file whose content does not match its extension, an empty file, a file above the maximum size, and a txt or csv file that contains script, PHP or HTML tags."
+"To change the list or the size, go to Stores > Configuration > SMCstylus > Product Attachments > Uploads (Allowed Extensions, Maximum File Size). You can remove types from the list at any time. A type can be added only if the module knows how to check its content; any other type, for example mp4 or rtf, is refused even when it is in the list (it fails closed). The PHP and web server upload limits still apply on top of the maximum size.","To change the list or the size, go to Stores > Configuration > SMCstylus > Product Attachments > Uploads (Allowed Extensions, Maximum File Size). You can remove types from the list at any time. A type can be added only if the module knows how to check its content; any other type, for example mp4 or rtf, is refused even when it is in the list (it fails closed). The PHP and web server upload limits still apply on top of the maximum size."
+3. Allowed files,3. Allowed files
+"The product edit page has an Attachments section (for administrators who may edit files). It lists the files of the product with their position, lets you remove one, add an existing file by searching it, or upload a new one. Changes are saved with the product. A file uploaded here exists at once as an active file even if you leave the product without saving; it is then simply not linked to any product.","The product edit page has an Attachments section (for administrators who may edit files). It lists the files of the product with their position, lets you remove one, add an existing file by searching it, or upload a new one. Changes are saved with the product. A file uploaded here exists at once as an active file even if you leave the product without saving; it is then simply not linked to any product."
+The product grid has an Attachments column with the number of distinct active files of each product (hand-made and from rules). Duplicating a product copies its hand-made file links.,The product grid has an Attachments column with the number of distinct active files of each product (hand-made and from rules). Duplicating a product copies its hand-made file links.
+4. On the product: the Attachments section,4. On the product: the Attachments section
+"Sections group the files in the tab, for example Manuals and Certificates. A section has a code, a position and a title for each store view (Use default keeps the default title). Files without a section are listed first, then the sections by position. Deleting a section keeps its files; they simply become unsectioned.","Sections group the files in the tab, for example Manuals and Certificates. A section has a code, a position and a title for each store view (Use default keeps the default title). Files without a section are listed first, then the sections by position. Deleting a section keeps its files; they simply become unsectioned."
+5. Sections,5. Sections
+"An icon is the small image shown before a file in the tab, one per extension (for example pdf). Without an icon the tab shows a coloured badge with the extension. Upload a PNG, JPEG or WebP up to 512 KB and 512 x 512 pixels; SVG and GIF are refused. The image is re-encoded on the server. Replace or delete an icon from the table. The setting Show File Icon turns icons off.","An icon is the small image shown before a file in the tab, one per extension (for example pdf). Without an icon the tab shows a coloured badge with the extension. Upload a PNG, JPEG or WebP up to 512 KB and 512 x 512 pixels; SVG and GIF are refused. The image is re-encoded on the server. Replace or delete an icon from the table. The setting Show File Icon turns icons off."
+6. Icons,6. Icons
+"A rule adds one file to every product that matches its conditions, so you do not link the same datasheet by hand to hundreds of products. Build the conditions like a catalog price rule: any product attribute, attribute set, product type, SKU or category. A rule needs a name, a file, a priority (the lower number is listed first) and at least one condition; a rule without conditions is refused, it never means every product.","A rule adds one file to every product that matches its conditions, so you do not link the same datasheet by hand to hundreds of products. Build the conditions like a catalog price rule: any product attribute, attribute set, product type, SKU or category. A rule needs a name, a file, a priority (the lower number is listed first) and at least one condition; a rule without conditions is refused, it never means every product."
+Category means the categories the product is directly assigned to; products of subcategories do not match unless they are also assigned to the category itself. Attribute values are read on the default scope.,Category means the categories the product is directly assigned to; products of subcategories do not match unless they are also assigned to the category itself. Attribute values are read on the default scope.
+"Disabled products match too, so the file is already there when the product is switched on.","Disabled products match too, so the file is already there when the product is switched on."
+"A file linked by hand to a product always wins over a rule for the same file, including its position. A rule-linked file is not copied when a product is duplicated; rules decide again when the copy is saved.","A file linked by hand to a product always wins over a rule for the same file, including its position. A rule-linked file is not copied when a product is duplicated; rules decide again when the copy is saved."
+"Matches are kept up to date when a rule is saved or applied, when a product is saved, changed in bulk or imported, and by a nightly rebuild at 03:30. Apply now on the rules list recalculates one rule at once.","Matches are kept up to date when a rule is saved or applied, when a product is saved, changed in bulk or imported, and by a nightly rebuild at 03:30. Apply now on the rules list recalculates one rule at once."
+7. Automatic rules,7. Automatic rules
+"Use it to create or change many files in a spreadsheet. Export first (all files from the Import / Export page, or the selected rows of the Files list, as CSV or as ZIP with the files), edit the CSV, then upload it. Files are matched by the `file_code` column: an existing code is updated, a new code is created.","Use it to create or change many files in a spreadsheet. Export first (all files from the Import / Export page, or the selected rows of the Files list, as CSV or as ZIP with the files), edit the CSV, then upload it. Files are matched by the `file_code` column: an existing code is updated, a new code is created."
+Column,Column
+Meaning,Meaning
+file_code,file_code
+Unique code of the file (required).,Unique code of the file (required).
+"type, file, url","type, file, url"
+file or link; the file name inside the ZIP (`files/...`); the web address of a link. The type of an existing file cannot change.,file or link; the file name inside the ZIP (`files/...`); the web address of a link. The type of an existing file cannot change.
+"mode, section, active","mode, section, active"
+download or inline; a section code; 1 or 0.,download or inline; a section code; 1 or 0.
+"groups, skus","groups, skus"
+"Customer group codes and product SKUs, separated by `|`; a SKU can carry its position as `SKU#3`.","Customer group codes and product SKUs, separated by `|`; a SKU can carry its position as `SKU#3`."
+"label, filename, visible","label, filename, visible"
+"Default values; add a store view code in brackets for a store view value, for example `label[de]`. An empty store cell means Use default.","Default values; add a store view code in brackets for a store view value, for example `label[de]`. An empty store cell means Use default."
+A column you leave out changes nothing; a column that is present with an empty cell clears that value.,A column you leave out changes nothing; a column that is present with an empty cell clears that value.
+"Upload the CSV, or a ZIP that holds one CSV and a `files/` folder. You always get a preview first: each row is shown as Create, Update, No change or Error, with the reasons. Nothing is written until you press Apply; Discard throws the upload away. A bad row is rejected on its own, the others still apply.","Upload the CSV, or a ZIP that holds one CSV and a `files/` folder. You always get a preview first: each row is shown as Create, Update, No change or Error, with the reasons. Nothing is written until you press Apply; Discard throws the upload away. A bad row is rejected on its own, the others still apply."
+"An unknown SKU is a warning, not an error: the other SKUs of the row are applied. On an existing file, an unknown SKU leaves that file's product links unchanged.","An unknown SKU is a warning, not an error: the other SKUs of the row are applied. On an existing file, an unknown SKU leaves that file's product links unchanged."
+"Limits: CSV up to 20 MB and 5000 rows; ZIP up to ten times the maximum file size, 500 entries, one CSV. Unsafe entries (paths with `..`, absolute paths, links) are skipped and reported. A new file needs a ZIP; a CSV alone can only change existing files and links. A new file on an existing code replaces the stored file.","Limits: CSV up to 20 MB and 5000 rows; ZIP up to ten times the maximum file size, 500 entries, one CSV. Unsafe entries (paths with `..`, absolute paths, links) are skipped and reported. A new file needs a ZIP; a CSV alone can only change existing files and links. A new file on an existing code replaces the stored file."
+Exporting needs both the Import and Export permission and the Files permission. Cells that start with = + - @ get an apostrophe so a spreadsheet never runs them as a formula.,Exporting needs both the Import and Export permission and the Files permission. Cells that start with = + - @ get an apostrophe so a spreadsheet never runs them as a formula.
+8. Import / Export (CSV and ZIP),8. Import / Export (CSV and ZIP)
+"This moves everything from Amasty Product Attachments into this module. Amasty is only read, never changed: its tables and files stay as they are, so you can go back. The import runs from the command line only (it copies many files), the Import / Export page shows the numbers and runs the dry-run report.","This moves everything from Amasty Product Attachments into this module. Amasty is only read, never changed: its tables and files stay as they are, so you can go back. The import runs from the command line only (it copies many files), the Import / Export page shows the numbers and runs the dry-run report."
+"Dry-run first: `bin/magento smcstylus:attachments:import-amasty --dry-run` (or the Run dry-run button on the page). Nothing is written; the report counts the files, products, store values, downloads and icons and lists every problem.","Dry-run first: `bin/magento smcstylus:attachments:import-amasty --dry-run` (or the Run dry-run button on the page). Nothing is written; the report counts the files, products, store values, downloads and icons and lists every problem."
+"Then the real import: `bin/magento smcstylus:attachments:import-amasty` (optionally `--ids=1,2,3` for some files only). It can be run again safely: files already imported are skipped.","Then the real import: `bin/magento smcstylus:attachments:import-amasty` (optionally `--ids=1,2,3` for some files only). It can be run again safely: files already imported are skipped."
+"Check the result: the numbers of the report, then the Files list. Files that failed a check are imported inactive with Needs review and the reason in the report.","Check the result: the numbers of the report, then the Files list. Files that failed a check are imported inactive with Needs review and the reason in the report."
+What is kept,What is kept
+"The files themselves (byte for byte), labels and file names, the products each file is linked to with their order, the values per store view (a link saved for one store view stays visible in that store view only, as before), the icons per extension and the whole download history with its dates. Category links are not imported (Amasty did not use them). Files with a mixed scope are imported inactive and marked Needs review, with a warning that names the dropped values.","The files themselves (byte for byte), labels and file names, the products each file is linked to with their order, the values per store view (a link saved for one store view stays visible in that store view only, as before), the icons per extension and the whole download history with its dates. Category links are not imported (Amasty did not use them). Files with a mixed scope are imported inactive and marked Needs review, with a warning that names the dropped values."
+The old Amasty download links are NOT redirected. After the switch they stop working and answer an error; search engines learn the new links over time as they reindex the product pages. Do not expect old bookmarks or old links in emails to keep working.,The old Amasty download links are NOT redirected. After the switch they stop working and answer an error; search engines learn the new links over time as they reindex the product pages. Do not expect old bookmarks or old links in emails to keep working.
+9. Import from Amasty,9. Import from Amasty
+"Analytics (also under Reports > Products) shows how often files are downloaded: totals, a line chart per day, week or month, the top files, the top products, and the split by store view and by customer group. Pick a period (7, 30 or 90 days, a year, all time or your own dates), a store view or a customer group, and choose whether robots are counted. The current view can be downloaded as a CSV.","Analytics (also under Reports > Products) shows how often files are downloaded: totals, a line chart per day, week or month, the top files, the top products, and the split by store view and by customer group. Pick a period (7, 30 or 90 days, a year, all time or your own dates), a store view or a customer group, and choose whether robots are counted. The current view can be downloaded as a CSV."
+"Days are UTC calendar days, not the store time zone, so a download just after local midnight may belong to the previous day.","Days are UTC calendar days, not the store time zone, so a download just after local midnight may belong to the previous day."
+"Every download is stored with its time, store view, customer group and kind of visitor (browser, robot, unknown). No IP address is stored. Today is shown from the raw rows; each night (02:40) the finished days are added up into daily totals.","Every download is stored with its time, store view, customer group and kind of visitor (browser, robot, unknown). No IP address is stored. Today is shown from the raw rows; each night (02:40) the finished days are added up into daily totals."
+"Retention: the daily totals are kept forever. The raw rows are deleted after the number of months in Settings > Analytics (24 by default, 0 keeps them forever), always in whole days that were added up first, so deleting never lowers a total.","Retention: the daily totals are kept forever. The raw rows are deleted after the number of months in Settings > Analytics (24 by default, 0 keeps them forever), always in whole days that were added up first, so deleting never lowers a total."
+Downloads by an administrator who opens a file from the admin are never counted. Command line: `bin/magento smcstylus:attachments:aggregate [--from=YYYY-MM-DD] [--to=YYYY-MM-DD]` recounts the daily totals.,Downloads by an administrator who opens a file from the admin are never counted. Command line: `bin/magento smcstylus:attachments:aggregate [--from=YYYY-MM-DD] [--to=YYYY-MM-DD]` recounts the daily totals.
+10. Analytics,10. Analytics
+"A visitor sees a file in the tab, and can download it, only when all of this is true:","A visitor sees a file in the tab, and can download it, only when all of this is true:"
+"The module is enabled (Settings > General), and the file is active.","The module is enabled (Settings > General), and the file is active."
+The file is Visible for the store view the visitor is in (a store view value wins over the default).,The file is Visible for the store view the visitor is in (a store view value wins over the default).
+The customer group of the visitor is among the groups of the file (no group chosen means everyone) and among the groups that see the tab (Settings > Product Page Tab; nothing selected means all groups).,The customer group of the visitor is among the groups of the file (no group chosen means everyone) and among the groups that see the tab (Settings > Product Page Tab; nothing selected means all groups).
+"If the customer download limit is on, the customer has not used it up (see Download Protection).","If the customer download limit is on, the customer has not used it up (see Download Protection)."
+"A link that fails any of these answers the same plain ""Not found"" page as a link that never existed, so nobody can find out which files exist. The files of a disabled product are still served at their link.","A link that fails any of these answers the same plain ""Not found"" page as a link that never existed, so nobody can find out which files exist. The files of a disabled product are still served at their link."
+11. Who sees a file,11. Who sees a file
+"The files are shown in the product page under a tab. On this store the theme tab manager (TabManager) decides which tabs exist, so the files are shown inside the existing tab ""Detalii tehnice"" (technical details). The tab content contains this directive, written for each store view:","The files are shown in the product page under a tab. On this store the theme tab manager (TabManager) decides which tabs exist, so the files are shown inside the existing tab ""Detalii tehnice"" (technical details). The tab content contains this directive, written for each store view:"
+"Edit the heading text there (Content in TabManager > the tab ""date-produs"", one value per store view). The heading is shown only when the product has files.","Edit the heading text there (Content in TabManager > the tab ""date-produs"", one value per store view). The heading is shown only when the product has files."
+"Alternative, a tab of its own: in TabManager add a tab of type Theme with the child `smcstylus_attachments`, and then take the directive out of ""Detalii tehnice"". Do not use both, or the files appear twice.","Alternative, a tab of its own: in TabManager add a tab of type Theme with the child `smcstylus_attachments`, and then take the directive out of ""Detalii tehnice"". Do not use both, or the files appear twice."
+"Without a tab manager the module adds its own tab. Its title, position (After the description or Last tab), the groups that see it, and whether icons and sizes show are in Settings > Product Page Tab. These are ignored when the tab manager controls the tabs.","Without a tab manager the module adds its own tab. Its title, position (After the description or Last tab), the groups that see it, and whether icons and sizes show are in Settings > Product Page Tab. These are ignored when the tab manager controls the tabs."
+"Orders: the files of the ordered products can be listed on the customer order page and, as links only (nothing is attached), in order emails (Settings > Orders and Emails).","Orders: the files of the ordered products can be listed on the customer order page and, as links only (nothing is attached), in order emails (Settings > Orders and Emails)."
+The widget,The widget
+"Content > Widgets (or Insert Widget in a CMS page or block) has the widget ""Attachments list"". It lists files anywhere: give a heading, a list of file codes (in that order), a section code, or both (listed codes first, then the other files of the section). The same visibility rules apply. At most 100 codes.","Content > Widgets (or Insert Widget in a CMS page or block) has the widget ""Attachments list"". It lists files anywhere: give a heading, a list of file codes (in that order), a section code, or both (listed codes first, then the other files of the section). The same visibility rules apply. At most 100 codes."
+"Do not set a cache lifetime on a CMS block that holds the widget. The page cache is cleaned when files change, but a block cache lifetime would keep showing the old list.","Do not set a cache lifetime on a CMS block that holds the widget. The page cache is cleaned when files change, but a block cache lifetime would keep showing the old list."
+12. How files appear on the site,12. How files appear on the site
+Download protection keeps robots and download tools from hammering the server. Settings are in Stores > Configuration > SMCstylus > Product Attachments > Download Protection.,Download protection keeps robots and download tools from hammering the server. Settings are in Stores > Configuration > SMCstylus > Product Attachments > Download Protection.
+"Simultaneous Downloads per Visitor (default 3): how many files one visitor can have downloading at the same moment. A visitor is a logged-in customer or, for a guest, the browser (a random cookie). The next download is refused with ""Too many downloads at once"" until one finishes. 0 means no limit; the highest value is 50.","Simultaneous Downloads per Visitor (default 3): how many files one visitor can have downloading at the same moment. A visitor is a logged-in customer or, for a guest, the browser (a random cookie). The next download is refused with ""Too many downloads at once"" until one finishes. 0 means no limit; the highest value is 50."
+"Simultaneous Downloads per Network (default 10): the same for everyone behind one internet address, which also catches clients that refuse cookies. Verified robots are limited by this too. The address is hashed and never stored. 0 means no limit; the highest value is 50.","Simultaneous Downloads per Network (default 10): the same for everyone behind one internet address, which also catches clients that refuse cookies. Verified robots are limited by this too. The address is hashed and never stored. 0 means no limit; the highest value is 50."
+"Require Cookies to Download (default Yes): a visitor whose browser refuses cookies sees ""Enable cookies to download this file"" instead of the file. The cookie `smcatt_dev` is a random code, signed, kept until the browser closes and linked to nothing. Links to other websites are not affected.","Require Cookies to Download (default Yes): a visitor whose browser refuses cookies sees ""Enable cookies to download this file"" instead of the file. The cookie `smcatt_dev` is a random code, signed, kept until the browser closes and linked to nothing. Links to other websites are not affected."
+"Let Verified Indexing Robots Download Without Cookies (default Yes): keeps your files searchable. A robot is accepted only when its user-agent matches a row of the Indexing Robots table AND its address is proven. A verified robot needs no cookie and skips the per-visitor limit, but stays under the per-network limit.","Let Verified Indexing Robots Download Without Cookies (default Yes): keeps your files searchable. A robot is accepted only when its user-agent matches a row of the Indexing Robots table AND its address is proven. A verified robot needs no cookie and skips the per-visitor limit, but stays under the per-network limit."
+"Administrators are never limited and never counted: opening a file with the admin ""Open the file"" link bypasses the limits, the cookie rule and the statistics.","Administrators are never limited and never counted: opening a file with the admin ""Open the file"" link bypasses the limits, the cookie rule and the statistics."
+"Download Limit for logged-in customers (Settings > Download Limit, off by default): a customer may download the same file only a set number of times in a set number of days (every served download counts, whatever the browser says). The next one is refused with the same ""Not found"" page as any other refusal. Guests are never limited by this.","Download Limit for logged-in customers (Settings > Download Limit, off by default): a customer may download the same file only a set number of times in a set number of days (every served download counts, whatever the browser says). The next one is refused with the same ""Not found"" page as any other refusal. Guests are never limited by this."
+The Indexing Robots table,The Indexing Robots table
+"The table is editable and comes filled with the known search engines and crawlers. Each row has a name, the text its user-agent contains, and the ways to prove the address, then an Active switch. A robot is verified when the user-agent matches AND the address is proven by any one of the methods below. An active row needs at least one method.","The table is editable and comes filled with the known search engines and crawlers. Each row has a name, the text its user-agent contains, and the ways to prove the address, then an Active switch. A robot is verified when the user-agent matches AND the address is proven by any one of the methods below. An active row needs at least one method."
+Method,Method
+How the address is proven,How the address is proven
+Reverse DNS of the address ends with a listed domain and a forward lookup returns the same address (for example googlebot.com).,Reverse DNS of the address ends with a listed domain and a forward lookup returns the same address (for example googlebot.com).
+"The address is inside a listed range (IPv4 or IPv6, CIDR form such as 66.249.64.0/19, or single addresses).","The address is inside a listed range (IPv4 or IPv6, CIDR form such as 66.249.64.0/19, or single addresses)."
+An https address of the list the robot's operator publishes (JSON). It is downloaded every day at 04:10; if a download fails the previous list is kept.,An https address of the list the robot's operator publishes (JSON). It is downloaded every day at 04:10; if a download fails the previous list is kept.
+"A robot whose operator publishes nothing that can be checked is kept as an inactive row (a reminder). Do not activate it without adding a method: a user-agent alone proves nothing, anyone can write it.","A robot whose operator publishes nothing that can be checked is kept as an inactive row (a reminder). Do not activate it without adding a method: a user-agent alone proves nothing, anyone can write it."
+"Results are remembered for 24 hours (5 minutes when not found). At most one reverse DNS lookup is made per request, and ranges wider than /8 (IPv4) or /16 (IPv6) are refused.","Results are remembered for 24 hours (5 minutes when not found). At most one reverse DNS lookup is made per request, and ranges wider than /8 (IPv4) or /16 (IPv6) are refused."
+"A download refused because of a limit shows a plain page (429, ""Too many downloads at once"", try again in a few seconds). Links to other websites, HEAD requests and ""not modified"" answers do not use a slot.","A download refused because of a limit shows a plain page (429, ""Too many downloads at once"", try again in a few seconds). Links to other websites, HEAD requests and ""not modified"" answers do not use a slot."
+13. Download protection,13. Download protection
+Stores > Configuration > SMCstylus > Product Attachments. The groups are:,Stores > Configuration > SMCstylus > Product Attachments. The groups are:
+Group,Group
+What it sets,What it sets
+Enable Attachments (off hides the tab and answers 404 for every download) and the default mode of a new file.,Enable Attachments (off hides the tab and answers 404 for every download) and the default mode of a new file.
+"Groups that see the tab, its title, position, and whether icons and sizes show.","Groups that see the tab, its title, position, and whether icons and sizes show."
+Allowed Extensions and Maximum File Size (see Allowed files).,Allowed Extensions and Maximum File Size (see Allowed files).
+"Show on the order page (yes by default) and in order emails (no by default, links only).","Show on the order page (yes by default) and in order emails (no by default, links only)."
+Months of raw downloads to keep (24; 0 forever) and whether robots are counted (no by default).,Months of raw downloads to keep (24; 0 forever) and whether robots are counted (no by default).
+The per-customer limit for logged-in customers.,The per-customer limit for logged-in customers.
+"Simultaneous limits, the cookie rule and the Indexing Robots table.","Simultaneous limits, the cookie rule and the Indexing Robots table."
+"Saving the settings cleans the product page cache, so the change shows at once.","Saving the settings cleans the product page cache, so the change shows at once."
+14. Settings,14. Settings
+"Files are stored outside the public folder, under a random name, and are served by the module only through the private link. The link is never cached by the page cache or the CDN.","Files are stored outside the public folder, under a random name, and are served by the module only through the private link. The link is never cached by the page cache or the CDN."
+"Every file is sent with its fixed type, a no-sniff header and a restrictive content policy, and is a download unless it is a PDF or an image shown in the browser, so a hidden script in an upload cannot run on your site.","Every file is sent with its fixed type, a no-sniff header and a restrictive content policy, and is a download unless it is a PDF or an image shown in the browser, so a hidden script in an upload cannot run on your site."
+"A refused link, a hidden file, a missing file and a wrong token all give the same answer. IP addresses are never stored; the network limit uses a hash that lives only while the download runs.","A refused link, a hidden file, a missing file and a wrong token all give the same answer. IP addresses are never stored; the network limit uses a hash that lives only while the download runs."
+External links open in a new tab with `noopener noreferrer nofollow` and are marked with an arrow. Only web addresses starting with http or https are accepted.,External links open in a new tab with `noopener noreferrer nofollow` and are marked with an arrow. Only web addresses starting with http or https are accepted.
+"If the shop sits behind a country redirect (GeoIP), exclude the path `/smcfile/`, or robots and visitors are sent to another address instead of the file.","If the shop sits behind a country redirect (GeoIP), exclude the path `/smcfile/`, or robots and visitors are sent to another address instead of the file."
+15. Security notes,15. Security notes
+"The files list and form, the product Attachments section and the Help page.","The files list and form, the product Attachments section and the Help page."
+Delete files and run the mass actions.,Delete files and run the mass actions.
+"Sections, Icons, Automatic Rules","Sections, Icons, Automatic Rules"
+Each screen has its own permission.,Each screen has its own permission.
+The Import / Export page; exporting also needs the Files permission.,The Import / Export page; exporting also needs the Files permission.
+The Analytics page.,The Analytics page.
+16. Permissions,16. Permissions
+(with robots),(with robots)
+"Deleting a file also deletes its download history, so it disappears from the Analytics totals.","Deleting a file also deletes its download history, so it disappears from the Analytics totals."

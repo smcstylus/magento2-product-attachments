@@ -1,0 +1,60 @@
+<!-- SMCstylus_ProductAttachments: product form section, see js/product-attachments.js. Copyright (c) 2026 Mihai Calin Simion, MIT, see the LICENSE file. -->
+<div class="smcatt-pf">
+    <table class="admin__table-secondary" data-bind="visible: rows().length">
+        <thead>
+            <tr>
+                <th data-bind="text: texts.file"></th>
+                <th></th>
+                <th data-bind="text: texts.size"></th>
+                <th data-bind="text: texts.position"></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody data-bind="foreach: rows">
+            <tr>
+                <td data-bind="text: label"></td>
+                <td><span class="smcatt-pf-ext" data-bind="text: ext"></span></td>
+                <td data-bind="text: size"></td>
+                <td><input type="number" class="admin__control-text" style="width:6rem" data-bind="value: position"/></td>
+                <td><button type="button" class="action-default" data-bind="click: $parent.remove.bind($parent), text: $parent.texts.remove"></button></td>
+            </tr>
+        </tbody>
+    </table>
+    <p data-bind="visible: !rows().length, text: texts.none"></p>
+
+    <div class="admin__field" style="position:relative;margin-top:1.5rem">
+        <label class="admin__field-label" data-bind="text: texts.search"></label>
+        <div class="admin__field-control">
+            <input type="text" class="admin__control-text" autocomplete="off" data-bind="textInput: query, event: {keydown: keydown}"/>
+            <ul class="smcatt-pf-results" data-bind="visible: results().length || searched()" style="list-style:none;margin:2px 0 0;padding:0;border:1px solid #adadad;background:#fff;max-width:36rem">
+                <!-- ko foreach: results -->
+                <li style="padding:.5rem 1rem;cursor:pointer;border-bottom:1px solid #eee" data-bind="click: $parent.pick.bind($parent), text: label + ' (' + code + ', ' + ext + ')'"></li>
+                <!-- /ko -->
+                <li style="padding:.5rem 1rem;color:#777" data-bind="visible: searched() && !results().length, text: texts.noResults"></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="admin__field" style="margin-top:1rem">
+        <label class="admin__field-label" data-bind="text: texts.upload"></label>
+        <div class="admin__field-control">
+            <input type="file" data-bind="event: {change: upload}, disable: busy"/>
+            <span data-bind="visible: busy, text: texts.uploading"></span>
+            <div class="message message-error" data-bind="visible: error, text: error" style="margin-top:.5rem"></div>
+        </div>
+    </div>
+    <p class="note" style="margin-top:1rem" data-bind="text: texts.hint"></p>
+
+    <div data-bind="visible: ruleItems.length" style="margin-top:1.5rem">
+        <strong data-bind="text: texts.ruleTitle"></strong>
+        <table class="admin__table-secondary">
+            <tbody data-bind="foreach: ruleItems">
+                <tr>
+                    <td data-bind="text: label"></td>
+                    <td><span class="smcatt-pf-ext" data-bind="text: ext"></span></td>
+                    <td data-bind="text: size"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

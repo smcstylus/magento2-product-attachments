@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * SMCstylus_ProductAttachments – Widget.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+-->
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget id="smcstylus_attachments_list" class="SMCstylus\ProductAttachments\Block\Widget\Attachments">
+        <label translate="true">Attachments list</label>
+        <description translate="true">Download files picked by code or section</description>
+        <parameters>
+            <parameter name="heading" xsi:type="text" required="false" visible="true">
+                <label translate="true">Heading</label>
+            </parameter>
+            <parameter name="codes" xsi:type="text" required="false" visible="true">
+                <label translate="true">File codes</label>
+                <description translate="true">Comma separated, shown in this order.</description>
+            </parameter>
+            <parameter name="section" xsi:type="text" required="false" visible="true">
+                <label translate="true">Section code</label>
+                <description translate="true">All active files of this section.</description>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>

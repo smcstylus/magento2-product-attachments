@@ -1,0 +1,33 @@
+<?php
+/**
+ * SMCstylus_ProductAttachments – assign selected files to products.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+declare(strict_types=1);
+
+/** @var \SMCstylus\ProductAttachments\Block\Adminhtml\File\Assign $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$ids = (array)$block->getData('ids');
+?>
+<form method="post" action="<?= $escaper->escapeUrl($block->getUrl('smcattachments/file/massAssign')) ?>" class="smcatt-form">
+    <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+    <?php foreach ($ids as $id): ?>
+        <input type="hidden" name="selected[]" value="<?= (int)$id ?>">
+    <?php endforeach; ?>
+    <fieldset class="admin__fieldset">
+        <div class="admin__field">
+            <label class="admin__field-label" for="smcatt-skus"><span><?= $escaper->escapeHtml(__('Product SKUs')) ?></span></label>
+            <div class="admin__field-control">
+                <textarea id="smcatt-skus" name="sku_list" class="admin__control-textarea" rows="8" required
+                          placeholder="<?= $escaper->escapeHtmlAttr(__('One SKU per line, or separated by commas')) ?>"></textarea>
+                <div class="smcatt-hint"><?= $escaper->escapeHtml(__('%1 file(s) will be added to every product listed. SKUs that do not exist are reported and skipped. Products that already have the file keep their position.', count($ids))) ?></div>
+            </div>
+        </div>
+    </fieldset>
+    <button type="submit" class="action-default primary"><span><?= $escaper->escapeHtml(__('Assign')) ?></span></button>
+    <a class="action-default" href="<?= $escaper->escapeUrl($block->getUrl('smcattachments/file/index')) ?>"><?= $escaper->escapeHtml(__('Cancel')) ?></a>
+</form>

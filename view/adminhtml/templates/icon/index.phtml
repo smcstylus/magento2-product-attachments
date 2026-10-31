@@ -1,0 +1,73 @@
+<?php
+/**
+ * SMCstylus_ProductAttachments – icons page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-attachments
+ */
+declare(strict_types=1);
+
+/** @var \SMCstylus\ProductAttachments\Block\Adminhtml\Icon\Index $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$replace = strtolower(preg_replace('/[^a-z0-9]/i', '', (string)$block->getRequest()->getParam('ext')));
+$rows = $block->rows();
+$key = $escaper->escapeHtmlAttr($block->getFormKey());
+?>
+<div class="smcatt-form">
+    <form method="post" enctype="multipart/form-data" action="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/save')) ?>">
+        <input type="hidden" name="form_key" value="<?= $key ?>">
+        <?php if ($replace !== ''): ?><input type="hidden" name="replace" value="1"><?php endif; ?>
+        <fieldset class="admin__fieldset">
+            <div class="admin__field">
+                <label class="admin__field-label" for="smcatt-ext"><span><?= $escaper->escapeHtml(__('Extension')) ?></span></label>
+                <div class="admin__field-control">
+                    <input type="text" id="smcatt-ext" name="extension" class="admin__control-text" required maxlength="10" pattern="\.?[A-Za-z0-9]{1,10}"
+                           placeholder="pdf" value="<?= $escaper->escapeHtmlAttr($replace) ?>" <?= $replace !== '' ? 'readonly' : '' ?>>
+                </div>
+            </div>
+            <div class="admin__field">
+                <label class="admin__field-label" for="smcatt-icon"><span><?= $escaper->escapeHtml($replace !== '' ? __('New image') : __('Image')) ?></span></label>
+                <div class="admin__field-control">
+                    <input type="file" id="smcatt-icon" name="icon" accept="image/png,image/jpeg,image/webp" required>
+                    <div class="smcatt-hint"><?= $escaper->escapeHtml(__('PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. It replaces the colored badge of that extension on the product page; extensions without an icon keep the badge.')) ?></div>
+                </div>
+            </div>
+        </fieldset>
+        <button type="submit" class="action-default primary"><span><?= $escaper->escapeHtml($replace !== '' ? __('Replace icon') : __('Add icon')) ?></span></button>
+        <?php if ($replace !== ''): ?>
+            <a class="action-default" href="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/index')) ?>"><?= $escaper->escapeHtml(__('Cancel')) ?></a>
+        <?php endif; ?>
+    </form>
+
+    <table class="data-grid smcatt-products">
+        <thead><tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Extension')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Preview')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Updated')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Actions')) ?></th>
+        </tr></thead>
+        <tbody>
+        <?php foreach ($rows as $row): ?>
+            <tr>
+                <td>.<?= $escaper->escapeHtml($row['extension']) ?></td>
+                <td><img src="<?= $escaper->escapeUrl($row['url']) ?>" alt="" width="24" height="24"></td>
+                <td><?= $escaper->escapeHtml($row['updated']) ?></td>
+                <td>
+                    <a href="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/index', ['ext' => $row['extension']])) ?>"><?= $escaper->escapeHtml(__('Replace')) ?></a>
+                    <form method="post" class="smcatt-inline" action="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/delete')) ?>"
+                          onsubmit="return confirm(<?= $escaper->escapeHtmlAttr(json_encode((string)__('Delete this icon? The badge is shown again.'))) ?>);">
+                        <input type="hidden" name="form_key" value="<?= $key ?>">
+                        <input type="hidden" name="extension" value="<?= $escaper->escapeHtmlAttr($row['extension']) ?>">
+                        <button type="submit" class="action-default"><span><?= $escaper->escapeHtml(__('Delete')) ?></span></button>
+                    </form>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        <?php if (!$rows): ?>
+            <tr><td colspan="4" class="smcatt-muted"><?= $escaper->escapeHtml(__('No icons yet. Every extension shows its colored badge.')) ?></td></tr>
+        <?php endif; ?>
+        </tbody>
+    </table>
+</div>
