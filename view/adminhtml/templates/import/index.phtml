@@ -101,7 +101,7 @@ $formKey = $escaper->escapeHtmlAttr($block->getFormKey());
     <?php endif; ?>
     <hr/>
     <h2><?= $e(__('Import from Amasty')) ?></h2>
-    <p><?= $escaper->escapeHtml(__('The import copies the Amasty attachments, their labels, links, icons and download history into this module. Amasty tables and files are only read. It runs from the command line, because it copies many files.')) ?></p>
+    <p><?= $escaper->escapeHtml(__('The import copies the Amasty attachments, their labels, links and download history into this module. Amasty tables and files are only read. It runs from the command line, because it copies many files.')) ?></p>
     <p><?= $escaper->escapeHtml(__('Run this command on the server, as the web user:')) ?></p>
     <pre>bin/magento smcstylus:attachments:import-amasty</pre>
     <p><?= $escaper->escapeHtml(__('Running it again creates nothing twice. Add --dry-run to only see the report.')) ?></p>

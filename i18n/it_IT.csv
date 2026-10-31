@@ -186,22 +186,14 @@ Added by rules (read-only),Aggiunti da regole (sola lettura)
 Changes are saved with the product. A newly uploaded file is stored at once and appears in the Files list even if the product is not saved.,Le modifiche vengono salvate con il prodotto. Un file appena caricato viene archiviato subito e compare nell'elenco File anche se il prodotto non viene salvato.
 "The product was saved, but its attachments were not.","Il prodotto è stato salvato, ma i suoi allegati no."
 Ignored when the theme's tab manager controls product tabs.,Ignorato quando il gestore di schede del tema controlla le schede prodotto.
-The icon was deleted.,L'icona è stata eliminata.
 Choose an image to upload.,Scegli un'immagine da caricare.
-"An icon for "".%1"" already exists. Use Replace in the list.",Esiste già un'icona per «.%1». Usa Sostituisci nell'elenco.
 "The icon for "".%1"" was saved.",L'icona per «.%1» è stata salvata.
 Product Attachments - Icons,Allegati prodotto - Icone
-New image,Nuova immagine
 Image,Immagine
-"PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. It replaces the colored badge of that extension on the product page; extensions without an icon keep the badge.","PNG, JPG o WebP, fino a 512 KB e 512 x 512 pixel. Sostituisce il badge colorato di quell'estensione nella pagina prodotto; le estensioni senza icona mantengono il badge."
-Replace icon,Sostituisci icona
 Add icon,Aggiungi icona
 Preview,Anteprima
 Updated,Aggiornato
 Actions,Azioni
-Replace,Sostituisci
-Delete this icon? The badge is shown again.,Eliminare questa icona? Il badge verrà mostrato di nuovo.
-No icons yet. Every extension shows its colored badge.,Ancora nessuna icona. Ogni estensione mostra il proprio badge colorato.
 The extension must be 1 to 10 letters or digits.,L'estensione deve avere da 1 a 10 lettere o cifre.
 The icon folder is not writable.,La cartella delle icone non è scrivibile.
 The icon could not be stored.,Non è stato possibile salvare l'icona.
@@ -213,7 +205,6 @@ The icons are being changed by someone else. Try again.,Le icone sono in corso d
 The icon could not be saved. See the log.,Impossibile salvare l'icona. Vedi il log.
 The icon could not be deleted. See the log.,Impossibile eliminare l'icona. Vedi il log.
 Import from Amasty,Importa da Amasty
-"The import copies the Amasty attachments, their labels, links, icons and download history into this module. Amasty tables and files are only read. It runs from the command line, because it copies many files.","L'importazione copia gli allegati Amasty, le loro etichette, i collegamenti, le icone e la cronologia dei download in questo modulo. Le tabelle e i file Amasty vengono solo letti. Si esegue da riga di comando, perché copia molti file."
 "Run this command on the server, as the web user:","Esegui questo comando sul server, come utente web:"
 Running it again creates nothing twice. Add --dry-run to only see the report.,"Eseguita di nuovo, non crea nulla due volte. Aggiungi --dry-run per vedere solo il rapporto."
 Dry-run report,Rapporto di prova
@@ -455,7 +446,6 @@ The product grid has an Attachments column with the number of distinct active fi
 4. On the product: the Attachments section,4. Sul prodotto: la sezione Attachments
 "Sections group the files in the tab, for example Manuals and Certificates. A section has a code, a position and a title for each store view (Use default keeps the default title). Files without a section are listed first, then the sections by position. Deleting a section keeps its files; they simply become unsectioned.","Le sezioni raggruppano i file nella scheda, per esempio Manuali e Certificati. Una sezione ha un codice, una posizione e un titolo per ogni vista negozio (Usa il valore predefinito mantiene il titolo predefinito). I file senza sezione compaiono per primi, poi le sezioni per posizione. Eliminare una sezione mantiene i suoi file; restano semplicemente senza sezione."
 5. Sections,5. Sezioni
-"An icon is the small image shown before a file in the tab, one per extension (for example pdf). Without an icon the tab shows a coloured badge with the extension. Upload a PNG, JPEG or WebP up to 512 KB and 512 x 512 pixels; SVG and GIF are refused. The image is re-encoded on the server. Replace or delete an icon from the table. The setting Show File Icon turns icons off.","Un'icona è la piccola immagine mostrata prima di un file nella scheda, una per estensione (per esempio pdf). Senza icona la scheda mostra un badge colorato con l'estensione. Carica un PNG, JPEG o WebP fino a 512 KB e 512 x 512 pixel; SVG e GIF sono rifiutati. L'immagine viene ricodificata sul server. Sostituisci o elimina un'icona dalla tabella. L'impostazione Mostra l'icona del file disattiva le icone."
 6. Icons,6. Icone
 "A rule adds one file to every product that matches its conditions, so you do not link the same datasheet by hand to hundreds of products. Build the conditions like a catalog price rule: any product attribute, attribute set, product type, SKU or category. A rule needs a name, a file, a priority (the lower number is listed first) and at least one condition; a rule without conditions is refused, it never means every product.","Una regola aggiunge un file a ogni prodotto che soddisfa le sue condizioni, così non colleghi a mano la stessa scheda a centinaia di prodotti. Le condizioni si costruiscono come in una regola di prezzo catalogo: qualsiasi attributo prodotto, set di attributi, tipo di prodotto, SKU o categoria. Una regola richiede un nome, un file, una priorità (il numero minore compare per primo) e almeno una condizione; una regola senza condizioni viene rifiutata, non significa mai tutti i prodotti."
 Category means the categories the product is directly assigned to; products of subcategories do not match unless they are also assigned to the category itself. Attribute values are read on the default scope.,Categoria significa le categorie a cui il prodotto è assegnato direttamente; i prodotti delle sottocategorie corrispondono solo se sono assegnati anche alla categoria stessa. I valori degli attributi sono letti nell'ambito predefinito.
@@ -483,11 +473,9 @@ A column you leave out changes nothing; a column that is present with an empty c
 Exporting needs both the Import and Export permission and the Files permission. Cells that start with = + - @ get an apostrophe so a spreadsheet never runs them as a formula.,"L'esportazione richiede sia il permesso Importazione ed esportazione sia il permesso File. Le celle che iniziano con = + - @ ricevono un apostrofo, così un foglio di calcolo non le esegue mai come formula."
 8. Import / Export (CSV and ZIP),8. Importazione / Esportazione (CSV e ZIP)
 "This moves everything from Amasty Product Attachments into this module. Amasty is only read, never changed: its tables and files stay as they are, so you can go back. The import runs from the command line only (it copies many files), the Import / Export page shows the numbers and runs the dry-run report.","Sposta tutto da Amasty Product Attachments in questo modulo. Amasty viene solo letto, mai modificato: le sue tabelle e i suoi file restano come sono, quindi puoi tornare indietro. L'importazione si esegue solo da riga di comando (copia molti file); la pagina Importazione / Esportazione mostra i numeri ed esegue il rapporto di prova."
-"Dry-run first: `bin/magento smcstylus:attachments:import-amasty --dry-run` (or the Run dry-run button on the page). Nothing is written; the report counts the files, products, store values, downloads and icons and lists every problem.","Prima la prova: `bin/magento smcstylus:attachments:import-amasty --dry-run` (o il pulsante Esegui prova nella pagina). Non viene scritto nulla; il rapporto conta file, prodotti, valori per vista, download e icone ed elenca ogni problema."
 "Then the real import: `bin/magento smcstylus:attachments:import-amasty` (optionally `--ids=1,2,3` for some files only). It can be run again safely: files already imported are skipped.","Poi l'importazione vera: `bin/magento smcstylus:attachments:import-amasty` (facoltativo `--ids=1,2,3` solo per alcuni file). Si può rilanciare senza rischi: i file già importati vengono saltati."
 "Check the result: the numbers of the report, then the Files list. Files that failed a check are imported inactive with Needs review and the reason in the report.","Controlla il risultato: i numeri del rapporto, poi l'elenco File. I file che non hanno superato un controllo sono importati inattivi con Da verificare e il motivo nel rapporto."
 What is kept,Cosa viene mantenuto
-"The files themselves (byte for byte), labels and file names, the products each file is linked to with their order, the values per store view (a link saved for one store view stays visible in that store view only, as before), the icons per extension and the whole download history with its dates. Category links are not imported (Amasty did not use them). Files with a mixed scope are imported inactive and marked Needs review, with a warning that names the dropped values.","I file stessi (byte per byte), etichette e nomi file, i prodotti collegati a ogni file con il loro ordine, i valori per vista (un collegamento salvato per una vista resta visibile solo in quella vista, come prima), le icone per estensione e l'intera cronologia dei download con le date. I collegamenti alle categorie non vengono importati (Amasty non li usava). I file con ambito misto sono importati inattivi e marcati Da verificare, con un avviso che nomina i valori scartati."
 The old Amasty download links are NOT redirected. After the switch they stop working and answer an error; search engines learn the new links over time as they reindex the product pages. Do not expect old bookmarks or old links in emails to keep working.,"I vecchi link di download Amasty NON vengono reindirizzati. Dopo il passaggio smettono di funzionare e rispondono con un errore; i motori di ricerca imparano i nuovi link col tempo, reindicizzando le pagine prodotto. Non aspettarti che vecchi segnalibri o vecchi link nelle email continuino a funzionare."
 9. Import from Amasty,9. Importazione da Amasty
 "Analytics (also under Reports > Products) shows how often files are downloaded: totals, a line chart per day, week or month, the top files, the top products, and the split by store view and by customer group. Pick a period (7, 30 or 90 days, a year, all time or your own dates), a store view or a customer group, and choose whether robots are counted. The current view can be downloaded as a CSV.","Le statistiche (anche in Report > Prodotti) mostrano quanto spesso i file vengono scaricati: totali, un grafico a linee per giorno, settimana o mese, i file e i prodotti più scaricati e la suddivisione per vista negozio e gruppo di clienti. Scegli un periodo (7, 30 o 90 giorni, un anno, tutto o date a tua scelta), una vista o un gruppo e se i robot vengono contati. La vista corrente si può scaricare come CSV."
@@ -557,3 +545,33 @@ The Analytics page.,La pagina Statistiche.
 16. Permissions,16. Permessi
 (with robots),(con i robot)
 "Deleting a file also deletes its download history, so it disappears from the Analytics totals.",L'eliminazione di un file elimina anche la sua cronologia dei download: scompare dai totali delle statistiche.
+The icon is back to the default.,L'icona è tornata a quella predefinita.
+"An icon for "".%1"" already exists. Use Change in the list.",Esiste già un'icona per «.%1». Usa Modifica nell'elenco.
+"""link"" is the icon of an external link; ""other"" is used by every extension without an icon of its own.",«link» è l'icona di un link esterno; «other» vale per ogni estensione senza icona propria.
+Icon source,Origine dell'icona
+Remix icon,Icona Remix
+Uploaded image,Immagine caricata
+Choose an icon,Scegli un'icona
+"Any of the 3,000+ Remix icons. The fill variants (ending in -fill) look best. Visitors get the picture inline; no icon font is loaded on the storefront.",Una qualsiasi delle oltre 3.000 icone Remix. Le varianti fill (che finiscono in -fill) rendono meglio. I visitatori ricevono l'immagine direttamente nella pagina; nello shop non viene caricato alcun font di icone.
+Color,Colore
+The default of an extension is shown in the list below.,Il colore predefinito di un'estensione è nell'elenco qui sotto.
+"PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. An uploaded image wins over a Remix icon and over the default.","PNG, JPG o WebP, fino a 512 KB e 512 x 512 pixel. Un'immagine caricata ha la precedenza su un'icona Remix e su quella predefinita."
+Save icon,Salva l'icona
+Icon,Icona
+Default,Predefinito
+Change,Modifica
+Back to the default icon?,Tornare all'icona predefinita?
+Reset to default,Ripristina predefinito
+"The import copies the Amasty attachments, their labels, links and download history into this module. Amasty tables and files are only read. It runs from the command line, because it copies many files.","L'importazione copia gli allegati Amasty, le loro etichette, i link e la cronologia dei download in questo modulo. Le tabelle e i file Amasty vengono solo letti. Si esegue da riga di comando, perché copia molti file."
+Choose a Remix icon from the list.,Scegli un'icona Remix dall'elenco.
+The color must look like #d93a2f.,Il colore deve avere la forma #d93a2f.
+"An icon is the small picture shown before a file in the tab, one per extension (for example pdf). Until you choose another, every extension shows a default Remix Icon (fill variant) in a color that fits the file type. The icon is drawn inside the page, so visitors load no icon font. The setting Show File Icon turns icons off.","Un'icona è la piccola immagine mostrata prima di un file nella scheda, una per estensione (ad esempio pdf). Finché non ne scegli un'altra, ogni estensione mostra un'icona Remix predefinita (variante fill) in un colore adatto al tipo di file. L'icona è disegnata direttamente nella pagina, quindi i visitatori non caricano alcun font di icone. L'impostazione Show File Icon disattiva le icone."
+Extensions,Estensioni
+Default icon,Icona predefinita
+Default color,Colore predefinito
+External links (link),Link esterni (link)
+Any other extension (other),Qualsiasi altra estensione (other)
+"To change an icon, open Icons and press Change on its extension (or add an extension). Either choose any Remix icon with the icon browser and pick a color, or upload an image: PNG, JPEG or WebP up to 512 KB and 512 x 512 pixels; SVG and GIF are refused, and the image is re-encoded on the server. An uploaded image wins over a chosen Remix icon, which wins over the default. Reset to default removes your choice.","Per cambiare un'icona, apri Icons e premi Modifica sulla sua estensione (o aggiungi un'estensione). Scegli un'icona Remix qualsiasi con il browser delle icone e un colore, oppure carica un'immagine: PNG, JPEG o WebP fino a 512 KB e 512 x 512 pixel; SVG e GIF sono rifiutati e l'immagine viene ricodificata sul server. Un'immagine caricata ha la precedenza su un'icona Remix scelta, che ha la precedenza su quella predefinita. Ripristina predefinito elimina la tua scelta."
+The Amasty icons are not imported: after a migration every extension shows its default icon until you choose another.,Le icone Amasty non vengono importate: dopo una migrazione ogni estensione mostra la sua icona predefinita finché non ne scegli un'altra.
+"Dry-run first: `bin/magento smcstylus:attachments:import-amasty --dry-run` (or the Run dry-run button on the page). Nothing is written; the report counts the files, products, store values and downloads and lists every problem.","Prima la prova: `bin/magento smcstylus:attachments:import-amasty --dry-run` (o il pulsante Esegui prova nella pagina). Non viene scritto nulla; il rapporto conta file, prodotti, valori per vista e download ed elenca ogni problema."
+"The files themselves (byte for byte), labels and file names, the products each file is linked to with their order, the values per store view (a link saved for one store view stays visible in that store view only, as before) and the whole download history with its dates. Category links are not imported (Amasty did not use them). Files with a mixed scope are imported inactive and marked Needs review, with a warning that names the dropped values.","I file stessi (byte per byte), etichette e nomi file, i prodotti collegati a ogni file con il loro ordine, i valori per vista (un collegamento salvato per una vista resta visibile solo in quella vista, come prima) e l'intera cronologia dei download con le date. I collegamenti alle categorie non vengono importati (Amasty non li usava). I file con ambito misto sono importati inattivi e marcati Da verificare, con un avviso che nomina i valori scartati."

@@ -19,7 +19,6 @@ use SMCstylus\ProductAttachments\Model\Access;
 use SMCstylus\ProductAttachments\Model\AttachmentFactory;
 use SMCstylus\ProductAttachments\Model\AttachmentRepository;
 use SMCstylus\ProductAttachments\Model\Download\Aggregator;
-use SMCstylus\ProductAttachments\Model\IconRepository;
 use SMCstylus\ProductAttachments\Model\PageCleaner;
 use SMCstylus\ProductAttachments\Model\Storage;
 use SMCstylus\ProductAttachments\Model\Token;
@@ -37,8 +36,6 @@ class Importer
     /** written to by the live shop while we run: only its row count and highest id are compared, never its checksum */
     private const LIVE_TABLE = 'amasty_file_report';
     private const CHUNK = 500;
-    /** extensions mapped to two icons in Amasty: the winner (the other is reported as a dedupe) */
-    private const ICON_WINNER = ['jpeg' => 'Image', 'ini' => 'Scheme'];
 
     public function __construct(
         private readonly Reader $reader,
@@ -50,7 +47,6 @@ class Importer
         private readonly Token $token,
         private readonly AttachmentFactory $factory,
         private readonly AttachmentRepository $repository,
-        private readonly IconRepository $icons,
         private readonly PageCleaner $pages,
         private readonly LoggerManager $loggers,
         private readonly LockManagerInterface $locks,
@@ -144,8 +140,7 @@ class Importer
             $report->count['daily_rebuilt'] = count($all);
         }
         $this->downloadMismatches($ids, $report);
-        $ids || $this->importIcons($dryRun, $report);   // icons belong to a full import
-        if (!$dryRun && ($createdIds || $report->count['icons'])) {
+        if (!$dryRun && $createdIds) {
             $this->pages->cleanAll();
         }
         if ($before !== null) {
@@ -450,41 +445,6 @@ class Importer
     {
         foreach (array_chunk($attachmentIds, 100) as $chunk) {
             $this->aggregator->aggregate(null, null, $chunk);
-        }
-    }
-
-    private function importIcons(bool $dryRun, Report $report): void
-    {
-        $byExt = [];
-        foreach ($this->reader->icons() as $icon) {
-            foreach ($icon['extensions'] as $ext) {
-                $byExt[strtolower(trim($ext))][] = $icon;
-            }
-        }
-        ksort($byExt);
-        foreach ($byExt as $ext => $candidates) {
-            $pick = $candidates[0];
-            if (count($candidates) > 1) {
-                $names = array_column($candidates, 'filetype');
-                foreach ($candidates as $c) {
-                    if (($c['filetype'] ?? '') === (self::ICON_WINNER[$ext] ?? null)) {
-                        $pick = $c;
-                    }
-                }
-                $report->dedupes[] = sprintf('icon .%s mapped to %s: %s wins', $ext, implode(' and ', $names), $pick['filetype']);
-            }
-            try {
-                if ($this->icons->has($ext)) {
-                    continue;
-                }
-                $image = $this->mediaRoot() . '/amasty/amfile/icon/' . basename((string)$pick['image']);
-                if (!$dryRun) {
-                    $this->icons->save($ext, $image);
-                }
-                $report->count['icons']++;
-            } catch (\Throwable $e) {
-                $report->iconErrors[] = sprintf('.%s (%s): %s', $ext, $pick['image'], $e->getMessage());
-            }
         }
     }
 

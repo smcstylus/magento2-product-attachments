@@ -32,13 +32,13 @@ A product page needs its datasheets, manuals and certificates, but a plain file 
 | **Rules and bulk work** | Automatic rules attach a file to every product that matches conditions; CSV and ZIP import and export with a preview; mass actions. |
 | **Download protection** | Limits on simultaneous downloads per visitor and per network, a cookie requirement, and an editable, verified list of search engine robots so the files stay indexable. |
 | **Analytics** | Downloads per file, product, store view and customer group, daily totals kept forever, CSV export. No IP address is stored. |
-| **Migration** | `smcstylus:attachments:import-amasty` copies Amasty files, labels, links, icons and the whole download history. Amasty is only read. |
+| **Migration** | `smcstylus:attachments:import-amasty` copies Amasty files, labels, links and the whole download history. Amasty is only read. |
 
 ## Requirements
 
 - Magento Open Source / Adobe Commerce 2.4.6 or later (tested up to 2.4.6-p15)
 - PHP 8.1 – 8.4 (tested on 8.1)
-- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.14.0 or later
+- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.15.0 or later
 - Magento's catalog, customer and rule modules, which ship with Magento
 - No other module is required. Amasty Product Attachments is optional and is never modified.
 
@@ -89,7 +89,11 @@ By default: pdf, doc, docx, xls, xlsx, ppt, pptx, odt, ods, txt, csv, jpg, jpeg,
 
 ### Sections and icons
 
-Sections group files in the tab (code, position, title per store view). Icons are small images per file extension; without one the tab shows a coloured badge. Icons are validated and re-encoded on upload.
+Sections group files in the tab (code, position, title per store view). Every file extension has an icon: by default a Remix Icon (fill variant) in a color that fits the type (pdf red, Word blue, Excel green, PowerPoint orange, images purple, and so on), drawn inline in the page so visitors load no icon font. On the Icons page you can pick any other Remix icon and color for an extension, or upload an image (validated and re-encoded; an uploaded image wins over a chosen icon, which wins over the default). Needs SMCstylus Main Core 1.15.0 or newer.
+
+<a href="media/readme/icons-admin.png"><img src="media/readme/icons-admin.png" alt="The Icons page with the default icon and color of every extension" width="900"></a>
+
+<sub>Icons: the default of each extension, with the icon browser and a color for your own choice.</sub>
 
 <a href="media/readme/sections.png"><img src="media/readme/sections.png" alt="Sections with titles per store view" width="900"></a>
 

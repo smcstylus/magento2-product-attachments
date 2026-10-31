@@ -116,7 +116,20 @@ class Index extends AbstractHelp
                 'id' => 'icons',
                 'title' => (string)__('6. Icons'),
                 'blocks' => [
-                    ['type' => 'p', 'text' => (string)__('An icon is the small image shown before a file in the tab, one per extension (for example pdf). Without an icon the tab shows a coloured badge with the extension. Upload a PNG, JPEG or WebP up to 512 KB and 512 x 512 pixels; SVG and GIF are refused. The image is re-encoded on the server. Replace or delete an icon from the table. The setting Show File Icon turns icons off.')],
+                    ['type' => 'p', 'text' => (string)__('An icon is the small picture shown before a file in the tab, one per extension (for example pdf). Until you choose another, every extension shows a default Remix Icon (fill variant) in a color that fits the file type. The icon is drawn inside the page, so visitors load no icon font. The setting Show File Icon turns icons off.')],
+                    ['type' => 'table', 'head' => [(string)__('Extensions'), (string)__('Default icon'), (string)__('Default color')], 'rows' => [
+                        ['pdf', 'file-pdf-2-fill', '#d93a2f'],
+                        ['doc, docx, odt', 'file-word-2-fill', '#2b6cb0'],
+                        ['xls, xlsx, ods, csv', 'file-excel-2-fill', '#2f855a'],
+                        ['ppt, pptx', 'file-ppt-2-fill', '#dd6b20'],
+                        ['txt', 'file-text-fill', '#64748b'],
+                        ['jpg, jpeg, png, webp', 'file-image-fill', '#805ad5'],
+                        ['zip', 'file-zip-fill', '#6b7280'],
+                        [(string)__('External links (link)'), 'external-link-fill', '#4b5563'],
+                        [(string)__('Any other extension (other)'), 'file-3-fill', '#6b7280'],
+                    ]],
+                    ['type' => 'p', 'text' => (string)__('To change an icon, open Icons and press Change on its extension (or add an extension). Either choose any Remix icon with the icon browser and pick a color, or upload an image: PNG, JPEG or WebP up to 512 KB and 512 x 512 pixels; SVG and GIF are refused, and the image is re-encoded on the server. An uploaded image wins over a chosen Remix icon, which wins over the default. Reset to default removes your choice.')],
+                    ['type' => 'p', 'text' => (string)__('The Amasty icons are not imported: after a migration every extension shows its default icon until you choose another.')],
                 ],
             ],
             [
@@ -159,12 +172,12 @@ class Index extends AbstractHelp
                 'blocks' => [
                     ['type' => 'p', 'text' => (string)__('This moves everything from Amasty Product Attachments into this module. Amasty is only read, never changed: its tables and files stay as they are, so you can go back. The import runs from the command line only (it copies many files), the Import / Export page shows the numbers and runs the dry-run report.')],
                     ['type' => 'ol', 'items' => [
-                        (string)__('Dry-run first: `bin/magento smcstylus:attachments:import-amasty --dry-run` (or the Run dry-run button on the page). Nothing is written; the report counts the files, products, store values, downloads and icons and lists every problem.'),
+                        (string)__('Dry-run first: `bin/magento smcstylus:attachments:import-amasty --dry-run` (or the Run dry-run button on the page). Nothing is written; the report counts the files, products, store values and downloads and lists every problem.'),
                         (string)__('Then the real import: `bin/magento smcstylus:attachments:import-amasty` (optionally `--ids=1,2,3` for some files only). It can be run again safely: files already imported are skipped.'),
                         (string)__('Check the result: the numbers of the report, then the Files list. Files that failed a check are imported inactive with Needs review and the reason in the report.'),
                     ]],
                     ['type' => 'h3', 'text' => (string)__('What is kept')],
-                    ['type' => 'p', 'text' => (string)__('The files themselves (byte for byte), labels and file names, the products each file is linked to with their order, the values per store view (a link saved for one store view stays visible in that store view only, as before), the icons per extension and the whole download history with its dates. Category links are not imported (Amasty did not use them). Files with a mixed scope are imported inactive and marked Needs review, with a warning that names the dropped values.')],
+                    ['type' => 'p', 'text' => (string)__('The files themselves (byte for byte), labels and file names, the products each file is linked to with their order, the values per store view (a link saved for one store view stays visible in that store view only, as before) and the whole download history with its dates. Category links are not imported (Amasty did not use them). Files with a mixed scope are imported inactive and marked Needs review, with a warning that names the dropped values.')],
                     ['type' => 'warn', 'text' => (string)__('The old Amasty download links are NOT redirected. After the switch they stop working and answer an error; search engines learn the new links over time as they reindex the product pages. Do not expect old bookmarks or old links in emails to keep working.')],
                 ],
             ],

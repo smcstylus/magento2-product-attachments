@@ -5,14 +5,9 @@
 .smcatt-link:hover .smcatt-label{text-decoration:underline}
 .smcatt-section-title{margin:1.2rem 0 .6rem}
 .smcatt-external{color:#777;font-size:.9em}
-.smcatt-icon[data-ext=link]{background:#4b5563}
 .smcatt-size{color:#777;font-size:.9em;white-space:nowrap}
-/* generic icon by extension; replaced by uploaded icons later */
-.smcatt-icon{display:inline-block;min-width:2.6rem;padding:.2rem .35rem;border-radius:3px;background:#6b7280;color:#fff;font:700 .7rem/1.2 sans-serif;text-align:center;text-transform:uppercase}
-.smcatt-icon[data-ext=pdf]{background:#d93a2f}
-.smcatt-icon[data-ext=doc],.smcatt-icon[data-ext=docx],.smcatt-icon[data-ext=odt]{background:#2b6cb0}
-.smcatt-icon[data-ext=xls],.smcatt-icon[data-ext=xlsx],.smcatt-icon[data-ext=ods],.smcatt-icon[data-ext=csv]{background:#2f855a}
-.smcatt-icon[data-ext=ppt],.smcatt-icon[data-ext=pptx]{background:#dd6b20}
-.smcatt-icon[data-ext=zip]{background:#805ad5}
-.smcatt-icon[data-ext=jpg],.smcatt-icon[data-ext=jpeg],.smcatt-icon[data-ext=png],.smcatt-icon[data-ext=webp]{background:#0891b2}
+/* inline Remix icon, colored through the fill attribute; the extension is read out, not shown */
+.smcatt-icon{display:inline-flex;flex:none;width:1.6rem;height:1.6rem}
+.smcatt-icon svg{display:block;width:100%;height:100%}
+.smcatt-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .smcatt-icon-img{flex:none;object-fit:contain}

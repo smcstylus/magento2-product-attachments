@@ -127,7 +127,10 @@
         "column": {
             "icon_id": true,
             "extension": true,
-            "path": true
+            "path": true,
+            "remix": true,
+            "color": true,
+            "svg": true
         },
         "constraint": {
             "PRIMARY": true,

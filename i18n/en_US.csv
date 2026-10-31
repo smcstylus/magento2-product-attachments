@@ -186,22 +186,14 @@ Added by rules (read-only),Added by rules (read-only)
 Changes are saved with the product. A newly uploaded file is stored at once and appears in the Files list even if the product is not saved.,Changes are saved with the product. A newly uploaded file is stored at once and appears in the Files list even if the product is not saved.
 "The product was saved, but its attachments were not.","The product was saved, but its attachments were not."
 Ignored when the theme's tab manager controls product tabs.,Ignored when the theme's tab manager controls product tabs.
-The icon was deleted.,The icon was deleted.
 Choose an image to upload.,Choose an image to upload.
-"An icon for "".%1"" already exists. Use Replace in the list.","An icon for "".%1"" already exists. Use Replace in the list."
 "The icon for "".%1"" was saved.","The icon for "".%1"" was saved."
 Product Attachments - Icons,Product Attachments - Icons
-New image,New image
 Image,Image
-"PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. It replaces the colored badge of that extension on the product page; extensions without an icon keep the badge.","PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. It replaces the colored badge of that extension on the product page; extensions without an icon keep the badge."
-Replace icon,Replace icon
 Add icon,Add icon
 Preview,Preview
 Updated,Updated
 Actions,Actions
-Replace,Replace
-Delete this icon? The badge is shown again.,Delete this icon? The badge is shown again.
-No icons yet. Every extension shows its colored badge.,No icons yet. Every extension shows its colored badge.
 The extension must be 1 to 10 letters or digits.,The extension must be 1 to 10 letters or digits.
 The icon folder is not writable.,The icon folder is not writable.
 The icon could not be stored.,The icon could not be stored.
@@ -213,7 +205,6 @@ The icons are being changed by someone else. Try again.,The icons are being chan
 The icon could not be saved. See the log.,The icon could not be saved. See the log.
 The icon could not be deleted. See the log.,The icon could not be deleted. See the log.
 Import from Amasty,Import from Amasty
-"The import copies the Amasty attachments, their labels, links, icons and download history into this module. Amasty tables and files are only read. It runs from the command line, because it copies many files.","The import copies the Amasty attachments, their labels, links, icons and download history into this module. Amasty tables and files are only read. It runs from the command line, because it copies many files."
 "Run this command on the server, as the web user:","Run this command on the server, as the web user:"
 Running it again creates nothing twice. Add --dry-run to only see the report.,Running it again creates nothing twice. Add --dry-run to only see the report.
 Dry-run report,Dry-run report
@@ -455,7 +446,6 @@ The product grid has an Attachments column with the number of distinct active fi
 4. On the product: the Attachments section,4. On the product: the Attachments section
 "Sections group the files in the tab, for example Manuals and Certificates. A section has a code, a position and a title for each store view (Use default keeps the default title). Files without a section are listed first, then the sections by position. Deleting a section keeps its files; they simply become unsectioned.","Sections group the files in the tab, for example Manuals and Certificates. A section has a code, a position and a title for each store view (Use default keeps the default title). Files without a section are listed first, then the sections by position. Deleting a section keeps its files; they simply become unsectioned."
 5. Sections,5. Sections
-"An icon is the small image shown before a file in the tab, one per extension (for example pdf). Without an icon the tab shows a coloured badge with the extension. Upload a PNG, JPEG or WebP up to 512 KB and 512 x 512 pixels; SVG and GIF are refused. The image is re-encoded on the server. Replace or delete an icon from the table. The setting Show File Icon turns icons off.","An icon is the small image shown before a file in the tab, one per extension (for example pdf). Without an icon the tab shows a coloured badge with the extension. Upload a PNG, JPEG or WebP up to 512 KB and 512 x 512 pixels; SVG and GIF are refused. The image is re-encoded on the server. Replace or delete an icon from the table. The setting Show File Icon turns icons off."
 6. Icons,6. Icons
 "A rule adds one file to every product that matches its conditions, so you do not link the same datasheet by hand to hundreds of products. Build the conditions like a catalog price rule: any product attribute, attribute set, product type, SKU or category. A rule needs a name, a file, a priority (the lower number is listed first) and at least one condition; a rule without conditions is refused, it never means every product.","A rule adds one file to every product that matches its conditions, so you do not link the same datasheet by hand to hundreds of products. Build the conditions like a catalog price rule: any product attribute, attribute set, product type, SKU or category. A rule needs a name, a file, a priority (the lower number is listed first) and at least one condition; a rule without conditions is refused, it never means every product."
 Category means the categories the product is directly assigned to; products of subcategories do not match unless they are also assigned to the category itself. Attribute values are read on the default scope.,Category means the categories the product is directly assigned to; products of subcategories do not match unless they are also assigned to the category itself. Attribute values are read on the default scope.
@@ -483,11 +473,9 @@ A column you leave out changes nothing; a column that is present with an empty c
 Exporting needs both the Import and Export permission and the Files permission. Cells that start with = + - @ get an apostrophe so a spreadsheet never runs them as a formula.,Exporting needs both the Import and Export permission and the Files permission. Cells that start with = + - @ get an apostrophe so a spreadsheet never runs them as a formula.
 8. Import / Export (CSV and ZIP),8. Import / Export (CSV and ZIP)
 "This moves everything from Amasty Product Attachments into this module. Amasty is only read, never changed: its tables and files stay as they are, so you can go back. The import runs from the command line only (it copies many files), the Import / Export page shows the numbers and runs the dry-run report.","This moves everything from Amasty Product Attachments into this module. Amasty is only read, never changed: its tables and files stay as they are, so you can go back. The import runs from the command line only (it copies many files), the Import / Export page shows the numbers and runs the dry-run report."
-"Dry-run first: `bin/magento smcstylus:attachments:import-amasty --dry-run` (or the Run dry-run button on the page). Nothing is written; the report counts the files, products, store values, downloads and icons and lists every problem.","Dry-run first: `bin/magento smcstylus:attachments:import-amasty --dry-run` (or the Run dry-run button on the page). Nothing is written; the report counts the files, products, store values, downloads and icons and lists every problem."
 "Then the real import: `bin/magento smcstylus:attachments:import-amasty` (optionally `--ids=1,2,3` for some files only). It can be run again safely: files already imported are skipped.","Then the real import: `bin/magento smcstylus:attachments:import-amasty` (optionally `--ids=1,2,3` for some files only). It can be run again safely: files already imported are skipped."
 "Check the result: the numbers of the report, then the Files list. Files that failed a check are imported inactive with Needs review and the reason in the report.","Check the result: the numbers of the report, then the Files list. Files that failed a check are imported inactive with Needs review and the reason in the report."
 What is kept,What is kept
-"The files themselves (byte for byte), labels and file names, the products each file is linked to with their order, the values per store view (a link saved for one store view stays visible in that store view only, as before), the icons per extension and the whole download history with its dates. Category links are not imported (Amasty did not use them). Files with a mixed scope are imported inactive and marked Needs review, with a warning that names the dropped values.","The files themselves (byte for byte), labels and file names, the products each file is linked to with their order, the values per store view (a link saved for one store view stays visible in that store view only, as before), the icons per extension and the whole download history with its dates. Category links are not imported (Amasty did not use them). Files with a mixed scope are imported inactive and marked Needs review, with a warning that names the dropped values."
 The old Amasty download links are NOT redirected. After the switch they stop working and answer an error; search engines learn the new links over time as they reindex the product pages. Do not expect old bookmarks or old links in emails to keep working.,The old Amasty download links are NOT redirected. After the switch they stop working and answer an error; search engines learn the new links over time as they reindex the product pages. Do not expect old bookmarks or old links in emails to keep working.
 9. Import from Amasty,9. Import from Amasty
 "Analytics (also under Reports > Products) shows how often files are downloaded: totals, a line chart per day, week or month, the top files, the top products, and the split by store view and by customer group. Pick a period (7, 30 or 90 days, a year, all time or your own dates), a store view or a customer group, and choose whether robots are counted. The current view can be downloaded as a CSV.","Analytics (also under Reports > Products) shows how often files are downloaded: totals, a line chart per day, week or month, the top files, the top products, and the split by store view and by customer group. Pick a period (7, 30 or 90 days, a year, all time or your own dates), a store view or a customer group, and choose whether robots are counted. The current view can be downloaded as a CSV."
@@ -557,3 +545,33 @@ The Analytics page.,The Analytics page.
 16. Permissions,16. Permissions
 (with robots),(with robots)
 "Deleting a file also deletes its download history, so it disappears from the Analytics totals.","Deleting a file also deletes its download history, so it disappears from the Analytics totals."
+The icon is back to the default.,The icon is back to the default.
+"An icon for "".%1"" already exists. Use Change in the list.","An icon for "".%1"" already exists. Use Change in the list."
+"""link"" is the icon of an external link; ""other"" is used by every extension without an icon of its own.","""link"" is the icon of an external link; ""other"" is used by every extension without an icon of its own."
+Icon source,Icon source
+Remix icon,Remix icon
+Uploaded image,Uploaded image
+Choose an icon,Choose an icon
+"Any of the 3,000+ Remix icons. The fill variants (ending in -fill) look best. Visitors get the picture inline; no icon font is loaded on the storefront.","Any of the 3,000+ Remix icons. The fill variants (ending in -fill) look best. Visitors get the picture inline; no icon font is loaded on the storefront."
+Color,Color
+The default of an extension is shown in the list below.,The default of an extension is shown in the list below.
+"PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. An uploaded image wins over a Remix icon and over the default.","PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. An uploaded image wins over a Remix icon and over the default."
+Save icon,Save icon
+Icon,Icon
+Default,Default
+Change,Change
+Back to the default icon?,Back to the default icon?
+Reset to default,Reset to default
+"The import copies the Amasty attachments, their labels, links and download history into this module. Amasty tables and files are only read. It runs from the command line, because it copies many files.","The import copies the Amasty attachments, their labels, links and download history into this module. Amasty tables and files are only read. It runs from the command line, because it copies many files."
+Choose a Remix icon from the list.,Choose a Remix icon from the list.
+The color must look like #d93a2f.,The color must look like #d93a2f.
+"An icon is the small picture shown before a file in the tab, one per extension (for example pdf). Until you choose another, every extension shows a default Remix Icon (fill variant) in a color that fits the file type. The icon is drawn inside the page, so visitors load no icon font. The setting Show File Icon turns icons off.","An icon is the small picture shown before a file in the tab, one per extension (for example pdf). Until you choose another, every extension shows a default Remix Icon (fill variant) in a color that fits the file type. The icon is drawn inside the page, so visitors load no icon font. The setting Show File Icon turns icons off."
+Extensions,Extensions
+Default icon,Default icon
+Default color,Default color
+External links (link),External links (link)
+Any other extension (other),Any other extension (other)
+"To change an icon, open Icons and press Change on its extension (or add an extension). Either choose any Remix icon with the icon browser and pick a color, or upload an image: PNG, JPEG or WebP up to 512 KB and 512 x 512 pixels; SVG and GIF are refused, and the image is re-encoded on the server. An uploaded image wins over a chosen Remix icon, which wins over the default. Reset to default removes your choice.","To change an icon, open Icons and press Change on its extension (or add an extension). Either choose any Remix icon with the icon browser and pick a color, or upload an image: PNG, JPEG or WebP up to 512 KB and 512 x 512 pixels; SVG and GIF are refused, and the image is re-encoded on the server. An uploaded image wins over a chosen Remix icon, which wins over the default. Reset to default removes your choice."
+The Amasty icons are not imported: after a migration every extension shows its default icon until you choose another.,The Amasty icons are not imported: after a migration every extension shows its default icon until you choose another.
+"Dry-run first: `bin/magento smcstylus:attachments:import-amasty --dry-run` (or the Run dry-run button on the page). Nothing is written; the report counts the files, products, store values and downloads and lists every problem.","Dry-run first: `bin/magento smcstylus:attachments:import-amasty --dry-run` (or the Run dry-run button on the page). Nothing is written; the report counts the files, products, store values and downloads and lists every problem."
+"The files themselves (byte for byte), labels and file names, the products each file is linked to with their order, the values per store view (a link saved for one store view stays visible in that store view only, as before) and the whole download history with its dates. Category links are not imported (Amasty did not use them). Files with a mixed scope are imported inactive and marked Needs review, with a warning that names the dropped values.","The files themselves (byte for byte), labels and file names, the products each file is linked to with their order, the values per store view (a link saved for one store view stays visible in that store view only, as before) and the whole download history with its dates. Category links are not imported (Amasty did not use them). Files with a mixed scope are imported inactive and marked Needs review, with a warning that names the dropped values."

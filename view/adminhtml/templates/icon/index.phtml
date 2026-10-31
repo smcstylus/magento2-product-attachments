@@ -11,63 +11,112 @@ declare(strict_types=1);
 
 /** @var \SMCstylus\ProductAttachments\Block\Adminhtml\Icon\Index $block */
 /** @var \Magento\Framework\Escaper $escaper */
+$e = static fn($v) => $escaper->escapeHtml($v);
+$at = static fn($v) => $escaper->escapeHtmlAttr($v);
 $replace = strtolower(preg_replace('/[^a-z0-9]/i', '', (string)$block->getRequest()->getParam('ext')));
 $rows = $block->rows();
-$key = $escaper->escapeHtmlAttr($block->getFormKey());
+$key = $at($block->getFormKey());
+$cur = ['source' => 'default', 'remix' => 'file-3-fill', 'color' => '#6b7280'];
+foreach ($rows as $row) {
+    if ($row['extension'] === $replace) {
+        $cur = $row['source'] === 'image' ? ['source' => 'image', 'remix' => '', 'color' => '#6b7280'] : $row;
+    }
+}
+$isImage = $cur['source'] === 'image';
 ?>
 <div class="smcatt-form">
-    <form method="post" enctype="multipart/form-data" action="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/save')) ?>">
+    <form id="smcatt-icon-form" method="post" enctype="multipart/form-data" action="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/save')) ?>">
         <input type="hidden" name="form_key" value="<?= $key ?>">
         <?php if ($replace !== ''): ?><input type="hidden" name="replace" value="1"><?php endif; ?>
         <fieldset class="admin__fieldset">
             <div class="admin__field">
-                <label class="admin__field-label" for="smcatt-ext"><span><?= $escaper->escapeHtml(__('Extension')) ?></span></label>
+                <label class="admin__field-label" for="smcatt-ext"><span><?= $e(__('Extension')) ?></span></label>
                 <div class="admin__field-control">
                     <input type="text" id="smcatt-ext" name="extension" class="admin__control-text" required maxlength="10" pattern="\.?[A-Za-z0-9]{1,10}"
-                           placeholder="pdf" value="<?= $escaper->escapeHtmlAttr($replace) ?>" <?= $replace !== '' ? 'readonly' : '' ?>>
+                           placeholder="pdf" value="<?= $at($replace) ?>" <?= $replace !== '' ? 'readonly' : '' ?>>
+                    <div class="smcatt-hint"><?= $e(__('"link" is the icon of an external link; "other" is used by every extension without an icon of its own.')) ?></div>
                 </div>
             </div>
             <div class="admin__field">
-                <label class="admin__field-label" for="smcatt-icon"><span><?= $escaper->escapeHtml($replace !== '' ? __('New image') : __('Image')) ?></span></label>
+                <span class="admin__field-label"><span><?= $e(__('Icon source')) ?></span></span>
                 <div class="admin__field-control">
-                    <input type="file" id="smcatt-icon" name="icon" accept="image/png,image/jpeg,image/webp" required>
-                    <div class="smcatt-hint"><?= $escaper->escapeHtml(__('PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. It replaces the colored badge of that extension on the product page; extensions without an icon keep the badge.')) ?></div>
+                    <label class="smcatt-inline"><input type="radio" name="kind" value="icon" <?= $isImage ? '' : 'checked' ?> data-smcatt-kind> <?= $e(__('Remix icon')) ?></label>
+                    <label class="smcatt-inline"><input type="radio" name="kind" value="image" <?= $isImage ? 'checked' : '' ?> data-smcatt-kind> <?= $e(__('Uploaded image')) ?></label>
+                </div>
+            </div>
+            <div class="admin__field" data-smcatt-when="icon">
+                <label class="admin__field-label" for="smcatt-remix-pick"><span><?= $e(__('Remix icon')) ?></span></label>
+                <div class="admin__field-control">
+                    <input type="hidden" name="remix" id="smcatt-remix" value="<?= $at($cur['remix']) ?>">
+                    <span class="smcatt-pick-preview" id="smcatt-pick-preview" style="color:<?= $at($cur['color']) ?>"></span>
+                    <code id="smcatt-pick-name"><?= $e($cur['remix']) ?></code>
+                    <button type="button" class="action-default" id="smcatt-remix-pick"><span><?= $e(__('Choose an icon')) ?></span></button>
+                    <div class="smcatt-hint"><?= $e(__('Any of the 3,000+ Remix icons. The fill variants (ending in -fill) look best. Visitors get the picture inline; no icon font is loaded on the storefront.')) ?></div>
+                </div>
+            </div>
+            <div class="admin__field" data-smcatt-when="icon">
+                <label class="admin__field-label" for="smcatt-color"><span><?= $e(__('Color')) ?></span></label>
+                <div class="admin__field-control">
+                    <input type="color" id="smcatt-color" name="color" value="<?= $at($cur['color']) ?>">
+                    <div class="smcatt-hint"><?= $e(__('The default of an extension is shown in the list below.')) ?></div>
+                </div>
+            </div>
+            <div class="admin__field" data-smcatt-when="image">
+                <label class="admin__field-label" for="smcatt-icon"><span><?= $e(__('Image')) ?></span></label>
+                <div class="admin__field-control">
+                    <input type="file" id="smcatt-icon" name="icon" accept="image/png,image/jpeg,image/webp">
+                    <div class="smcatt-hint"><?= $e(__('PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. An uploaded image wins over a Remix icon and over the default.')) ?></div>
                 </div>
             </div>
         </fieldset>
-        <button type="submit" class="action-default primary"><span><?= $escaper->escapeHtml($replace !== '' ? __('Replace icon') : __('Add icon')) ?></span></button>
+        <button type="submit" class="action-default primary"><span><?= $e($replace !== '' ? __('Save icon') : __('Add icon')) ?></span></button>
         <?php if ($replace !== ''): ?>
-            <a class="action-default" href="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/index')) ?>"><?= $escaper->escapeHtml(__('Cancel')) ?></a>
+            <a class="action-default" href="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/index')) ?>"><?= $e(__('Cancel')) ?></a>
         <?php endif; ?>
     </form>
 
     <table class="data-grid smcatt-products">
         <thead><tr>
-            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Extension')) ?></th>
-            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Preview')) ?></th>
-            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Updated')) ?></th>
-            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Actions')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Extension')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Preview')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Icon')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Color')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Updated')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Actions')) ?></th>
         </tr></thead>
         <tbody>
         <?php foreach ($rows as $row): ?>
             <tr>
-                <td>.<?= $escaper->escapeHtml($row['extension']) ?></td>
-                <td><img src="<?= $escaper->escapeUrl($row['url']) ?>" alt="" width="24" height="24"></td>
-                <td><?= $escaper->escapeHtml($row['updated']) ?></td>
+                <td>.<?= $e($row['extension']) ?></td>
+                <td><?= /* IconRenderer markup, the same a visitor gets */ $row['html'] ?></td>
                 <td>
-                    <a href="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/index', ['ext' => $row['extension']])) ?>"><?= $escaper->escapeHtml(__('Replace')) ?></a>
-                    <form method="post" class="smcatt-inline" action="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/delete')) ?>"
-                          onsubmit="return confirm(<?= $escaper->escapeHtmlAttr(json_encode((string)__('Delete this icon? The badge is shown again.'))) ?>);">
-                        <input type="hidden" name="form_key" value="<?= $key ?>">
-                        <input type="hidden" name="extension" value="<?= $escaper->escapeHtmlAttr($row['extension']) ?>">
-                        <button type="submit" class="action-default"><span><?= $escaper->escapeHtml(__('Delete')) ?></span></button>
-                    </form>
+                    <?php if ($row['source'] === 'image'): ?>
+                        <?= $e(__('Uploaded image')) ?>
+                    <?php else: ?>
+                        <code><?= $e($row['remix']) ?></code>
+                        <?php if ($row['source'] === 'default'): ?><span class="smcatt-muted"><?= $e(__('Default')) ?></span><?php endif; ?>
+                    <?php endif; ?>
+                </td>
+                <td>
+                    <?php if ($row['color'] !== ''): ?>
+                        <span class="smcatt-swatch" style="background:<?= $at($row['color']) ?>"></span> <code><?= $e($row['color']) ?></code>
+                    <?php endif; ?>
+                </td>
+                <td><?= $e($row['updated']) ?></td>
+                <td>
+                    <a href="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/index', ['ext' => $row['extension']])) ?>"><?= $e(__('Change')) ?></a>
+                    <?php if ($row['custom']): ?>
+                        <form method="post" class="smcatt-inline" action="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/delete')) ?>"
+                              onsubmit="return confirm(<?= $at(json_encode((string)__('Back to the default icon?'))) ?>);">
+                            <input type="hidden" name="form_key" value="<?= $key ?>">
+                            <input type="hidden" name="extension" value="<?= $at($row['extension']) ?>">
+                            <button type="submit" class="action-default"><span><?= $e(__('Reset to default')) ?></span></button>
+                        </form>
+                    <?php endif; ?>
                 </td>
             </tr>
         <?php endforeach; ?>
-        <?php if (!$rows): ?>
-            <tr><td colspan="4" class="smcatt-muted"><?= $escaper->escapeHtml(__('No icons yet. Every extension shows its colored badge.')) ?></td></tr>
-        <?php endif; ?>
         </tbody>
     </table>
 </div>
+<script type="text/x-magento-init"><?= /* JSON from json_encode, escaped for a script tag */ json_encode(['#smcatt-icon-form' => ['SMCstylus_ProductAttachments/js/icon-page' => json_decode($block->pickerJson(), true)]], JSON_HEX_TAG | JSON_HEX_AMP) ?></script>

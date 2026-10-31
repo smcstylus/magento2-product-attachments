@@ -134,7 +134,10 @@
     <table name="smcstylus_attachment_icon" resource="default" engine="innodb" comment="SMCstylus Product Attachments - Icons">
         <column xsi:type="int" name="icon_id" unsigned="true" nullable="false" identity="true" comment="Icon ID"/>
         <column xsi:type="varchar" name="extension" length="16" nullable="false" comment="Extension"/>
-        <column xsi:type="varchar" name="path" length="255" nullable="false" comment="Image path"/>
+        <column xsi:type="varchar" name="path" length="255" nullable="true" comment="Uploaded image path"/>
+        <column xsi:type="varchar" name="remix" length="64" nullable="true" comment="Remix Icon name"/>
+        <column xsi:type="char" name="color" length="7" nullable="true" comment="Icon color #rrggbb"/>
+        <column xsi:type="text" name="svg" nullable="true" comment="Sanitized inline SVG of the Remix icon"/>
         <constraint xsi:type="primary" referenceId="PRIMARY">
             <column name="icon_id"/>
         </constraint>

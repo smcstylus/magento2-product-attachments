@@ -2,7 +2,7 @@
     "name": "smcstylus/module-product-attachments",
     "description": "SMCstylus Product Attachments (Magento 2) – PDF datasheets and documents on the product page, secure token downloads and download analytics.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "MIT",
     "require": {
         "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0",
@@ -10,7 +10,7 @@
         "magento/module-catalog": "*",
         "magento/module-customer": "*",
         "magento/module-rule": "*",
-        "smcstylus/module-main-core": ">=1.14.0"
+        "smcstylus/module-main-core": ">=1.15.0"
     },
     "autoload": {
         "files": [
@@ -65,7 +65,7 @@
                 "maxTested": "8.1"
             },
             "requires": [
-                "SMCstylus_MainCore>=1.14.0"
+                "SMCstylus_MainCore>=1.15.0"
             ],
             "keywords": [
                 "magento2",

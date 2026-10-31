@@ -112,27 +112,6 @@ class Reader
         ];
     }
 
-    /** @return array[] active icons with their extensions: icon_id, filetype, image, extensions[] */
-    public function icons(): array
-    {
-        if (!$this->has('amasty_file_icon') || !$this->has('amasty_file_icon_extension')) {
-            return [];
-        }
-        $icons = [];
-        foreach ($this->rows('amasty_file_icon', 'icon_id') as $r) {
-            if ((int)$r['is_active']) {
-                $icons[(int)$r['icon_id']] = $r + ['extensions' => []];
-            }
-        }
-        foreach ($this->rows('amasty_file_icon_extension', 'extension_id') as $r) {
-            if (isset($icons[(int)$r['icon_id']])) {
-                $icons[(int)$r['icon_id']]['extensions'][] = (string)$r['extension'];
-            }
-        }
-
-        return $icons;
-    }
-
     public function downloadCount(array $fileIds = []): int
     {
         if (!$this->has('amasty_file_report')) {

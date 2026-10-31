@@ -38,19 +38,23 @@ class Save extends Action implements HttpPostActionInterface
         $ext = (string)$req->getParam('extension');
         try {
             $ext = IconRepository::normalize($ext);
-            $file = $_FILES['icon'] ?? null;
-            $err = is_array($file) ? ($file['error'] ?? UPLOAD_ERR_NO_FILE) : UPLOAD_ERR_NO_FILE;
-            if ($err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE) {
-                throw new LocalizedException(__('The file is larger than the server upload limit.'));
-            }
-            if (!is_array($file) || $err !== UPLOAD_ERR_OK || !is_uploaded_file((string)$file['tmp_name'])) {
-                throw new LocalizedException(__('Choose an image to upload.'));
-            }
-            // a new icon never overwrites silently; Replace in the list sends replace=1
+            // a new icon never overwrites silently; Change in the list sends replace=1
             if (!$req->getParam('replace') && $this->icons->has($ext)) {
-                throw new LocalizedException(__('An icon for ".%1" already exists. Use Replace in the list.', $ext));
+                throw new LocalizedException(__('An icon for ".%1" already exists. Use Change in the list.', $ext));
             }
-            $this->icons->save($ext, (string)$file['tmp_name']);
+            if ((string)$req->getParam('kind') === 'image') {
+                $file = $_FILES['icon'] ?? null;
+                $err = is_array($file) ? ($file['error'] ?? UPLOAD_ERR_NO_FILE) : UPLOAD_ERR_NO_FILE;
+                if ($err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE) {
+                    throw new LocalizedException(__('The file is larger than the server upload limit.'));
+                }
+                if (!is_array($file) || $err !== UPLOAD_ERR_OK || !is_uploaded_file((string)$file['tmp_name'])) {
+                    throw new LocalizedException(__('Choose an image to upload.'));
+                }
+                $this->icons->save($ext, (string)$file['tmp_name']);
+            } else {
+                $this->icons->saveIcon($ext, (string)$req->getParam('remix'), (string)$req->getParam('color'));
+            }
             $this->cleaner->cleanAll();
             $this->messageManager->addSuccessMessage(__('The icon for ".%1" was saved.', $ext));
         } catch (LocalizedException $e) {

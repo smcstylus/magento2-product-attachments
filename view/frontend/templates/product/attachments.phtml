@@ -31,16 +31,9 @@ $size = $block->showSize();
                         <a class="smcatt-link" href="<?= $escaper->escapeUrl($block->link($item)) ?>"
                            <?= $item['type'] === 'link' ? 'target="_blank" rel="noopener noreferrer nofollow"' : ($item['mode'] === 'inline' ? 'target="_blank" rel="noopener"' : '') ?>>
                             <?php if ($icon): ?>
-                                <?php if ($iconUrl = $block->iconUrl((string)$item['ext'])): ?>
-                                    <img class="smcatt-icon-img" src="<?= $escaper->escapeUrl($iconUrl) ?>" alt="" width="24" height="24" loading="lazy">
-                                <?php else: ?>
-                                    <span class="smcatt-icon" data-ext="<?= $escaper->escapeHtmlAttr($item['ext']) ?>" aria-hidden="true"><?= $escaper->escapeHtml($item['ext']) ?></span>
-                                <?php endif; ?>
+                                <?= /* markup built by IconRenderer from checked parts */ $block->icon($item['type'] === 'link' ? 'link' : (string)$item['ext']) ?>
                             <?php endif; ?>
                             <span class="smcatt-label"><?= $escaper->escapeHtml($item['label']) ?></span>
-                            <?php if ($item['type'] === 'link'): ?>
-                                <span class="smcatt-external" aria-hidden="true">&#8599;</span>
-                            <?php endif; ?>
                             <?php if ($size && $item['size'] > 0): ?>
                                 <span class="smcatt-size"><?= $escaper->escapeHtml($block->size($item)) ?></span>
                             <?php endif; ?>

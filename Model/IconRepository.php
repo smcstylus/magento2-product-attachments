@@ -16,10 +16,13 @@ use Magento\Framework\App\ResourceConnection;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\UrlInterface;
 use Magento\Store\Model\StoreManagerInterface;
+use SMCstylus\MainCore\Model\Icon\RemixSvg;
 
 /**
- * One uploaded image per file extension, replacing the CSS badge on the storefront. Images are small and validated
- * (png, jpg, webp only; no SVG), so they are stored publicly under pub/media/smcstylus/attachments/icons/<sha1>.<ext>.
+ * The icon of a file extension, set by hand (without a row an extension shows its default Remix icon, see IconDefaults):
+ * either an uploaded image or a Remix icon with a color. Images are small and validated (png, jpg, webp only; no SVG),
+ * so they are stored publicly under pub/media/smcstylus/attachments/icons/<sha1>.<ext>. A Remix icon keeps its name,
+ * color and the inline SVG MainCore extracted for it when it was saved.
  */
 class IconRepository
 {
@@ -28,13 +31,14 @@ class IconRepository
     public const MAX_SIDE = 512;
     private const TYPES = [IMAGETYPE_PNG => ['png', 'image/png'], IMAGETYPE_JPEG => ['jpg', 'image/jpeg'], IMAGETYPE_WEBP => ['webp', 'image/webp']];
 
-    /** @var array<string, string>|null ext => relative path, one query per request */
-    private ?array $paths = null;
+    /** @var array<string, array{path: ?string, remix: ?string, color: ?string, svg: ?string}>|null ext => row, one query per request */
+    private ?array $rows = null;
 
     public function __construct(
         private readonly ResourceConnection $resource,
         private readonly DirectoryList $directoryList,
-        private readonly StoreManagerInterface $storeManager
+        private readonly StoreManagerInterface $storeManager,
+        private readonly RemixSvg $remixSvg
     ) {
     }
 
@@ -49,7 +53,7 @@ class IconRepository
         return $ext;
     }
 
-    /** @return array<string, string> extension => public image URL */
+    /** @return array<string, string> extension => public image URL (uploaded images only) */
     public function getMap(): array
     {
         $base = rtrim($this->storeManager->getStore()->getBaseUrl(UrlInterface::URL_TYPE_MEDIA), '/') . '/';
@@ -57,12 +61,19 @@ class IconRepository
         return array_map(static fn(string $p) => $base . $p, $this->paths());
     }
 
-    /** @return list<array{extension: string, path: string, updated: int}> */
+    /** @return array<string, array{path: ?string, remix: ?string, color: ?string, svg: ?string}> every icon set by hand, by extension */
+    public function getRows(): array
+    {
+        return $this->rows();
+    }
+
+    /** @return list<array{extension: string, path: ?string, remix: ?string, color: ?string, updated: int}> */
     public function getList(): array
     {
         $out = [];
-        foreach ($this->paths() as $ext => $path) {
-            $out[] = ['extension' => $ext, 'path' => $path, 'updated' => (int)@filemtime($this->mediaRoot() . '/' . $path)];
+        foreach ($this->rows() as $ext => $r) {
+            $out[] = ['extension' => $ext, 'path' => $r['path'], 'remix' => $r['remix'], 'color' => $r['color'],
+                'updated' => $r['path'] !== null ? (int)@filemtime($this->mediaRoot() . '/' . $r['path']) : 0];
         }
 
         return $out;
@@ -70,7 +81,32 @@ class IconRepository
 
     public function has(string $ext): bool
     {
-        return isset($this->paths()[self::normalize($ext)]);
+        return isset($this->rows()[self::normalize($ext)]);
+    }
+
+    /** Sets (or replaces) the extension's icon to a Remix icon: the name must exist, the color is #rrggbb. Replaces an uploaded image. */
+    public function saveIcon(string $ext, string $name, string $color): void
+    {
+        $ext = self::normalize($ext);
+        $name = (string)preg_replace('/^ri-/', '', strtolower(trim($name)));
+        $color = strtolower(trim($color));
+        $svg = $this->remixSvg->get($name);
+        if ($svg === null) {
+            throw new LocalizedException(__('Choose a Remix icon from the list.'));
+        }
+        if (!preg_match(IconDefaults::COLOR, $color)) {
+            throw new LocalizedException(__('The color must look like #d93a2f.'));
+        }
+        $this->locked(function () use ($ext, $name, $color, $svg): void {
+            $old = $this->paths()[$ext] ?? null;
+            $this->resource->getConnection()->insertOnDuplicate(
+                $this->table(),
+                ['extension' => $ext, 'path' => null, 'remix' => $name, 'color' => $color, 'svg' => $svg],
+                ['path', 'remix', 'color', 'svg']
+            );
+            $this->rows = null;
+            $old !== null && $this->dropFile($old);
+        });
     }
 
     /** Validates the image, re-encodes it, stores it and sets (or replaces) the icon of the extension. */
@@ -93,8 +129,12 @@ class IconRepository
                 throw new LocalizedException(__('The icon could not be stored.'));
             }
             $old = $this->paths()[$ext] ?? null;
-            $this->resource->getConnection()->insertOnDuplicate($this->table(), ['extension' => $ext, 'path' => $rel], ['path']);
-            $this->paths = null;
+            $this->resource->getConnection()->insertOnDuplicate(
+                $this->table(),
+                ['extension' => $ext, 'path' => $rel, 'remix' => null, 'color' => null, 'svg' => null],
+                ['path', 'remix', 'color', 'svg']
+            );
+            $this->rows = null;
             $old !== null && $old !== $rel && $this->dropFile($old);
         });
     }
@@ -103,13 +143,13 @@ class IconRepository
     {
         $ext = self::normalize($ext);
         $this->locked(function () use ($ext): void {
-            $old = $this->paths()[$ext] ?? null;
-            if ($old === null) {
+            if (!isset($this->rows()[$ext])) {
                 throw new LocalizedException(__('No icon exists for this extension.'));
             }
+            $old = $this->paths()[$ext] ?? null;
             $this->resource->getConnection()->delete($this->table(), ['extension = ?' => $ext]);
-            $this->paths = null;
-            $this->dropFile($old);
+            $this->rows = null;
+            $old !== null && $this->dropFile($old);
         });
     }
 
@@ -120,7 +160,7 @@ class IconRepository
         if ((int)$db->fetchOne('SELECT GET_LOCK(?, 10)', ['smcatt_icons']) !== 1) {
             throw new LocalizedException(__('The icons are being changed by someone else. Try again.'));
         }
-        $this->paths = null; // fresh read inside the lock
+        $this->rows = null; // fresh read inside the lock
         try {
             $work();
         } finally {
@@ -184,12 +224,30 @@ class IconRepository
         return $type[0];
     }
 
-    /** @return array<string, string> */
+    /** @return array<string, string> extension => stored image path, for the rows that have one */
     private function paths(): array
     {
-        return $this->paths ??= array_filter(array_map('strval', $this->resource->getConnection()->fetchPairs(
-            $this->resource->getConnection()->select()->from($this->table(), ['extension', 'path'])->order('extension')
-        )), [self::class, 'safe']);
+        return array_filter(array_map(static fn(array $r) => $r['path'], $this->rows()), static fn($p) => $p !== null);
+    }
+
+    /** @return array<string, array{path: ?string, remix: ?string, color: ?string, svg: ?string}> */
+    private function rows(): array
+    {
+        if ($this->rows === null) {
+            $this->rows = [];
+            $db = $this->resource->getConnection();
+            foreach ($db->fetchAll($db->select()->from($this->table(), ['extension', 'path', 'remix', 'color', 'svg'])->order('extension')) as $r) {
+                // a stored path is trusted only inside the icons folder; a stored color and name only in their exact shape
+                $this->rows[(string)$r['extension']] = [
+                    'path' => $r['path'] !== null && self::safe((string)$r['path']) ? (string)$r['path'] : null,
+                    'remix' => $r['remix'] !== null && preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', (string)$r['remix']) ? (string)$r['remix'] : null,
+                    'color' => $r['color'] !== null && preg_match(IconDefaults::COLOR, (string)$r['color']) ? (string)$r['color'] : null,
+                    'svg' => $r['svg'] !== null ? (string)$r['svg'] : null,
+                ];
+            }
+        }
+
+        return $this->rows;
     }
 
     /** The shared file goes only when no extension uses it any more (same image content = same name). */

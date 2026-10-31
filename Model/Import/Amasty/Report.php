@@ -19,7 +19,7 @@ class Report
     /** @var array<string, int> */
     public array $count = [
         'files' => 0, 'created' => 0, 'already' => 0, 'products' => 0, 'store_rows' => 0, 'amasty_store_rows' => 0,
-        'downloads' => 0, 'downloads_orphan' => 0, 'icons' => 0, 'category_links_skipped' => 0,
+        'downloads' => 0, 'downloads_orphan' => 0, 'category_links_skipped' => 0,
     ];
     /** @var string[] */
     public array $dedupes = [];
@@ -37,8 +37,6 @@ class Report
     public array $review = [];
     /** @var array<int, string> amasty file id => download row count that does not match the Amasty report */
     public array $mismatch = [];
-    /** @var string[] */
-    public array $iconErrors = [];
     /** @var ?bool null = not checked */
     public ?bool $readOnly = null;
     /** @var string[] */
@@ -47,7 +45,7 @@ class Report
     /** true when something needs attention: the command exits non-zero */
     public function hasProblems(): bool
     {
-        return !$this->available || $this->readOnly === false || $this->failed || $this->missing || $this->iconErrors || $this->mismatch;
+        return !$this->available || $this->readOnly === false || $this->failed || $this->missing || $this->mismatch;
     }
 
     public function text(): string
@@ -61,7 +59,6 @@ class Report
         $l[] = sprintf('Products linked:  %d', $c['products']);
         $l[] = sprintf('Store rows:       %d in Amasty -> %d explicit values in the module (store 0 + differences only)', $c['amasty_store_rows'], $c['store_rows']);
         $l[] = sprintf('Downloads:        %d %s (%d without a file, skipped)', $c['downloads'], $this->dryRun ? 'to import' : 'imported', $c['downloads_orphan']);
-        $l[] = sprintf('Icons:            %d %s', $c['icons'], $this->dryRun ? 'to import' : 'imported');
         $l[] = sprintf('Skipped:          %d category links (category 0 or unused, never imported)', $c['category_links_skipped']);
         $l[] = sprintf('Dedupes:          %s', $this->dedupes ? implode('; ', $this->dedupes) : 'none');
         $l[] = sprintf('Validation:       %d file(s) imported INACTIVE with needs_review', count($this->invalid));
@@ -89,9 +86,6 @@ class Report
         }
         foreach ($this->warnings as $w) {
             $l[] = 'Warning: ' . $w;
-        }
-        foreach ($this->iconErrors as $e) {
-            $l[] = 'Icon not imported: ' . $e;
         }
         foreach ($this->notes as $n) {
             $l[] = 'Note: ' . $n;

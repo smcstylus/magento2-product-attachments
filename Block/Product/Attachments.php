@@ -19,7 +19,7 @@ use Magento\Framework\Registry;
 use Magento\Framework\View\Element\Template;
 use Magento\Framework\View\Element\Template\Context;
 use SMCstylus\ProductAttachments\Model\Config;
-use SMCstylus\ProductAttachments\Model\IconRepository;
+use SMCstylus\ProductAttachments\Model\IconRenderer;
 use SMCstylus\ProductAttachments\Model\ProductFiles;
 
 /**
@@ -39,7 +39,7 @@ class Attachments extends Template implements IdentityInterface
         protected readonly ProductFiles $files,
         protected readonly Config $config,
         protected readonly HttpContext $httpContext,
-        private readonly IconRepository $icons,
+        private readonly IconRenderer $iconRenderer,
         array $data = []
     ) {
         parent::__construct($context, $data);
@@ -87,10 +87,10 @@ class Attachments extends Template implements IdentityInterface
         return $this->config->isShowIcon((int)$this->_storeManager->getStore()->getId());
     }
 
-    /** Uploaded icon of the extension, or '' (the template then shows the CSS badge). One query per request. */
-    public function iconUrl(string $ext): string
+    /** Ready-to-print icon markup of the extension ('link' for an external link): see IconRenderer. */
+    public function icon(string $ext): string
     {
-        return $this->icons->getMap()[strtolower($ext)] ?? '';
+        return $this->iconRenderer->html($ext);
     }
 
     public function showSize(): bool

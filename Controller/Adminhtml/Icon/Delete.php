@@ -37,7 +37,7 @@ class Delete extends Action implements HttpPostActionInterface
         try {
             $this->icons->delete((string)$this->getRequest()->getParam('extension'));
             $this->cleaner->cleanAll();
-            $this->messageManager->addSuccessMessage(__('The icon was deleted.'));
+            $this->messageManager->addSuccessMessage(__('The icon is back to the default.'));
         } catch (LocalizedException $e) {
             $this->messageManager->addErrorMessage($e->getMessage());
         } catch (\Throwable $e) {
