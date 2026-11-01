@@ -22,16 +22,10 @@
     </table>
     <p data-bind="visible: !rows().length, text: texts.none"></p>
 
-    <div class="admin__field" style="position:relative;margin-top:1.5rem">
+    <div class="admin__field" style="margin-top:1.5rem">
         <label class="admin__field-label" data-bind="text: texts.search"></label>
-        <div class="admin__field-control">
-            <input type="text" class="admin__control-text" autocomplete="off" data-bind="textInput: query, event: {keydown: keydown}"/>
-            <ul class="smcatt-pf-results" data-bind="visible: results().length || searched()" style="list-style:none;margin:2px 0 0;padding:0;border:1px solid #adadad;background:#fff;max-width:36rem">
-                <!-- ko foreach: results -->
-                <li style="padding:.5rem 1rem;cursor:pointer;border-bottom:1px solid #eee" data-bind="click: $parent.pick.bind($parent), text: label + ' (' + code + ', ' + ext + ')'"></li>
-                <!-- /ko -->
-                <li style="padding:.5rem 1rem;color:#777" data-bind="visible: searched() && !results().length, text: texts.noResults"></li>
-            </ul>
+        <div class="admin__field-control" style="position:relative">
+            <input type="text" class="admin__control-text" data-bind="afterRender: attachSearch"/>
         </div>
     </div>
 

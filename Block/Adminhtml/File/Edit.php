@@ -212,7 +212,6 @@ class Edit extends Template
             'maxBytes' => $this->uploadLimitBytes(),
             'texts' => [
                 'tooBig' => (string)__('The file is larger than %1 MB.', round($this->uploadLimitBytes() / 1048576, 2)),
-                'noResults' => (string)__('No product found.'),
                 'remove' => (string)__('Remove'),
                 'deleteTitle' => (string)__('Delete file'),
                 'deleteMessage' => (string)__('Delete this file and its stored copy? Product pages will stop showing it.'),

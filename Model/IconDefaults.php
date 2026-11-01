@@ -11,6 +11,8 @@ declare(strict_types=1);
 
 namespace SMCstylus\ProductAttachments\Model;
 
+use SMCstylus\MainCore\Model\Icon\IconMarkup;
+
 /**
  * The Remix icon (fill variant) and color an extension shows when nobody set its icon by hand. Only names and
  * colors live here; the drawing comes from MainCore's RemixSvg when the page is built.
@@ -18,7 +20,7 @@ namespace SMCstylus\ProductAttachments\Model;
 class IconDefaults
 {
     /** A stored or posted color: lower-case #rrggbb. */
-    public const COLOR = '/^#[0-9a-f]{6}$/D';
+    public const COLOR = IconMarkup::COLOR;
 
     /** Key of the icon for every extension not listed, and for external links. */
     public const OTHER = 'other';

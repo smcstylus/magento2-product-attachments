@@ -20,7 +20,9 @@
     <body>
         <referenceContainer name="content">
             <block class="SMCstylus\ProductAttachments\Block\Adminhtml\Icon\Index" name="smcattachments_icons"
-                   template="SMCstylus_ProductAttachments::icon/index.phtml"/>
+                   template="SMCstylus_ProductAttachments::icon/index.phtml">
+                <block class="SMCstylus\MainCore\Block\Adminhtml\IconField" name="smcattachments_icon_field"/>
+            </block>
         </referenceContainer>
     </body>
 </page>

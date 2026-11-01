@@ -11,25 +11,21 @@ declare(strict_types=1);
 
 namespace SMCstylus\ProductAttachments\Model;
 
-use Magento\Framework\UrlInterface;
-use Magento\Store\Model\StoreManagerInterface;
+use SMCstylus\MainCore\Model\Icon\IconMarkup;
 use SMCstylus\MainCore\Model\Icon\RemixSvg;
 
 /**
  * The icon of a file extension as ready-to-print HTML, the same on the product tab, the widget and the account order
  * page: an uploaded image, else the picked Remix icon, else the default Remix icon of the type. Remix icons are
- * inline SVG (no icon font reaches the visitor) colored through fill; the markup is rebuilt from a checked shape, so
- * nothing stored is printed as it is.
+ * inline SVG (no icon font reaches the visitor) colored through fill, printed through MainCore's IconMarkup: only the
+ * Remix shape (IconMarkup::REMIX_SHAPE) of a stored SVG is accepted, so nothing stored is printed as it is.
  */
 class IconRenderer
 {
-    /** The only SVG shape printed: what MainCore's RemixSvg returns. */
-    private const SVG = '#^<svg xmlns="http://www\.w3\.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="[MmLlHhVvCcSsQqTtAaZz0-9eE.,+\s-]{1,4096}"/></svg>$#D';
-
     public function __construct(
         private readonly IconRepository $icons,
         private readonly RemixSvg $remixSvg,
-        private readonly StoreManagerInterface $storeManager
+        private readonly IconMarkup $markup
     ) {
     }
 
@@ -60,10 +56,7 @@ class IconRenderer
         if ($row === null || $row['path'] === null) {
             return '';
         }
-        $base = rtrim($this->storeManager->getStore()->getBaseUrl(UrlInterface::URL_TYPE_MEDIA), '/') . '/';
-        $url = htmlspecialchars($base . $row['path'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-
-        return '<img class="smcatt-icon-img" src="' . $url . '" alt="" width="24" height="24" loading="lazy">';
+        return $this->markup->imgHtml($row['path'], 24, 'smcatt-icon-img');
     }
 
     /**
@@ -77,7 +70,7 @@ class IconRenderer
         $row = $this->icons->getRows()[$ext] ?? null;
         [$name, $color] = IconDefaults::for($ext);
         $svg = null;
-        if ($row !== null && $row['remix'] !== null && $row['color'] !== null && $row['svg'] !== null && preg_match(self::SVG, $row['svg'])) {
+        if ($row !== null && $row['remix'] !== null && $row['color'] !== null && $row['svg'] !== null && preg_match(IconMarkup::REMIX_SHAPE, $row['svg'])) {
             $svg = $row['svg'];
             $color = $row['color'];
         }
@@ -89,6 +82,8 @@ class IconRenderer
             $name = $row['remix'];
         }
 
-        return ['name' => $name, 'color' => $color, 'svg' => str_replace('fill="currentColor"', 'fill="' . $color . '"', $svg)];
+        $html = $this->markup->svgHtml($svg, $color);
+
+        return $html === null ? null : ['name' => $name, 'color' => $color, 'svg' => $html];
     }
 }

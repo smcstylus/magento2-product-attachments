@@ -166,7 +166,6 @@ The uploaded file data is invalid.,The uploaded file data is invalid.
 The file could not be replaced. The previous file was kept.,The file could not be replaced. The previous file was kept.
 Add file,Add file
 All store views (default values),All store views (default values)
-No product found.,No product found.
 Delete file,Delete file
 Delete this file and its stored copy? Product pages will stop showing it.,Delete this file and its stored copy? Product pages will stop showing it.
 Edit,Edit
@@ -179,7 +178,6 @@ Selects the current groups except NOT LOGGED IN.,Selects the current groups exce
 Attachments,Attachments
 No files are linked to this product by hand.,No files are linked to this product by hand.
 Add an existing file: type a label or code,Add an existing file: type a label or code
-No matching files.,No matching files.
 Upload a new file,Upload a new file
 Uploading...,Uploading...
 Added by rules (read-only),Added by rules (read-only)
@@ -189,16 +187,10 @@ Ignored when the theme's tab manager controls product tabs.,Ignored when the the
 Choose an image to upload.,Choose an image to upload.
 "The icon for "".%1"" was saved.","The icon for "".%1"" was saved."
 Product Attachments - Icons,Product Attachments - Icons
-Image,Image
 Add icon,Add icon
 Updated,Updated
 Actions,Actions
 The extension must be 1 to 10 letters or digits.,The extension must be 1 to 10 letters or digits.
-The icon folder is not writable.,The icon folder is not writable.
-The icon could not be stored.,The icon could not be stored.
-The icon is larger than %1 KB.,The icon is larger than %1 KB.
-"The icon must be a PNG, JPG or WebP image.","The icon must be a PNG, JPG or WebP image."
-The icon must be at most %1 x %1 pixels.,The icon must be at most %1 x %1 pixels.
 No icon exists for this extension.,No icon exists for this extension.
 The icons are being changed by someone else. Try again.,The icons are being changed by someone else. Try again.
 The icon could not be saved. See the log.,The icon could not be saved. See the log.
@@ -440,9 +432,9 @@ Always refused,Always refused
 "A file whose content does not match its extension, an empty file, a file above the maximum size, and a txt or csv file that contains script, PHP or HTML tags.","A file whose content does not match its extension, an empty file, a file above the maximum size, and a txt or csv file that contains script, PHP or HTML tags."
 "To change the list or the size, go to Stores > Configuration > SMCstylus > Product Attachments > Uploads (Allowed Extensions, Maximum File Size). You can remove types from the list at any time. A type can be added only if the module knows how to check its content; any other type, for example mp4 or rtf, is refused even when it is in the list (it fails closed). The PHP and web server upload limits still apply on top of the maximum size.","To change the list or the size, go to Stores > Configuration > SMCstylus > Product Attachments > Uploads (Allowed Extensions, Maximum File Size). You can remove types from the list at any time. A type can be added only if the module knows how to check its content; any other type, for example mp4 or rtf, is refused even when it is in the list (it fails closed). The PHP and web server upload limits still apply on top of the maximum size."
 3. Allowed files,3. Allowed files
-"The product edit page has an Attachments section (for administrators who may edit files). It lists the files of the product with their position, lets you remove one, add an existing file by searching it, or upload a new one. Changes are saved with the product. A file uploaded here exists at once as an active file even if you leave the product without saving; it is then simply not linked to any product.","The product edit page has an Attachments section (for administrators who may edit files). It lists the files of the product with their position, lets you remove one, add an existing file by searching it, or upload a new one. Changes are saved with the product. A file uploaded here exists at once as an active file even if you leave the product without saving; it is then simply not linked to any product."
+"The product edit page has a SMCstylus Tools – Product Attachments section (for administrators who may edit files). It lists the files of the product with their position, lets you remove one, add an existing file by searching it, or upload a new one. Changes are saved with the product. A file uploaded here exists at once as an active file even if you leave the product without saving; it is then simply not linked to any product.","The product edit page has a SMCstylus Tools – Product Attachments section (for administrators who may edit files). It lists the files of the product with their position, lets you remove one, add an existing file by searching it, or upload a new one. Changes are saved with the product. A file uploaded here exists at once as an active file even if you leave the product without saving; it is then simply not linked to any product."
 The product grid has an Attachments column with the number of distinct active files of each product (hand-made and from rules). Duplicating a product copies its hand-made file links.,The product grid has an Attachments column with the number of distinct active files of each product (hand-made and from rules). Duplicating a product copies its hand-made file links.
-4. On the product: the Attachments section,4. On the product: the Attachments section
+4. On the product: the SMCstylus Tools – Product Attachments section,4. On the product: the SMCstylus Tools – Product Attachments section
 "Sections group the files in the tab, for example Manuals and Certificates. A section has a code, a position and a title for each store view (Use default keeps the default title). Files without a section are listed first, then the sections by position. Deleting a section keeps its files; they simply become unsectioned.","Sections group the files in the tab, for example Manuals and Certificates. A section has a code, a position and a title for each store view (Use default keeps the default title). Files without a section are listed first, then the sections by position. Deleting a section keeps its files; they simply become unsectioned."
 5. Sections,5. Sections
 6. Icons,6. Icons
@@ -535,7 +527,7 @@ The per-customer limit for logged-in customers.,The per-customer limit for logge
 External links open in a new tab with `noopener noreferrer nofollow` and are marked with an arrow. Only web addresses starting with http or https are accepted.,External links open in a new tab with `noopener noreferrer nofollow` and are marked with an arrow. Only web addresses starting with http or https are accepted.
 "If the shop sits behind a country redirect (GeoIP), exclude the path `/smcfile/`, or robots and visitors are sent to another address instead of the file.","If the shop sits behind a country redirect (GeoIP), exclude the path `/smcfile/`, or robots and visitors are sent to another address instead of the file."
 15. Security notes,15. Security notes
-"The files list and form, the product Attachments section and the Help page.","The files list and form, the product Attachments section and the Help page."
+"The files list and form, the product's SMCstylus Tools – Product Attachments section and the Help page.","The files list and form, the product's SMCstylus Tools – Product Attachments section and the Help page."
 Delete files and run the mass actions.,Delete files and run the mass actions.
 "Sections, Icons, Automatic Rules","Sections, Icons, Automatic Rules"
 Each screen has its own permission.,Each screen has its own permission.
@@ -549,12 +541,9 @@ The icon is back to the default.,The icon is back to the default.
 """link"" is the icon of an external link; ""other"" is used by every extension without an icon of its own.","""link"" is the icon of an external link; ""other"" is used by every extension without an icon of its own."
 Icon source,Icon source
 Remix icon,Remix icon
-Uploaded image,Uploaded image
-Choose an icon,Choose an icon
 "Any of the 3,000+ Remix icons. The fill variants (ending in -fill) look best. Visitors get the picture inline; no icon font is loaded on the storefront.","Any of the 3,000+ Remix icons. The fill variants (ending in -fill) look best. Visitors get the picture inline; no icon font is loaded on the storefront."
-Color,Color
-The default of an extension is shown in the list below.,The default of an extension is shown in the list below.
-"PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. The image is used instead of the Remix icon until you press Use icon in the list.","PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. The image is used instead of the Remix icon until you press Use icon in the list."
+The default color of each extension is shown in the list below.,The default color of each extension is shown in the list below.
+The image is used instead of the Remix icon until you press Use icon in the list.,The image is used instead of the Remix icon until you press Use icon in the list.
 Save icon,Save icon
 Icon,Icon
 Default,Default
@@ -589,3 +578,4 @@ On the site,On the site
 Reset,Reset
 Generating…,Generating…
 Working…,Working…
+"SMCstylus Tools – Product Attachments","SMCstylus Tools – Product Attachments"

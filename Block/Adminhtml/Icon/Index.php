@@ -13,8 +13,6 @@ namespace SMCstylus\ProductAttachments\Block\Adminhtml\Icon;
 
 use Magento\Backend\Block\Template;
 use Magento\Backend\Block\Template\Context;
-use SMCstylus\MainCore\Block\Adminhtml\FormWidgets;
-use SMCstylus\MainCore\Model\IconFontProvider;
 use SMCstylus\ProductAttachments\Model\IconDefaults;
 use SMCstylus\ProductAttachments\Model\IconRenderer;
 use SMCstylus\ProductAttachments\Model\IconRepository;
@@ -25,7 +23,6 @@ class Index extends Template
         Context $context,
         private readonly IconRepository $icons,
         private readonly IconRenderer $renderer,
-        private readonly IconFontProvider $iconProvider,
         array $data = []
     ) {
         parent::__construct($context, $data);
@@ -41,6 +38,7 @@ class Index extends Template
     {
         $set = $this->icons->getRows();
         $times = array_column($this->icons->getList(), 'updated', 'extension');
+        $urls = $this->icons->getMap();
         $rows = [];
         foreach (array_unique(array_merge(array_keys(IconDefaults::MAP), array_keys($set))) as $ext) {
             $r = $set[$ext] ?? null;
@@ -60,20 +58,11 @@ class Index extends Template
                 'custom' => $r !== null && ($image || !$same),
                 'hasImage' => $image,
                 'imageHtml' => $image ? $this->renderer->imageHtml($ext) : '',
+                'imageUrl' => $urls[$ext] ?? '',
                 'updated' => $updated ? $this->formatDate((new \DateTime('@' . $updated))->format('Y-m-d H:i:s'), \IntlDateFormatter::MEDIUM, true) : '',
             ];
         }
 
         return $rows;
-    }
-
-    /** MainCore's icon browser config, limited to Remix Icon (the only set with an inline sprite). */
-    public function pickerJson(): string
-    {
-        $config = json_decode($this->getLayout()->createBlock(FormWidgets::class)->getJsConfigJson(), true) ?: [];
-        $config['fontLibraries'] = array_values(array_filter($this->iconProvider->getLibraries(), static fn(array $l) => $l['id'] === 'remix'));
-        unset($config['attributes']);
-
-        return (string)json_encode($config);
     }
 }

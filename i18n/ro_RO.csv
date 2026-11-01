@@ -166,7 +166,6 @@ The uploaded file data is invalid.,Datele fișierului încărcat sunt invalide.
 The file could not be replaced. The previous file was kept.,Fișierul nu a putut fi înlocuit. Fișierul anterior a fost păstrat.
 Add file,Adaugă fișier
 All store views (default values),Toate magazinele (valori implicite)
-No product found.,Niciun produs găsit.
 Delete file,Șterge fișierul
 Delete this file and its stored copy? Product pages will stop showing it.,Ștergi acest fișier și copia lui stocată? Paginile de produs nu îl vor mai arăta.
 Edit,Editează
@@ -179,7 +178,6 @@ Selects the current groups except NOT LOGGED IN.,"Selectează grupurile actuale,
 Attachments,Atașamente
 No files are linked to this product by hand.,Niciun fișier nu este legat manual de acest produs.
 Add an existing file: type a label or code,Adaugă un fișier existent: scrie o etichetă sau un cod
-No matching files.,Niciun fișier potrivit.
 Upload a new file,Încarcă un fișier nou
 Uploading...,Se încarcă...
 Added by rules (read-only),Adăugate de reguli (doar citire)
@@ -189,16 +187,10 @@ Ignored when the theme's tab manager controls product tabs.,Ignorat când manage
 Choose an image to upload.,Alege o imagine de încărcat.
 "The icon for "".%1"" was saved.",Pictograma pentru „.%1” a fost salvată.
 Product Attachments - Icons,Atașamente produs - Pictograme
-Image,Imagine
 Add icon,Adaugă pictogramă
 Updated,Actualizat
 Actions,Acțiuni
 The extension must be 1 to 10 letters or digits.,Extensia trebuie să aibă 1 până la 10 litere sau cifre.
-The icon folder is not writable.,Folderul pictogramelor nu poate fi scris.
-The icon could not be stored.,Pictograma nu a putut fi stocată.
-The icon is larger than %1 KB.,Pictograma este mai mare de %1 KB.
-"The icon must be a PNG, JPG or WebP image.","Pictograma trebuie să fie o imagine PNG, JPG sau WebP."
-The icon must be at most %1 x %1 pixels.,Pictograma poate avea cel mult %1 x %1 pixeli.
 No icon exists for this extension.,Nu există nicio pictogramă pentru această extensie.
 The icons are being changed by someone else. Try again.,Pictogramele sunt modificate de altcineva. Încearcă din nou.
 The icon could not be saved. See the log.,Pictograma nu a putut fi salvată. Vezi jurnalul.
@@ -440,9 +432,9 @@ Always refused,Mereu refuzate
 "A file whose content does not match its extension, an empty file, a file above the maximum size, and a txt or csv file that contains script, PHP or HTML tags.","Un fișier al cărui conținut nu corespunde extensiei, un fișier gol, un fișier peste mărimea maximă și un fișier txt sau csv care conține scripturi, PHP sau etichete HTML."
 "To change the list or the size, go to Stores > Configuration > SMCstylus > Product Attachments > Uploads (Allowed Extensions, Maximum File Size). You can remove types from the list at any time. A type can be added only if the module knows how to check its content; any other type, for example mp4 or rtf, is refused even when it is in the list (it fails closed). The PHP and web server upload limits still apply on top of the maximum size.","Lista sau mărimea se schimbă în Stores > Configuration > SMCstylus > Product Attachments > Uploads (Extensii permise, Mărime maximă fișier). Poți scoate tipuri din listă oricând. Un tip se poate adăuga doar dacă modulul știe să-i verifice conținutul; orice alt tip, de exemplu mp4 sau rtf, este refuzat chiar dacă e în listă (eșuează închis). Limitele de încărcare ale PHP și ale serverului web se aplică în plus peste mărimea maximă."
 3. Allowed files,3. Fișiere permise
-"The product edit page has an Attachments section (for administrators who may edit files). It lists the files of the product with their position, lets you remove one, add an existing file by searching it, or upload a new one. Changes are saved with the product. A file uploaded here exists at once as an active file even if you leave the product without saving; it is then simply not linked to any product.","Pagina de editare a produsului are o secțiune Attachments (pentru administratorii care pot edita fișiere). Ea listează fișierele produsului cu poziția lor, permite eliminarea unuia, adăugarea unui fișier existent prin căutare sau încărcarea unuia nou. Modificările se salvează odată cu produsul. Un fișier încărcat aici există imediat ca fișier activ chiar dacă pleci fără să salvezi produsul; atunci pur și simplu nu e legat de niciun produs."
+"The product edit page has a SMCstylus Tools – Product Attachments section (for administrators who may edit files). It lists the files of the product with their position, lets you remove one, add an existing file by searching it, or upload a new one. Changes are saved with the product. A file uploaded here exists at once as an active file even if you leave the product without saving; it is then simply not linked to any product.","Pagina de editare a produsului are o secțiune SMCstylus Tools – Product Attachments (pentru administratorii care pot edita fișiere). Ea listează fișierele produsului cu poziția lor, permite eliminarea unuia, adăugarea unui fișier existent prin căutare sau încărcarea unuia nou. Modificările se salvează odată cu produsul. Un fișier încărcat aici există imediat ca fișier activ chiar dacă pleci fără să salvezi produsul; atunci pur și simplu nu e legat de niciun produs."
 The product grid has an Attachments column with the number of distinct active files of each product (hand-made and from rules). Duplicating a product copies its hand-made file links.,Grila de produse are o coloană Attachments cu numărul de fișiere active distincte ale fiecărui produs (manuale și din reguli). Duplicarea unui produs copiază legăturile manuale cu fișiere.
-4. On the product: the Attachments section,4. La produs: secțiunea Attachments
+4. On the product: the SMCstylus Tools – Product Attachments section,4. La produs: secțiunea SMCstylus Tools – Product Attachments
 "Sections group the files in the tab, for example Manuals and Certificates. A section has a code, a position and a title for each store view (Use default keeps the default title). Files without a section are listed first, then the sections by position. Deleting a section keeps its files; they simply become unsectioned.","Secțiunile grupează fișierele din tab, de exemplu Manuale și Certificate. O secțiune are un cod, o poziție și un titlu pentru fiecare vizualizare de magazin (Folosește valoarea implicită păstrează titlul implicit). Fișierele fără secțiune apar primele, apoi secțiunile după poziție. Ștergerea unei secțiuni păstrează fișierele; ele rămân pur și simplu fără secțiune."
 5. Sections,5. Secțiuni
 6. Icons,6. Iconițe
@@ -535,7 +527,7 @@ The per-customer limit for logged-in customers.,Limita pe client pentru clienți
 External links open in a new tab with `noopener noreferrer nofollow` and are marked with an arrow. Only web addresses starting with http or https are accepted.,Linkurile externe se deschid într-un tab nou cu `noopener noreferrer nofollow` și sunt marcate cu o săgeată. Se acceptă doar adrese web care încep cu http sau https.
 "If the shop sits behind a country redirect (GeoIP), exclude the path `/smcfile/`, or robots and visitors are sent to another address instead of the file.","Dacă magazinul este în spatele unei redirecționări pe țară (GeoIP), exclude calea `/smcfile/`, altfel roboții și vizitatorii sunt trimiși la altă adresă în loc de fișier."
 15. Security notes,15. Note de securitate
-"The files list and form, the product Attachments section and the Help page.","Lista și formularul de fișiere, secțiunea Attachments a produsului și pagina Ajutor."
+"The files list and form, the product's SMCstylus Tools – Product Attachments section and the Help page.","Lista și formularul de fișiere, secțiunea SMCstylus Tools – Product Attachments a produsului și pagina Ajutor."
 Delete files and run the mass actions.,Șterge fișiere și rulează acțiunile în masă.
 "Sections, Icons, Automatic Rules","Secțiuni, iconițe, reguli automate"
 Each screen has its own permission.,Fiecare ecran are permisiunea lui.
@@ -549,12 +541,9 @@ The icon is back to the default.,Pictograma a revenit la cea implicită.
 """link"" is the icon of an external link; ""other"" is used by every extension without an icon of its own.",„link” este pictograma unui link extern; „other” se folosește pentru orice extensie fără pictogramă proprie.
 Icon source,Sursa pictogramei
 Remix icon,Pictogramă Remix
-Uploaded image,Imagine încărcată
-Choose an icon,Alege o pictogramă
 "Any of the 3,000+ Remix icons. The fill variants (ending in -fill) look best. Visitors get the picture inline; no icon font is loaded on the storefront.",Oricare dintre cele peste 3.000 de pictograme Remix. Variantele fill (care se termină în -fill) arată cel mai bine. Vizitatorii primesc imaginea direct în pagină; în magazin nu se încarcă niciun font de pictograme.
-Color,Culoare
-The default of an extension is shown in the list below.,Culoarea implicită a unei extensii apare în lista de mai jos.
-"PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. The image is used instead of the Remix icon until you press Use icon in the list.","PNG, JPG sau WebP, până la 512 KB și 512 x 512 pixeli. Imaginea se folosește în locul pictogramei Remix până apeși Folosește pictograma în listă."
+The default color of each extension is shown in the list below.,Culoarea implicită a unei extensii apare în lista de mai jos.
+The image is used instead of the Remix icon until you press Use icon in the list.,Imaginea se folosește în locul pictogramei Remix până apeși Folosește pictograma în listă.
 Save icon,Salvează pictograma
 Icon,Pictogramă
 Default,Implicit
@@ -589,3 +578,4 @@ On the site,Pe site
 Reset,Resetează
 Generating…,Se generează…
 Working…,Se lucrează…
+"SMCstylus Tools – Product Attachments","SMCstylus Tools – Atașamente produse"

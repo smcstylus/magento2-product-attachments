@@ -43,7 +43,7 @@ class Save extends Action implements HttpPostActionInterface
                 throw new LocalizedException(__('An icon for ".%1" already exists. Use Change in the list.', $ext));
             }
             if ((string)$req->getParam('kind') === 'image') {
-                $file = $_FILES['icon'] ?? null;
+                $file = $_FILES['image'] ?? null;
                 $err = is_array($file) ? ($file['error'] ?? UPLOAD_ERR_NO_FILE) : UPLOAD_ERR_NO_FILE;
                 if ($err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE) {
                     throw new LocalizedException(__('The file is larger than the server upload limit.'));
@@ -51,7 +51,7 @@ class Save extends Action implements HttpPostActionInterface
                 if (!is_array($file) || $err !== UPLOAD_ERR_OK || !is_uploaded_file((string)$file['tmp_name'])) {
                     throw new LocalizedException(__('Choose an image to upload.'));
                 }
-                // a PNG drawn by the icons page says which Remix icon and color it came from
+                // a PNG drawn by the icon field or a row's Generate PNG says which Remix icon and color it came from
                 $drawn = (bool)$req->getParam('generated');
                 $this->icons->save($ext, (string)$file['tmp_name'], $drawn ? (string)$req->getParam('remix') : null, $drawn ? (string)$req->getParam('color') : null);
             } else {

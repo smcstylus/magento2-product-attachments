@@ -7,8 +7,9 @@
 define([
     'jquery',
     'ko',
-    'Magento_Ui/js/form/element/abstract'
-], function ($, ko, Abstract) {
+    'Magento_Ui/js/form/element/abstract',
+    'SMCstylus_MainCore/js/autocomplete'
+], function ($, ko, Abstract, autocomplete) {
     'use strict';
 
     return Abstract.extend({
@@ -26,13 +27,8 @@ define([
         initialize: function () {
             this._super();
             this.rows = ko.observableArray(this.items.map(this._row.bind(this)));
-            this.results = ko.observableArray([]);
-            this.searched = ko.observable(false);
             this.busy = ko.observable(false);
             this.error = ko.observable('');
-            this.query = ko.observable('');
-            this._timer = null;
-            this.query.subscribe(this._search.bind(this));
 
             return this;
         },
@@ -68,35 +64,20 @@ define([
             this._sync();
         },
 
-        pick: function (item) {
-            this._add(item);
-            this.results([]);
-            this.searched(false);
-            this.query('');
-        },
-
-        _search: function (q) {
+        // afterRender of the search box: MainCore's autocomplete (keyboard, stale answers, Enter never submits the form)
+        attachSearch: function (input) {
             var self = this;
 
-            clearTimeout(this._timer);
-            q = (q || '').trim();
-            if (q.length < 2) {
-                this.results([]);
-                this.searched(false);
-
-                return;
-            }
-            this._timer = setTimeout(function () {
-                $.getJSON(self.findUrl, {q: q, isAjax: true}).done(function (list) {
-                    self.results(list);
-                    self.searched(true);
-                });
-            }, 250);
-        },
-
-        // Enter in the search box must not submit the product form
-        keydown: function (data, e) {
-            return e.key !== 'Enter';
+            autocomplete(input, {
+                url: this.findUrl,
+                render: function (item) {
+                    return item.label + ' (' + item.code + ', ' + item.ext + ')';
+                },
+                onPick: function (item) {
+                    self._add(item);
+                    input.value = '';
+                }
+            });
         },
 
         upload: function (data, e) {

@@ -38,7 +38,7 @@ A product page needs its datasheets, manuals and certificates, but a plain file 
 
 - Magento Open Source / Adobe Commerce 2.4.6 or later (tested up to 2.4.6-p15)
 - PHP 8.1 – 8.4 (tested on 8.1)
-- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.15.0 or later
+- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.20.0 or later
 - Magento's catalog, customer and rule modules, which ship with Magento
 - No other module is required. Amasty Product Attachments is optional and is never modified.
 
@@ -77,11 +77,11 @@ A file is stored once and shown on any number of products. Upload a file or ente
 
 <sub>The file form: per store view values, customer groups and the products picker.</sub>
 
-On the product edit page an **Attachments** section lists the files of the product, lets you add an existing file by search or upload a new one, and sets their order.
+On the product edit page a **SMCstylus Tools – Product Attachments** section lists the files of the product, lets you add an existing file by search or upload a new one, and sets their order.
 
-<a href="media/readme/product-admin-section.png"><img src="media/readme/product-admin-section.png" alt="The Attachments section on the product edit page" width="900"></a>
+<a href="media/readme/product-admin-section.png"><img src="media/readme/product-admin-section.png" alt="The SMCstylus Tools – Product Attachments section on the product edit page" width="900"></a>
 
-<sub>The Attachments section of a product.</sub>
+<sub>The SMCstylus Tools – Product Attachments section of a product.</sub>
 
 ### Allowed files
 
@@ -89,7 +89,7 @@ By default: pdf, doc, docx, xls, xlsx, ppt, pptx, odt, ods, txt, csv, jpg, jpeg,
 
 ### Sections and icons
 
-Sections group files in the tab (code, position, title per store view). Every file extension has an icon: by default a Remix Icon (fill variant) in a color that fits the type (pdf red, Word blue, Excel green, PowerPoint orange, images purple, and so on), drawn inline in the page so visitors load no icon font. On the Icons page you can pick any other Remix icon and color for an extension, or upload an image (validated and re-encoded). "Generate PNG" turns an icon into a 128 x 128 PNG in its current color; the PNG and the Remix icon are both kept and "Use PNG" / "Use icon" switches between them. Needs SMCstylus Main Core 1.15.0 or newer.
+Sections group files in the tab (code, position, title per store view). Every file extension has an icon: by default a Remix Icon (fill variant) in a color that fits the type (pdf red, Word blue, Excel green, PowerPoint orange, images purple, and so on), drawn inline in the page so visitors load no icon font. On the Icons page you can pick any other Remix icon and color for an extension, or upload an image (validated and re-encoded). "Generate PNG" turns an icon into a 128 x 128 PNG in its current color; the PNG and the Remix icon are both kept and "Use PNG" / "Use icon" switches between them. The icon field, the image checks and the icon markup are Main Core's shared icon kit (Main Core 1.20.0 or newer).
 
 <a href="media/readme/icons-admin.png"><img src="media/readme/icons-admin.png" alt="The Icons page with the default icon and color of every extension" width="900"></a>
 

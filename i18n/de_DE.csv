@@ -166,7 +166,6 @@ The uploaded file data is invalid.,Die Daten der hochgeladenen Datei sind ungül
 The file could not be replaced. The previous file was kept.,Die Datei konnte nicht ersetzt werden. Die vorherige Datei wurde behalten.
 Add file,Datei hinzufügen
 All store views (default values),Alle Store-Views (Standardwerte)
-No product found.,Kein Produkt gefunden.
 Delete file,Datei löschen
 Delete this file and its stored copy? Product pages will stop showing it.,Diese Datei und ihre gespeicherte Kopie löschen? Produktseiten zeigen sie dann nicht mehr an.
 Edit,Bearbeiten
@@ -179,7 +178,6 @@ Selects the current groups except NOT LOGGED IN.,Wählt die aktuellen Gruppen au
 Attachments,Anhänge
 No files are linked to this product by hand.,Diesem Produkt sind keine Dateien manuell zugeordnet.
 Add an existing file: type a label or code,Vorhandene Datei hinzufügen: Bezeichnung oder Code eingeben
-No matching files.,Keine passenden Dateien.
 Upload a new file,Neue Datei hochladen
 Uploading...,Wird hochgeladen...
 Added by rules (read-only),Durch Regeln hinzugefügt (schreibgeschützt)
@@ -189,16 +187,10 @@ Ignored when the theme's tab manager controls product tabs.,"Wird ignoriert, wen
 Choose an image to upload.,Wählen Sie ein Bild zum Hochladen.
 "The icon for "".%1"" was saved.",Das Symbol für „.%1“ wurde gespeichert.
 Product Attachments - Icons,Produktanhänge - Symbole
-Image,Bild
 Add icon,Symbol hinzufügen
 Updated,Aktualisiert
 Actions,Aktionen
 The extension must be 1 to 10 letters or digits.,Die Endung muss aus 1 bis 10 Buchstaben oder Ziffern bestehen.
-The icon folder is not writable.,Der Symbolordner ist nicht beschreibbar.
-The icon could not be stored.,Das Symbol konnte nicht gespeichert werden.
-The icon is larger than %1 KB.,Das Symbol ist größer als %1 KB.
-"The icon must be a PNG, JPG or WebP image.","Das Symbol muss ein PNG-, JPG- oder WebP-Bild sein."
-The icon must be at most %1 x %1 pixels.,Das Symbol darf höchstens %1 x %1 Pixel groß sein.
 No icon exists for this extension.,Für diese Endung existiert kein Symbol.
 The icons are being changed by someone else. Try again.,Die Symbole werden gerade von jemand anderem geändert. Bitte erneut versuchen.
 The icon could not be saved. See the log.,Das Symbol konnte nicht gespeichert werden. Siehe Protokoll.
@@ -440,9 +432,9 @@ Always refused,Immer abgelehnt
 "A file whose content does not match its extension, an empty file, a file above the maximum size, and a txt or csv file that contains script, PHP or HTML tags.","Eine Datei, deren Inhalt nicht zur Endung passt, eine leere Datei, eine Datei über der Höchstgröße sowie eine txt- oder csv-Datei mit Skript-, PHP- oder HTML-Tags."
 "To change the list or the size, go to Stores > Configuration > SMCstylus > Product Attachments > Uploads (Allowed Extensions, Maximum File Size). You can remove types from the list at any time. A type can be added only if the module knows how to check its content; any other type, for example mp4 or rtf, is refused even when it is in the list (it fails closed). The PHP and web server upload limits still apply on top of the maximum size.","Liste oder Größe ändern Sie unter Stores > Configuration > SMCstylus > Product Attachments > Uploads (Erlaubte Dateiendungen, Maximale Dateigröße). Typen lassen sich jederzeit entfernen. Ein Typ kann nur hinzugefügt werden, wenn das Modul seinen Inhalt prüfen kann; jeder andere Typ, zum Beispiel mp4 oder rtf, wird auch dann abgelehnt, wenn er in der Liste steht (er scheitert geschlossen). Die Upload-Grenzen von PHP und Webserver gelten zusätzlich zur Höchstgröße."
 3. Allowed files,3. Erlaubte Dateien
-"The product edit page has an Attachments section (for administrators who may edit files). It lists the files of the product with their position, lets you remove one, add an existing file by searching it, or upload a new one. Changes are saved with the product. A file uploaded here exists at once as an active file even if you leave the product without saving; it is then simply not linked to any product.","Die Produktbearbeitung hat einen Abschnitt Attachments (für Administratoren mit Recht zum Bearbeiten von Dateien). Er listet die Dateien des Produkts mit Position, erlaubt das Entfernen, das Hinzufügen einer vorhandenen Datei per Suche oder das Hochladen einer neuen. Änderungen werden mit dem Produkt gespeichert. Eine hier hochgeladene Datei existiert sofort als aktive Datei, auch wenn Sie das Produkt ohne Speichern verlassen; sie ist dann nur mit keinem Produkt verknüpft."
+"The product edit page has a SMCstylus Tools – Product Attachments section (for administrators who may edit files). It lists the files of the product with their position, lets you remove one, add an existing file by searching it, or upload a new one. Changes are saved with the product. A file uploaded here exists at once as an active file even if you leave the product without saving; it is then simply not linked to any product.","Die Produktbearbeitung hat einen Abschnitt SMCstylus Tools – Product Attachments (für Administratoren mit Recht zum Bearbeiten von Dateien). Er listet die Dateien des Produkts mit Position, erlaubt das Entfernen, das Hinzufügen einer vorhandenen Datei per Suche oder das Hochladen einer neuen. Änderungen werden mit dem Produkt gespeichert. Eine hier hochgeladene Datei existiert sofort als aktive Datei, auch wenn Sie das Produkt ohne Speichern verlassen; sie ist dann nur mit keinem Produkt verknüpft."
 The product grid has an Attachments column with the number of distinct active files of each product (hand-made and from rules). Duplicating a product copies its hand-made file links.,Das Produktraster hat eine Spalte Attachments mit der Zahl der verschiedenen aktiven Dateien je Produkt (manuell und aus Regeln). Beim Duplizieren eines Produkts werden seine manuellen Dateiverknüpfungen kopiert.
-4. On the product: the Attachments section,4. Am Produkt: der Abschnitt Attachments
+4. On the product: the SMCstylus Tools – Product Attachments section,4. Am Produkt: der Abschnitt SMCstylus Tools – Product Attachments
 "Sections group the files in the tab, for example Manuals and Certificates. A section has a code, a position and a title for each store view (Use default keeps the default title). Files without a section are listed first, then the sections by position. Deleting a section keeps its files; they simply become unsectioned.","Abschnitte gruppieren die Dateien im Tab, zum Beispiel Anleitungen und Zertifikate. Ein Abschnitt hat einen Code, eine Position und für jede Store View einen Titel (Standardwert verwenden behält den Standardtitel). Dateien ohne Abschnitt stehen zuerst, danach die Abschnitte nach Position. Das Löschen eines Abschnitts behält seine Dateien; sie haben dann nur keinen Abschnitt mehr."
 5. Sections,5. Abschnitte
 6. Icons,6. Symbole
@@ -535,7 +527,7 @@ The per-customer limit for logged-in customers.,Die Begrenzung pro Kunde für an
 External links open in a new tab with `noopener noreferrer nofollow` and are marked with an arrow. Only web addresses starting with http or https are accepted.,"Externe Links öffnen sich in einem neuen Tab mit `noopener noreferrer nofollow` und sind mit einem Pfeil markiert. Es werden nur Webadressen akzeptiert, die mit http oder https beginnen."
 "If the shop sits behind a country redirect (GeoIP), exclude the path `/smcfile/`, or robots and visitors are sent to another address instead of the file.","Steht der Shop hinter einer Länder-Weiterleitung (GeoIP), schließen Sie den Pfad `/smcfile/` aus, sonst werden Roboter und Besucher statt zur Datei auf eine andere Adresse geleitet."
 15. Security notes,15. Sicherheitshinweise
-"The files list and form, the product Attachments section and the Help page.","Dateiliste und -formular, den Produktabschnitt Attachments und die Hilfeseite."
+"The files list and form, the product's SMCstylus Tools – Product Attachments section and the Help page.","Dateiliste und -formular, den Produktabschnitt SMCstylus Tools – Product Attachments und die Hilfeseite."
 Delete files and run the mass actions.,Dateien löschen und Massenaktionen ausführen.
 "Sections, Icons, Automatic Rules","Abschnitte, Symbole, Automatische Regeln"
 Each screen has its own permission.,Jeder Bildschirm hat seine eigene Berechtigung.
@@ -549,12 +541,9 @@ The icon is back to the default.,Das Symbol ist wieder das Standardsymbol.
 """link"" is the icon of an external link; ""other"" is used by every extension without an icon of its own.",„link“ ist das Symbol eines externen Links; „other“ gilt für jede Endung ohne eigenes Symbol.
 Icon source,Symbolquelle
 Remix icon,Remix-Symbol
-Uploaded image,Hochgeladenes Bild
-Choose an icon,Symbol wählen
 "Any of the 3,000+ Remix icons. The fill variants (ending in -fill) look best. Visitors get the picture inline; no icon font is loaded on the storefront.",Jedes der über 3.000 Remix-Symbole. Die Fill-Varianten (Endung -fill) sehen am besten aus. Besucher erhalten das Bild direkt in der Seite; im Shop wird keine Symbolschrift geladen.
-Color,Farbe
-The default of an extension is shown in the list below.,Die Standardfarbe einer Endung steht in der Liste unten.
-"PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. The image is used instead of the Remix icon until you press Use icon in the list.","PNG, JPG oder WebP, bis zu 512 KB und 512 x 512 Pixel. Das Bild wird anstelle des Remix-Symbols verwendet, bis Sie in der Liste Symbol verwenden drücken."
+The default color of each extension is shown in the list below.,Die Standardfarbe einer Endung steht in der Liste unten.
+The image is used instead of the Remix icon until you press Use icon in the list.,"Das Bild wird anstelle des Remix-Symbols verwendet, bis Sie in der Liste Symbol verwenden drücken."
 Save icon,Symbol speichern
 Icon,Symbol
 Default,Standard
@@ -589,3 +578,4 @@ On the site,Im Shop
 Reset,Zurücksetzen
 Generating…,Wird erzeugt…
 Working…,Wird ausgeführt…
+"SMCstylus Tools – Product Attachments","SMCstylus Tools – Produktanhänge"

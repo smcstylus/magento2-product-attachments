@@ -166,7 +166,6 @@ The uploaded file data is invalid.,Les données du fichier téléversé sont inv
 The file could not be replaced. The previous file was kept.,Le fichier n'a pas pu être remplacé. L'ancien fichier a été conservé.
 Add file,Ajouter un fichier
 All store views (default values),Toutes les vues de magasin (valeurs par défaut)
-No product found.,Aucun produit trouvé.
 Delete file,Supprimer le fichier
 Delete this file and its stored copy? Product pages will stop showing it.,Supprimer ce fichier et sa copie stockée ? Les pages produit ne l'afficheront plus.
 Edit,Modifier
@@ -179,7 +178,6 @@ Selects the current groups except NOT LOGGED IN.,"Sélectionne les groupes actue
 Attachments,Pièces jointes
 No files are linked to this product by hand.,Aucun fichier n'est lié manuellement à ce produit.
 Add an existing file: type a label or code,Ajouter un fichier existant : saisissez un libellé ou un code
-No matching files.,Aucun fichier correspondant.
 Upload a new file,Téléverser un nouveau fichier
 Uploading...,Téléversement...
 Added by rules (read-only),Ajoutés par des règles (lecture seule)
@@ -189,16 +187,10 @@ Ignored when the theme's tab manager controls product tabs.,Ignoré lorsque le g
 Choose an image to upload.,Choisissez une image à téléverser.
 "The icon for "".%1"" was saved.",L'icône pour « .%1 » a été enregistrée.
 Product Attachments - Icons,Pièces jointes produit - Icônes
-Image,Image
 Add icon,Ajouter une icône
 Updated,Mis à jour
 Actions,Actions
 The extension must be 1 to 10 letters or digits.,L'extension doit comporter de 1 à 10 lettres ou chiffres.
-The icon folder is not writable.,Le dossier des icônes n'est pas accessible en écriture.
-The icon could not be stored.,L'icône n'a pas pu être enregistrée.
-The icon is larger than %1 KB.,L'icône dépasse %1 Ko.
-"The icon must be a PNG, JPG or WebP image.","L'icône doit être une image PNG, JPG ou WebP."
-The icon must be at most %1 x %1 pixels.,L'icône ne peut pas dépasser %1 x %1 pixels.
 No icon exists for this extension.,Aucune icône n'existe pour cette extension.
 The icons are being changed by someone else. Try again.,Les icônes sont en cours de modification par quelqu'un d'autre. Réessayez.
 The icon could not be saved. See the log.,L'icône n'a pas pu être enregistrée. Voir le journal.
@@ -440,9 +432,9 @@ Always refused,Toujours refusés
 "A file whose content does not match its extension, an empty file, a file above the maximum size, and a txt or csv file that contains script, PHP or HTML tags.","Un fichier dont le contenu ne correspond pas à son extension, un fichier vide, un fichier au-delà de la taille maximale, et un fichier txt ou csv contenant des scripts, du PHP ou des balises HTML."
 "To change the list or the size, go to Stores > Configuration > SMCstylus > Product Attachments > Uploads (Allowed Extensions, Maximum File Size). You can remove types from the list at any time. A type can be added only if the module knows how to check its content; any other type, for example mp4 or rtf, is refused even when it is in the list (it fails closed). The PHP and web server upload limits still apply on top of the maximum size.","Pour changer la liste ou la taille : Stores > Configuration > SMCstylus > Product Attachments > Uploads (Extensions autorisées, Taille maximale du fichier). Vous pouvez retirer des types de la liste à tout moment. Un type ne peut être ajouté que si le module sait vérifier son contenu ; tout autre type, par exemple mp4 ou rtf, est refusé même s'il figure dans la liste (échec par sécurité). Les limites de téléversement de PHP et du serveur web s'appliquent en plus de la taille maximale."
 3. Allowed files,3. Fichiers autorisés
-"The product edit page has an Attachments section (for administrators who may edit files). It lists the files of the product with their position, lets you remove one, add an existing file by searching it, or upload a new one. Changes are saved with the product. A file uploaded here exists at once as an active file even if you leave the product without saving; it is then simply not linked to any product.","La page d'édition du produit a une section Attachments (pour les administrateurs autorisés à modifier les fichiers). Elle liste les fichiers du produit avec leur position, permet d'en retirer un, d'en ajouter un existant par recherche ou d'en téléverser un nouveau. Les changements sont enregistrés avec le produit. Un fichier téléversé ici existe aussitôt comme fichier actif même si vous quittez le produit sans enregistrer ; il n'est alors lié à aucun produit."
+"The product edit page has a SMCstylus Tools – Product Attachments section (for administrators who may edit files). It lists the files of the product with their position, lets you remove one, add an existing file by searching it, or upload a new one. Changes are saved with the product. A file uploaded here exists at once as an active file even if you leave the product without saving; it is then simply not linked to any product.","La page d'édition du produit a une section SMCstylus Tools – Product Attachments (pour les administrateurs autorisés à modifier les fichiers). Elle liste les fichiers du produit avec leur position, permet d'en retirer un, d'en ajouter un existant par recherche ou d'en téléverser un nouveau. Les changements sont enregistrés avec le produit. Un fichier téléversé ici existe aussitôt comme fichier actif même si vous quittez le produit sans enregistrer ; il n'est alors lié à aucun produit."
 The product grid has an Attachments column with the number of distinct active files of each product (hand-made and from rules). Duplicating a product copies its hand-made file links.,La grille des produits a une colonne Attachments avec le nombre de fichiers actifs distincts de chaque produit (manuels et issus de règles). Dupliquer un produit copie ses liens manuels vers les fichiers.
-4. On the product: the Attachments section,4. Sur le produit : la section Attachments
+4. On the product: the SMCstylus Tools – Product Attachments section,4. Sur le produit : la section SMCstylus Tools – Product Attachments
 "Sections group the files in the tab, for example Manuals and Certificates. A section has a code, a position and a title for each store view (Use default keeps the default title). Files without a section are listed first, then the sections by position. Deleting a section keeps its files; they simply become unsectioned.","Les sections regroupent les fichiers dans l'onglet, par exemple Notices et Certificats. Une section a un code, une position et un titre pour chaque vue magasin (Utiliser la valeur par défaut garde le titre par défaut). Les fichiers sans section sont listés en premier, puis les sections par position. Supprimer une section conserve ses fichiers ; ils n'ont simplement plus de section."
 5. Sections,5. Sections
 6. Icons,6. Icônes
@@ -535,7 +527,7 @@ The per-customer limit for logged-in customers.,La limite par client pour les cl
 External links open in a new tab with `noopener noreferrer nofollow` and are marked with an arrow. Only web addresses starting with http or https are accepted.,Les liens externes s'ouvrent dans un nouvel onglet avec `noopener noreferrer nofollow` et sont marqués d'une flèche. Seules les adresses web commençant par http ou https sont acceptées.
 "If the shop sits behind a country redirect (GeoIP), exclude the path `/smcfile/`, or robots and visitors are sent to another address instead of the file.","Si la boutique est derrière une redirection par pays (GeoIP), excluez le chemin `/smcfile/`, sinon robots et visiteurs sont envoyés vers une autre adresse au lieu du fichier."
 15. Security notes,15. Notes de sécurité
-"The files list and form, the product Attachments section and the Help page.","La liste et le formulaire des fichiers, la section Attachments du produit et la page Aide."
+"The files list and form, the product's SMCstylus Tools – Product Attachments section and the Help page.","La liste et le formulaire des fichiers, la section SMCstylus Tools – Product Attachments du produit et la page Aide."
 Delete files and run the mass actions.,Supprimer des fichiers et lancer les actions de masse.
 "Sections, Icons, Automatic Rules","Sections, icônes, règles automatiques"
 Each screen has its own permission.,Chaque écran a sa propre permission.
@@ -549,12 +541,9 @@ The icon is back to the default.,L'icône est revenue à celle par défaut.
 """link"" is the icon of an external link; ""other"" is used by every extension without an icon of its own.",« link » est l'icône d'un lien externe ; « other » sert à toute extension sans icône propre.
 Icon source,Source de l'icône
 Remix icon,Icône Remix
-Uploaded image,Image téléversée
-Choose an icon,Choisir une icône
 "Any of the 3,000+ Remix icons. The fill variants (ending in -fill) look best. Visitors get the picture inline; no icon font is loaded on the storefront.",N'importe laquelle des plus de 3 000 icônes Remix. Les variantes fill (se terminant par -fill) rendent le mieux. Les visiteurs reçoivent l'image directement dans la page ; aucune police d'icônes n'est chargée sur la boutique.
-Color,Couleur
-The default of an extension is shown in the list below.,La couleur par défaut d'une extension figure dans la liste ci-dessous.
-"PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. The image is used instead of the Remix icon until you press Use icon in the list.","PNG, JPG ou WebP, jusqu'à 512 Ko et 512 x 512 pixels. L'image remplace l'icône Remix jusqu'à ce que vous appuyiez sur Utiliser l'icône dans la liste."
+The default color of each extension is shown in the list below.,La couleur par défaut d'une extension figure dans la liste ci-dessous.
+The image is used instead of the Remix icon until you press Use icon in the list.,L'image remplace l'icône Remix jusqu'à ce que vous appuyiez sur Utiliser l'icône dans la liste.
 Save icon,Enregistrer l'icône
 Icon,Icône
 Default,Par défaut
@@ -589,3 +578,4 @@ On the site,Sur le site
 Reset,Réinitialiser
 Generating…,Génération…
 Working…,En cours…
+"SMCstylus Tools – Product Attachments","SMCstylus Tools – Pièces jointes produit"

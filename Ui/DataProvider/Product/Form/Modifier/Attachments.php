@@ -50,7 +50,7 @@ class Attachments extends AbstractModifier
         $lists = $this->files->adminLists((int)$this->locator->getProduct()->getId());
         $meta['smc_attachments'] = [
             'arguments' => ['data' => ['config' => [
-                'label' => __('Attachments'),
+                'label' => __('SMCstylus Tools – Product Attachments'),
                 'collapsible' => true,
                 'opened' => false,
                 'componentType' => Fieldset::NAME,
@@ -78,7 +78,6 @@ class Attachments extends AbstractModifier
                     'position' => __('Position'),
                     'remove' => __('Remove'),
                     'search' => __('Add an existing file: type a label or code'),
-                    'noResults' => __('No matching files.'),
                     'upload' => __('Upload a new file'),
                     'uploading' => __('Uploading...'),
                     'tooBig' => __('The file is larger than %1 MB.', $this->config->getMaxMb()),

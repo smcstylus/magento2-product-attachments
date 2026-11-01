@@ -99,9 +99,9 @@ class Index extends AbstractHelp
             ],
             [
                 'id' => 'product',
-                'title' => (string)__('4. On the product: the Attachments section'),
+                'title' => (string)__('4. On the product: the SMCstylus Tools – Product Attachments section'),
                 'blocks' => [
-                    ['type' => 'p', 'text' => (string)__('The product edit page has an Attachments section (for administrators who may edit files). It lists the files of the product with their position, lets you remove one, add an existing file by searching it, or upload a new one. Changes are saved with the product. A file uploaded here exists at once as an active file even if you leave the product without saving; it is then simply not linked to any product.')],
+                    ['type' => 'p', 'text' => (string)__('The product edit page has a SMCstylus Tools – Product Attachments section (for administrators who may edit files). It lists the files of the product with their position, lets you remove one, add an existing file by searching it, or upload a new one. Changes are saved with the product. A file uploaded here exists at once as an active file even if you leave the product without saving; it is then simply not linked to any product.')],
                     ['type' => 'p', 'text' => (string)__('The product grid has an Attachments column with the number of distinct active files of each product (hand-made and from rules). Duplicating a product copies its hand-made file links.')],
                 ],
             ],
@@ -287,7 +287,7 @@ class Index extends AbstractHelp
                 'title' => (string)__('16. Permissions'),
                 'blocks' => [
                     ['type' => 'table', 'head' => [(string)__('Permission'), (string)__('Allows')], 'rows' => [
-                        [(string)__('View and Edit Files'), (string)__('The files list and form, the product Attachments section and the Help page.')],
+                        [(string)__('View and Edit Files'), (string)__('The files list and form, the product\'s SMCstylus Tools – Product Attachments section and the Help page.')],
                         [(string)__('Delete Files and Mass Actions'), (string)__('Delete files and run the mass actions.')],
                         [(string)__('Sections, Icons, Automatic Rules'), (string)__('Each screen has its own permission.')],
                         [(string)__('Import and Export'), (string)__('The Import / Export page; exporting also needs the Files permission.')],

@@ -3,14 +3,17 @@
  * SMCstylus_ProductAttachments – file form behaviour: kind switch, per-store "use default",
  * customer group shortcuts, product picker, delete confirmation. Texts come from the server (config.texts).
  */
-define(['jquery', 'Magento_Ui/js/modal/confirm', 'Magento_Ui/js/modal/alert'], function ($, confirm, alert) {
+define([
+    'jquery',
+    'Magento_Ui/js/modal/confirm',
+    'Magento_Ui/js/modal/alert',
+    'SMCstylus_MainCore/js/autocomplete'
+], function ($, confirm, alert, autocomplete) {
     'use strict';
 
     return function (config, form) {
         var $form = $(form),
             texts = config.texts,
-            timer = null,
-            $results = $form.find('#smcatt-results'),
             $rows = $form.find('#smcatt-products tbody');
 
         function kind() {
@@ -77,37 +80,15 @@ define(['jquery', 'Magento_Ui/js/modal/confirm', 'Magento_Ui/js/modal/alert'], f
             $rows.append($tr);
         }
 
-        $form.find('#smcatt-search').on('input', function () {
-            var q = this.value.trim();
-
-            clearTimeout(timer);
-            if (q.length < 2) {
-                $results.prop('hidden', true).empty();
-
-                return;
-            }
-            timer = setTimeout(function () {
-                $.getJSON(config.searchUrl, {q: q, isAjax: true}).done(function (list) {
-                    $results.empty();
-                    if (!list.length) {
-                        $('<li class="none">').text(texts.noResults).appendTo($results);
-                    }
-                    list.forEach(function (p) {
-                        $('<li>').text(p.sku + ' — ' + p.name).on('click', function () {
-                            add(p);
-                            $results.prop('hidden', true).empty();
-                            $form.find('#smcatt-search').val('');
-                        }).appendTo($results);
-                    });
-                    $results.prop('hidden', false);
-                });
-            }, 250);
-        });
-
-        // Enter in the search box must not submit the form
-        $form.on('keydown', '#smcatt-search', function (e) {
-            if (e.key === 'Enter') {
-                e.preventDefault();
+        // MainCore's autocomplete: keyboard, stale answers and Enter (never submits the form) are handled there
+        autocomplete($form.find('#smcatt-search')[0], {
+            url: config.searchUrl,
+            render: function (p) {
+                return p.sku + ' — ' + p.name;
+            },
+            onPick: function (p) {
+                add(p);
+                $form.find('#smcatt-search').val('');
             }
         });
 

@@ -16,6 +16,7 @@ use Magento\Backend\App\Action\Context;
 use Magento\Framework\App\Action\HttpGetActionInterface;
 use Magento\Framework\App\ResourceConnection;
 use Magento\Framework\Controller\Result\JsonFactory;
+use SMCstylus\MainCore\Model\Db\LikeEscape;
 use SMCstylus\ProductAttachments\Model\ProductFiles;
 
 /** Existing files by label or code, for the product form picker. */
@@ -33,7 +34,7 @@ class Find extends Action implements HttpGetActionInterface
         $q = trim((string)$this->getRequest()->getParam('q'));
         $rows = [];
         if (mb_strlen($q) >= 2) {
-            $like = '%' . addcslashes($q, '%_\\') . '%';
+            $like = LikeEscape::contains($q);
             $db = $this->resource->getConnection();
             $sel = $db->select()->from(['a' => $this->resource->getTableName('smcstylus_attachment')], ['id' => 'attachment_id', 'code', 'type', 'ext', 'size'])
                 ->joinLeft(['s' => $this->resource->getTableName('smcstylus_attachment_store')], 's.attachment_id = a.attachment_id AND s.store_id = 0', ['label'])

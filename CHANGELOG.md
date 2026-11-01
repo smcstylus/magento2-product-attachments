@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.3.0] - 2026-11-01
+
+On the shared MainCore 1.20.0 icon kit and admin autocomplete; nothing changes for visitors.
+
+### Changed
+
+- The form on the Icons page is Main Core's icon field (library icon or image, with its own Generate PNG); the row actions, the table and the storefront markup are unchanged.
+- Image checks, re-encoding and storage of icon images go through Main Core's `IconImageStore`, and the icon markup through `IconMarkup` (same folder, same file names, byte-identical HTML).
+- The product search on the file form and the file search in the product form use Main Core's autocomplete (arrow keys, Enter to pick, Esc to close); `%` and `_` typed in a search match literally (`LikeEscape`).
+- The product form section is titled "SMCstylus Tools – Product Attachments"; the Help page and README use the new name.
+- Visible admin texts: an empty search now says "No matches" (was "No product found." on the file form and "No matching files." in the product form); the icon form offers "Library icon / Image" (was "Remix icon / Uploaded image") and has its own Generate PNG button; under the field the hints say that an image is used instead of the Remix icon until Use icon is pressed in the list, and that each extension's default color is shown in the list.
+- Requires SMCstylus_MainCore 1.20.0 or later.
+
 ## [1.2.0] - 2026-10-31
 
 Icons page: PNG icons next to the Remix icons.

@@ -14,6 +14,7 @@
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <update handle="smc_admin_page"/>
     <head>
+        <css src="SMCstylus_MainCore::css/autocomplete.css"/>
         <css src="SMCstylus_ProductAttachments::css/file-form.css"/>
     </head>
     <body>

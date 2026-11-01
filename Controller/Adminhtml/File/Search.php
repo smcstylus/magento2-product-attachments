@@ -16,6 +16,7 @@ use Magento\Backend\App\Action\Context;
 use Magento\Catalog\Model\ResourceModel\Product\CollectionFactory;
 use Magento\Framework\App\Action\HttpGetActionInterface;
 use Magento\Framework\Controller\Result\JsonFactory;
+use SMCstylus\MainCore\Model\Db\LikeEscape;
 
 class Search extends Action implements HttpGetActionInterface
 {
@@ -31,7 +32,7 @@ class Search extends Action implements HttpGetActionInterface
         $q = trim((string)$this->getRequest()->getParam('q'));
         $rows = [];
         if (mb_strlen($q) >= 2) {
-            $like = '%' . addcslashes($q, '%_\\') . '%';
+            $like = LikeEscape::contains($q);
             $c = $this->products->create()->addAttributeToSelect('name')->setPageSize(15)->setOrder('entity_id', 'DESC');
             $c->addAttributeToFilter([['attribute' => 'sku', 'like' => $like], ['attribute' => 'name', 'like' => $like]]);
             foreach ($c as $p) {

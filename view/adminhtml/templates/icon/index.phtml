@@ -21,7 +21,12 @@ foreach ($rows as $row) {
     // the form opens on what the extension uses now: its Remix choice (picked or the type default) and color
     $row['extension'] === $replace && $cur = $row;
 }
-$isImage = $cur['source'] === 'image';
+// MainCore's icon field (plain input names: kind, remix, color, image, generated, use_image), Remix only, no SVG
+$field = $block->getChildBlock('smcattachments_icon_field');
+$field && $field
+    ->setFieldPrefix('')->setLibraries(['remix'])->setAllowSvg(false)->setAllowUpload(true)
+    ->setValues(['kind' => $cur['source'] === 'image' ? 'image' : 'icon', 'remix' => $cur['remix'], 'color' => $cur['color'],
+        'image_url' => $cur['imageUrl'] ?? '', 'remix_svg' => $cur['svg'] ?? '']);
 ?>
 <div class="smcatt-form">
     <form id="smcatt-icon-form" method="post" autocomplete="off" enctype="multipart/form-data" action="<?= $escaper->escapeUrl($block->getUrl('smcattachments/icon/save')) ?>">
@@ -39,32 +44,10 @@ $isImage = $cur['source'] === 'image';
             <div class="admin__field">
                 <span class="admin__field-label"><span><?= $e(__('Icon source')) ?></span></span>
                 <div class="admin__field-control">
-                    <label class="smcatt-inline"><input type="radio" name="kind" value="icon" <?= $isImage ? '' : 'checked' ?> data-smcatt-kind> <?= $e(__('Remix icon')) ?></label>
-                    <label class="smcatt-inline"><input type="radio" name="kind" value="image" <?= $isImage ? 'checked' : '' ?> data-smcatt-kind> <?= $e(__('Uploaded image')) ?></label>
-                </div>
-            </div>
-            <div class="admin__field" data-smcatt-when="icon">
-                <label class="admin__field-label" for="smcatt-remix-pick"><span><?= $e(__('Remix icon')) ?></span></label>
-                <div class="admin__field-control">
-                    <input type="hidden" name="remix" id="smcatt-remix" value="<?= $at($cur['remix']) ?>">
-                    <span class="smcatt-pick-preview" id="smcatt-pick-preview" style="color:<?= $at($cur['color']) ?>"></span>
-                    <code id="smcatt-pick-name"><?= $e($cur['remix']) ?></code>
-                    <button type="button" class="action-default" id="smcatt-remix-pick"><span><?= $e(__('Choose an icon')) ?></span></button>
+                    <?= /* MainCore IconField, escaped in its template */ $block->getChildHtml('smcattachments_icon_field') ?>
                     <div class="smcatt-hint"><?= $e(__('Any of the 3,000+ Remix icons. The fill variants (ending in -fill) look best. Visitors get the picture inline; no icon font is loaded on the storefront.')) ?></div>
-                </div>
-            </div>
-            <div class="admin__field" data-smcatt-when="icon">
-                <label class="admin__field-label" for="smcatt-color"><span><?= $e(__('Color')) ?></span></label>
-                <div class="admin__field-control">
-                    <input type="color" id="smcatt-color" name="color" value="<?= $at($cur['color']) ?>">
-                    <div class="smcatt-hint"><?= $e(__('The default of an extension is shown in the list below.')) ?></div>
-                </div>
-            </div>
-            <div class="admin__field" data-smcatt-when="image">
-                <label class="admin__field-label" for="smcatt-icon"><span><?= $e(__('Image')) ?></span></label>
-                <div class="admin__field-control">
-                    <input type="file" id="smcatt-icon" name="icon" accept="image/png,image/jpeg,image/webp">
-                    <div class="smcatt-hint"><?= $e(__('PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels. The image is used instead of the Remix icon until you press Use icon in the list.')) ?></div>
+                    <div class="smcatt-hint"><?= $e(__('The image is used instead of the Remix icon until you press Use icon in the list.')) ?></div>
+                    <div class="smcatt-hint"><?= $e(__('The default color of each extension is shown in the list below.')) ?></div>
                 </div>
             </div>
         </fieldset>
@@ -144,4 +127,4 @@ $isImage = $cur['source'] === 'image';
         </tbody>
     </table>
 </div>
-<script type="text/x-magento-init"><?= /* JSON from json_encode, escaped for a script tag */ json_encode(['#smcatt-icon-form' => ['SMCstylus_ProductAttachments/js/icon-page' => json_decode($block->pickerJson(), true)]], JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<script type="text/x-magento-init"><?= /* JSON from json_encode, escaped for a script tag */ json_encode(['#smcatt-icon-form' => ['SMCstylus_ProductAttachments/js/icon-page' => new \stdClass()]], JSON_HEX_TAG | JSON_HEX_AMP) ?></script>

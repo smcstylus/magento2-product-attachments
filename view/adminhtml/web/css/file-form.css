@@ -11,15 +11,10 @@
 .smcatt-store .admin__fieldset { margin: 0; }
 .smcatt-products th, .smcatt-products td { padding: 8px 12px; text-align: left; }
 .smcatt-picker { position: relative; }
-.smcatt-results { background: #fff; border: 1px solid #ccc; box-shadow: 0 4px 12px rgba(0,0,0,.15); list-style: none; margin: 2px 0 0; max-height: 260px; overflow: auto; padding: 0; position: absolute; width: 100%; z-index: 20; }
-.smcatt-results li { cursor: pointer; padding: 8px 12px; }
-.smcatt-results li:hover, .smcatt-results li:focus { background: #f1f1f1; }
-.smcatt-results li.none { color: #6b6b6b; cursor: default; }
 .smcatt-products { margin: 8px 0 16px; width: 100%; }
 .smcatt-pos { width: 80px; }
 .smcatt-form [hidden] { display: none !important; }
 .smcatt-swatch { border: 1px solid #ccc; border-radius: 3px; display: inline-block; height: 14px; vertical-align: middle; width: 14px; }
-.smcatt-pick-preview { display: inline-block; font-size: 28px; line-height: 1; margin-right: 8px; vertical-align: middle; }
 .smcatt-products .smcatt-icon { display: inline-flex; height: 28px; width: 28px; }
 .smcatt-products .smcatt-icon svg { display: block; height: 100%; width: 100%; }
 .smcatt-sr { border: 0; clip: rect(0, 0, 0, 0); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; white-space: nowrap; width: 1px; }
