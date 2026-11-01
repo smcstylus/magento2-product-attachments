@@ -53,8 +53,11 @@ interface AttachmentInterface
     /** @return int[] customer group ids; empty = every group */
     public function getGroupIds(): array;
 
-    /** @return array<int, int> product id => position */
+    /** @return array<int, int> product id => position (the first link of each product, whatever its store view) */
     public function getProductPositions(): array;
+
+    /** @return array<int, array<int, int>> product id => store id (0 = all store views) => position */
+    public function getProductLinks(): array;
 
     /** Store value, else the default (store 0) value, else null. */
     public function resolve(string $field, int $storeId);

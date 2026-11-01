@@ -62,6 +62,92 @@ class Importer
     }
 
     /**
+     * Imports made before 1.4.0 folded the Amasty link store views into the file visibility. This puts the links of every
+     * imported file Amasty still has back on their Amasty store views (with the Amasty positions) and the visibility back
+     * to Amasty's. Labels, download names, groups, state and statistics are left as they are. Amasty is only read.
+     *
+     * @return array{files: int, changed: int}
+     */
+    public function restoreLinkStores(bool $dryRun): array
+    {
+        $db = $this->resource->getConnection();
+        $t = fn(string $n): string => $this->resource->getTableName($n);
+        $imported = $this->reader->isAvailable() ? $db->fetchPairs($db->select()->from($t('smcstylus_attachment'), ['source_id', 'attachment_id'])
+            ->where('source = ?', self::SOURCE)->where('source_id IN (?)', array_keys($this->reader->files()) ?: [0])) : [];
+        if (!$imported) {
+            return ['files' => 0, 'changed' => 0];
+        }
+        $stores = array_map('intval', $db->fetchCol('SELECT store_id FROM ' . $t('store') . ' WHERE store_id > 0'));
+        $productIds = array_flip(array_map('intval', $db->fetchCol('SELECT entity_id FROM ' . $t('catalog_product_entity'))));
+        $storeRows = $this->reader->storeRows();
+        $groups = $this->reader->groups();
+        $links = $this->linksByFile();
+        $changed = [];
+        $productsToClean = [];
+        foreach ($imported as $fid => $aid) {
+            $fid = (int)$fid;
+            $aid = (int)$aid;
+            $plan = $this->plan($fid, $storeRows[$fid] ?? [], $groups[$fid] ?? [], $links[$fid] ?? [], $stores, $productIds, new Report());
+            $want = [];
+            foreach ($plan['products'] as $pid => $byStore) {
+                foreach ($byStore as $sid => $pos) {
+                    $want[] = ['attachment_id' => $aid, 'product_id' => (int)$pid, 'store_id' => (int)$sid, 'position' => (int)$pos];
+                }
+            }
+            $have = array_map(static fn($r) => array_map('intval', $r), $db->fetchAll($db->select()
+                ->from($t('smcstylus_attachment_product'), ['attachment_id', 'product_id', 'store_id', 'position'])->where('attachment_id = ?', $aid)));
+            $key = static fn(array $r) => $r['product_id'] . ':' . $r['store_id'] . ':' . $r['position'];
+            $wantKeys = array_map($key, $want);
+            $haveKeys = array_map($key, $have);
+            sort($wantKeys);
+            sort($haveKeys);
+            $vis = [];
+            foreach ($plan['stores'] as $sid => $v) {
+                $vis[(int)$sid] = $v['is_visible'] === null ? null : (int)$v['is_visible'];
+            }
+            $haveVis = [];
+            foreach ($db->fetchPairs($db->select()->from($t('smcstylus_attachment_store'), ['store_id', 'is_visible'])->where('attachment_id = ?', $aid)) as $sid => $v) {
+                $haveVis[(int)$sid] = $v === null ? null : (int)$v;
+            }
+            $visChanged = false;
+            foreach (array_unique(array_merge(array_keys($vis), array_keys($haveVis))) as $sid) {
+                $visChanged = $visChanged || ($vis[$sid] ?? null) !== ($haveVis[$sid] ?? null);
+            }
+            if ($wantKeys === $haveKeys && !$visChanged) {
+                continue;
+            }
+            $changed[] = $aid;
+            $productsToClean = array_merge($productsToClean, array_column($want, 'product_id'), array_column($have, 'product_id'));
+            if ($dryRun) {
+                continue;
+            }
+            $db->beginTransaction();
+            try {
+                $db->delete($t('smcstylus_attachment_product'), ['attachment_id = ?' => $aid]);
+                $want && $db->insertMultiple($t('smcstylus_attachment_product'), $want);
+                foreach (array_unique(array_merge(array_keys($vis), array_keys($haveVis))) as $sid) {
+                    $v = $vis[$sid] ?? null;
+                    array_key_exists($sid, $haveVis)
+                        ? $db->update($t('smcstylus_attachment_store'), ['is_visible' => $v], ['attachment_id = ?' => $aid, 'store_id = ?' => $sid])
+                        : $db->insert($t('smcstylus_attachment_store'), ['attachment_id' => $aid, 'store_id' => $sid, 'is_visible' => $v]);
+                }
+                // a store row left with nothing of its own means "use the default"
+                $db->delete($t('smcstylus_attachment_store'), ['attachment_id = ?' => $aid, 'store_id > 0',
+                    'label IS NULL', 'filename IS NULL', 'is_visible IS NULL']);
+                $db->commit();
+            } catch (\Throwable $e) {
+                $db->rollBack();
+                throw $e;
+            }
+        }
+        if (!$dryRun && $changed) {
+            $this->pages->clean(array_values(array_unique($productsToClean)), $changed);
+        }
+
+        return ['files' => count($imported), 'changed' => count($changed)];
+    }
+
+    /**
      * @param int[] $ids Amasty file ids; empty = all
      * @param bool $verify compare the Amasty tables and files before and after (reads every Amasty file twice)
      */
@@ -276,30 +362,37 @@ class Importer
 
     /**
      * Store 0 = Amasty default values; a store gets a value only where it differs from store 0.
-     * Visibility follows what Amasty shows: a link saved only under a store is shown in that store only.
+     * Product links keep their Amasty store view (0 = all store views), so a link saved only under a store is shown in
+     * that store only, exactly as Amasty does.
      *
-     * @return array{stores: array, groups: int[], products: array<int, int>, review: string[]}
+     * @return array{stores: array, groups: int[], products: array<int, array<int, int>>, review: string[]}
      */
     private function plan(int $fid, array $sr, array $groups, array $links, array $realStores, array $productIds, Report $report): array
     {
-        $products = $linkStores = $perProduct = [];
+        $products = [];
+        $dupes = 0;
         $single = count(array_unique(array_column($links, 'product_id'))) === 1;
         $review = [];
         foreach ($links as $l) {
             $pid = (int)$l['product_id'];
             $store = (int)$l['store_id'];
-            $linkStores[$store] = true;
             if (!isset($productIds[$pid])) {
                 $report->notes[] = sprintf('file %d: product %d does not exist, link skipped', $fid, $pid);
                 continue;
             }
-            $perProduct[$pid][$store] = true;
-            $repeated = isset($products[$pid]);
-            $repeated ? $products[$pid]['dupes']++ : $products[$pid] = ['pos' => (int)$l['position'], 'dupes' => 0];
-            if ($repeated && (int)$l['position'] !== $products[$pid]['pos']) {
-                $report->warnings[] = sprintf('file %d product %d: position %d of a repeated link row (store %d) dropped, %d kept',
-                    $fid, $pid, (int)$l['position'], $store, $products[$pid]['pos']);
-                $review[] = 'dropped link position';
+            if ($store !== 0 && !in_array($store, $realStores, true)) {
+                $report->notes[] = sprintf('file %d product %d: store %d does not exist, link skipped', $fid, $pid, $store);
+                continue;
+            }
+            if (isset($products[$pid][$store])) {
+                $dupes++;
+                if ((int)$l['position'] !== $products[$pid][$store]) {
+                    $report->warnings[] = sprintf('file %d product %d: position %d of a repeated link row (store %d) dropped, %d kept',
+                        $fid, $pid, (int)$l['position'], $store, $products[$pid][$store]);
+                    $review[] = 'dropped link position';
+                }
+            } else {
+                $products[$pid][$store] = (int)$l['position'];
             }
             foreach (['filename', 'label', 'is_visible'] as $o) {
                 if ($l[$o] === null || $l[$o] === '') {
@@ -320,21 +413,6 @@ class Importer
                 $report->notes[] = sprintf('file %d product %d: product level customer_groups ignored', $fid, $pid);
             }
         }
-        // our visibility is per file and store; Amasty's is per product link. Identical scope on every product => no loss.
-        $scopes = array_unique(array_map(static function (array $st): string {
-            $k = isset($st[0]) ? [0] : array_keys($st);   // a store 0 link covers every store
-            sort($k);
-
-            return implode(',', $k);
-        }, $perProduct));
-        if (count($scopes) > 1) {
-            $detail = [];
-            foreach ($perProduct as $pid => $st) {
-                $detail[] = sprintf('product %d: store %s', $pid, implode(',', array_keys($st)));
-            }
-            $report->warnings[] = sprintf('file %d: mixed link scopes, the module cannot show it per product and store (%s); needs review', $fid, implode('; ', $detail));
-            $review[] = 'mixed link scopes';
-        }
 
         $val = static function (int $store, string $field) use ($sr) {
             foreach ([$store, 0] as $s) {
@@ -348,14 +426,11 @@ class Importer
         };
         $vis = static fn(int $store): bool => (bool)(($sr[$store]['is_visible'] ?? null) ?? ($sr[0]['is_visible'] ?? 1));
 
-        $dupes = array_sum(array_column($products, 'dupes'));
         $dupes && $report->dedupes[] = sprintf('file %d: %d repeated product link row(s) collapsed', $fid, $dupes);
 
-        $global = isset($linkStores[0]);
-        $default = $global && $vis(0);
+        $default = $vis(0);
         $stores = [0 => ['label' => $val(0, 'label'), 'filename' => $val(0, 'filename'), 'is_visible' => $default]];
-        $candidates = array_unique(array_merge(array_keys($sr), array_keys($linkStores)));
-        foreach ($candidates as $s) {
+        foreach (array_keys($sr) as $s) {
             if ($s === 0) {
                 continue;
             }
@@ -366,7 +441,7 @@ class Importer
             $row = [
                 'label' => $val($s, 'label') !== $stores[0]['label'] ? $val($s, 'label') : null,
                 'filename' => $val($s, 'filename') !== $stores[0]['filename'] ? $val($s, 'filename') : null,
-                'is_visible' => (($global || isset($linkStores[$s])) && $vis($s)) !== $default ? (($global || isset($linkStores[$s])) && $vis($s)) : null,
+                'is_visible' => $vis($s) !== $default ? $vis($s) : null,
             ];
             if ($row['label'] !== null || $row['filename'] !== null || $row['is_visible'] !== null) {
                 $stores[$s] = $row;
@@ -379,12 +454,8 @@ class Importer
                 $report->notes[] = sprintf('file %d: customer groups of store %d differ from the default; the default set is used', $fid, $s);
             }
         }
-        $out = [];
-        foreach ($products as $pid => $p) {
-            $out[$pid] = $p['pos'];
-        }
 
-        return ['stores' => $stores, 'groups' => $grp, 'products' => $out, 'review' => array_values(array_unique($review))];
+        return ['stores' => $stores, 'groups' => $grp, 'products' => $products, 'review' => array_values(array_unique($review))];
     }
 
     /** @return array<int, array[]> file_id => link rows, store 0 first */

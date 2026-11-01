@@ -69,13 +69,15 @@ class Attachment extends AbstractDb
             $db->select()->from($this->getTable('smcstylus_attachment_group'), 'customer_group_id')
                 ->where('attachment_id = ?', $id)->order('customer_group_id')
         )));
-        $products = [];
-        foreach ($db->fetchPairs(
-            $db->select()->from($this->getTable('smcstylus_attachment_product'), ['product_id', 'position'])
-                ->where('attachment_id = ?', $id)->order('position')->order('product_id')
-        ) as $pid => $pos) {
-            $products[(int)$pid] = (int)$pos;
+        $products = $links = [];
+        foreach ($db->fetchAll(
+            $db->select()->from($this->getTable('smcstylus_attachment_product'), ['product_id', 'store_id', 'position'])
+                ->where('attachment_id = ?', $id)->order('position')->order('product_id')->order('store_id')
+        ) as $r) {
+            $links[(int)$r['product_id']][(int)$r['store_id']] = (int)$r['position'];
+            $products[(int)$r['product_id']] ??= (int)$r['position'];
         }
+        $object->setData('product_links', $links);
         $object->setData('product_positions', $products);
 
         return parent::_afterLoad($object);

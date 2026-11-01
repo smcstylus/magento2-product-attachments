@@ -28,7 +28,7 @@ class Collection extends Base
         parent::_initSelect();
         $r = $this->getResource();
         $label = self::LABEL;
-        $products = '(SELECT COUNT(*) FROM ' . $r->getTable('smcstylus_attachment_product') . ' p WHERE p.attachment_id = main_table.attachment_id)';
+        $products = '(SELECT COUNT(DISTINCT p.product_id) FROM ' . $r->getTable('smcstylus_attachment_product') . ' p WHERE p.attachment_id = main_table.attachment_id)';
         $downloads = '((SELECT IFNULL(SUM(dd.`count`), 0) FROM ' . $r->getTable('smcstylus_attachment_download_daily') . ' dd WHERE dd.attachment_id = main_table.attachment_id)'
             . ' + (SELECT COUNT(*) FROM ' . $r->getTable('smcstylus_attachment_download') . ' d WHERE d.attachment_id = main_table.attachment_id'
             . ' AND NOT EXISTS (SELECT 1 FROM ' . $r->getTable('smcstylus_attachment_download_daily') . ' dx'

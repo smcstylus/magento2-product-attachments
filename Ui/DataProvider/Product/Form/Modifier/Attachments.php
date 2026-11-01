@@ -17,10 +17,11 @@ use Magento\Framework\AuthorizationInterface;
 use Magento\Framework\UrlInterface;
 use Magento\Ui\Component\Form\Fieldset;
 use SMCstylus\ProductAttachments\Model\Config;
+use SMCstylus\ProductAttachments\Model\LinkStores;
 use SMCstylus\ProductAttachments\Model\ProductFiles;
 
 /**
- * "Attachments" fieldset in the product form: the files linked by hand (position, remove, add existing, upload new)
+ * "Attachments" fieldset in the product form: the files linked by hand (store view, position, remove, add existing, upload new)
  * and the rule-sourced ones, read-only. The field value stays empty until the admin changes something, so a product
  * saved with the section untouched never reaches the save hook with data.
  */
@@ -33,7 +34,8 @@ class Attachments extends AbstractModifier
         private readonly AuthorizationInterface $authorization,
         private readonly UrlInterface $urlBuilder,
         private readonly ProductFiles $files,
-        private readonly Config $config
+        private readonly Config $config,
+        private readonly LinkStores $linkStores
     ) {
     }
 
@@ -71,10 +73,14 @@ class Attachments extends AbstractModifier
                 'uploadUrl' => $this->urlBuilder->getUrl('smcattachments/product/upload'),
                 'filesUrl' => $this->urlBuilder->getUrl('smcattachments/file/index'),
                 'maxBytes' => $this->config->getMaxBytes(),
+                // string values: the select and the row compare them as text
+                'stores' => array_map(static fn($id, $name) => ['value' => (string)$id, 'label' => $name],
+                    array_keys($stores = $this->linkStores->options()), $stores),
                 'texts' => [
                     'none' => __('No files are linked to this product by hand.'),
                     'file' => __('File'),
                     'size' => __('Size'),
+                    'store' => __('Store View'),
                     'position' => __('Position'),
                     'remove' => __('Remove'),
                     'search' => __('Add an existing file: type a label or code'),

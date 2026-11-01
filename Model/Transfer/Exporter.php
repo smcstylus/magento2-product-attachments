@@ -21,7 +21,8 @@ use SMCstylus\ProductAttachments\Model\Storage;
 
 /**
  * Columns: file_code,type,file,url,mode,section,active,groups,skus,label,filename,visible and the same three with
- * [store_code] for each store view that has its own value. Lists use "|"; a SKU with a position is "SKU#position".
+ * [store_code] for each store view that has its own value. Lists use "|"; a SKU linked for one store view only is
+ * "SKU@store_code", a SKU with a position is "SKU#position" (both: "SKU@store_code#position").
  */
 class Exporter
 {
@@ -169,9 +170,11 @@ class Exporter
                 }
             }
             $products = [];
-            foreach ($a->getProductPositions() as $pid => $pos) {
-                if (isset($skus[$pid])) {
-                    $products[] = $skus[$pid] . ($pos ? '#' . $pos : '');
+            foreach ($a->getProductLinks() as $pid => $byStore) {
+                foreach ($byStore as $sid => $pos) {
+                    if (isset($skus[$pid]) && ($sid === 0 || isset($codes[$sid]))) {
+                        $products[] = $skus[$pid] . ($sid ? '@' . $codes[$sid] : '') . ($pos ? '#' . $pos : '');
+                    }
                 }
             }
             $row = [

@@ -66,16 +66,25 @@ define([
             $(this).closest('tr').remove();
         });
 
+        // the store view of a row is part of the field name: products[product id][store id] = position
+        $form.on('change', '[data-smcatt-link-store]', function () {
+            var $tr = $(this).closest('tr');
+
+            $tr.find('.smcatt-pos').attr('name', 'products[' + $tr.data('id') + '][' + this.value + ']');
+        });
+
         function add(p) {
-            if ($rows.find('tr[data-id="' + p.id + '"]').length) {
+            // a new row is for all store views; the same product can then be set per store view on another row
+            if ($rows.find('tr[data-id="' + p.id + '"] [data-smcatt-link-store]').filter(function () { return this.value === '0'; }).length) {
                 return;
             }
             var $tr = $('<tr>').attr('data-id', p.id);
 
             $('<td>').text(p.sku).appendTo($tr);
             $('<td>').text(p.name).appendTo($tr);
+            $('<td>').append($($.parseHTML($.trim($form.find('#smcatt-link-store-tpl').html())))).appendTo($tr);
             $('<td>').append($('<input type="number" class="admin__control-text smcatt-pos">')
-                .attr('name', 'products[' + p.id + ']').val(0)).appendTo($tr);
+                .attr('name', 'products[' + p.id + '][0]').val(0)).appendTo($tr);
             $('<td>').append($('<button type="button" class="action-default" data-smcatt-remove>').text(texts.remove)).appendTo($tr);
             $rows.append($tr);
         }

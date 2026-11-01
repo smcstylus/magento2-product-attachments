@@ -24,6 +24,7 @@ $review = (bool)$block->value('needs_review', $a->needsReview());
 $selected = $block->selectedGroups();
 $formUrl = $block->getUrl('smcattachments/file/save', $new ? [] : ['id' => $a->getId()]);
 $js = $block->jsConfig();
+$linkStores = $block->linkStores();
 ?>
 <form id="smcatt-form" class="smcatt-form" method="post" enctype="multipart/form-data" action="<?= $escaper->escapeUrl($formUrl) ?>"
       data-mage-init='{"SMCstylus_ProductAttachments/js/file-form": <?= $escaper->escapeHtmlAttr(json_encode($js, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)) ?>}'>
@@ -180,18 +181,28 @@ $js = $block->jsConfig();
             </div>
         </div>
         <table class="data-grid smcatt-products" id="smcatt-products">
-            <thead><tr><th><?= $e(__('SKU')) ?></th><th><?= $e(__('Name')) ?></th><th><?= $e(__('Position')) ?></th><th></th></tr></thead>
+            <thead><tr><th><?= $e(__('SKU')) ?></th><th><?= $e(__('Name')) ?></th><th><?= $e(__('Store View')) ?></th><th><?= $e(__('Position')) ?></th><th></th></tr></thead>
             <tbody>
             <?php foreach ($block->linkedProducts() as $p): ?>
                 <tr data-id="<?= (int)$p['id'] ?>">
                     <td><?= $e($p['sku']) ?></td>
                     <td><?= $e($p['name']) ?></td>
-                    <td><input type="number" name="products[<?= (int)$p['id'] ?>]" value="<?= (int)$p['position'] ?>" class="admin__control-text smcatt-pos"></td>
+                    <td><select class="admin__control-select" data-smcatt-link-store aria-label="<?= $at(__('Store View')) ?>">
+                        <?php foreach ($linkStores as $sid => $name): ?>
+                            <option value="<?= (int)$sid ?>"<?= (int)$sid === $p['store'] ? ' selected' : '' ?>><?= $e($name) ?></option>
+                        <?php endforeach; ?>
+                    </select></td>
+                    <td><input type="number" name="products[<?= (int)$p['id'] ?>][<?= (int)$p['store'] ?>]" value="<?= (int)$p['position'] ?>" class="admin__control-text smcatt-pos"></td>
                     <td><button type="button" class="action-default" data-smcatt-remove><?= $e(__('Remove')) ?></button></td>
                 </tr>
             <?php endforeach; ?>
             </tbody>
         </table>
+        <template id="smcatt-link-store-tpl"><select class="admin__control-select" data-smcatt-link-store aria-label="<?= $at(__('Store View')) ?>">
+            <?php foreach ($linkStores as $sid => $name): ?>
+                <option value="<?= (int)$sid ?>"><?= $e($name) ?></option>
+            <?php endforeach; ?>
+        </select></template>
         <div class="admin__field">
             <label class="admin__field-label" for="smcatt-skus"><span><?= $e(__('Or paste SKUs')) ?></span></label>
             <div class="admin__field-control">

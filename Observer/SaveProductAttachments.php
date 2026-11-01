@@ -45,7 +45,8 @@ class SaveProductAttachments implements ObserverInterface
             $items = [];
             foreach ((array)($payload['items'] ?? []) as $row) {
                 $id = (int)($row['id'] ?? 0);
-                $id > 0 && $items[$id] = (int)($row['position'] ?? 0);
+                // one row per file and store view (0 = all); a repeated pair keeps its last position
+                $id > 0 && $items[$id][max(0, (int)($row['store'] ?? 0))] = (int)($row['position'] ?? 0);
             }
             $this->repository->syncProduct((int)$product->getId(), $items);
         } catch (\Throwable $e) {

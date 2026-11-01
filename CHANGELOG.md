@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.4.0] - 2026-11-01
+
+### Added
+
+- Product links per store view: each link is for All Store Views or for one store view, chosen in the product section and in the products of the file form (new Store View column). The same file can be linked once per store view, each link with its own position; in a store view its own link wins over the All Store Views one.
+- CSV import and export: `SKU@store_code` in the `skus` column for a link of one store view (with a position: `SKU@store_code#3`).
+- `smcstylus:attachments:import-amasty --restore-link-stores [--dry-run]` puts the links of files imported before 1.4.0 back on their Amasty store views and their visibility back to Amasty's.
+
+### Changed
+
+- The Amasty import keeps the store view of every product link, as Amasty shows it, instead of folding it into the file visibility; a file with different store views on different products is no longer imported inactive for review.
+- The Products count of the files grid counts each product once.
+
 ## [1.3.0] - 2026-11-01
 
 On the shared MainCore 1.20.0 icon kit and admin autocomplete; nothing changes for visitors.

@@ -29,11 +29,20 @@ class ImportAmasty extends Command
         $this->setName('smcstylus:attachments:import-amasty')
             ->setDescription('Copies the Amasty Product Attachments into this module (read only on the Amasty side)')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Only print the report')
-            ->addOption('ids', null, InputOption::VALUE_REQUIRED, 'Comma separated Amasty file ids; default all');
+            ->addOption('ids', null, InputOption::VALUE_REQUIRED, 'Comma separated Amasty file ids; default all')
+            ->addOption('restore-link-stores', null, InputOption::VALUE_NONE,
+                'Only put the product links of files imported before 1.4.0 back on their Amasty store views (and the visibility back to Amasty\'s)');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
+        if ($input->getOption('restore-link-stores')) {
+            $dry = (bool)$input->getOption('dry-run');
+            $r = $this->importer->restoreLinkStores($dry);
+            $output->writeln(sprintf('%d imported file(s) checked, %d %s.', $r['files'], $r['changed'], $dry ? 'would change' : 'changed'));
+
+            return Command::SUCCESS;
+        }
         $given = $input->getOption('ids');
         $ids = array_values(array_unique(array_filter(array_map('intval', explode(',', (string)$given)), static fn(int $i): bool => $i > 0)));
         if ($given !== null && !$ids) {

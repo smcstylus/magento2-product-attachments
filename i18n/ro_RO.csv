@@ -289,7 +289,7 @@ CSV or ZIP file,Fișier CSV sau ZIP
 Preview import,Previzualizează importul
 Export,Export
 "Exports every attachment in the same format the import reads. To export only some, select them in the files grid and use the Export actions.","Exportă toate atașamentele în formatul pe care îl citește importul. Pentru a exporta doar o parte, selectează-le în grila de fișiere și folosește acțiunile de export."
-"Columns: file_code, type (file or link), file, url, mode, section (code), active (1 or 0), groups and skus (separated by |, a SKU with a position is SKU#position), label, filename and visible, and the same three with [store_view_code] for a store view. An empty cell in a store column means ""use the default"". Leave a column out to leave that field unchanged.","Coloane: file_code, type (file sau link), file, url, mode, section (cod), active (1 sau 0), groups și skus (separate prin |, un SKU cu poziție este SKU#poziție), label, filename și visible, iar aceleași trei cu [cod_store_view] pentru un store view. O celulă goală într-o coloană de store înseamnă „folosește valoarea implicită”. Omite o coloană pentru a lăsa câmpul neschimbat."
+"Columns: file_code, type (file or link), file, url, mode, section (code), active (1 or 0), groups and skus (separated by |, a SKU for one store view only is SKU@store_view_code, a SKU with a position is SKU#position), label, filename and visible, and the same three with [store_view_code] for a store view. An empty cell in a store column means ""use the default"". Leave a column out to leave that field unchanged.","Coloane: file_code, type (file sau link), file, url, mode, section (cod), active (1 sau 0), groups și skus (separate prin |, un SKU doar pentru un store view este SKU@cod_store_view, un SKU cu poziție este SKU#poziție), label, filename și visible, iar aceleași trei cu [cod_store_view] pentru un store view. O celulă goală într-o coloană de store înseamnă „folosește valoarea implicită”. Omite o coloană pentru a lăsa câmpul neschimbat."
 Nothing to export.,Nimic de exportat.
 The export folder cannot be created.,Folderul de export nu poate fi creat.
 "No file was uploaded, or the upload failed.",Nu s-a încărcat niciun fișier sau încărcarea a eșuat.
@@ -454,7 +454,7 @@ file or link; the file name inside the ZIP (`files/...`); the web address of a l
 "mode, section, active","mode, section, active"
 download or inline; a section code; 1 or 0.,download sau inline; un cod de secțiune; 1 sau 0.
 "groups, skus","groups, skus"
-"Customer group codes and product SKUs, separated by `|`; a SKU can carry its position as `SKU#3`.","Coduri de grup de clienți și SKU-uri de produs, separate prin `|`; un SKU poate purta poziția sa, `SKU#3`."
+"Customer group codes and product SKUs, separated by `|`; a SKU linked for one store view only is `SKU@store_code`, and a SKU can carry its position as `SKU#3` (both: `SKU@de#3`).","Coduri de grup de clienți și SKU-uri de produs, separate prin `|`; un SKU legat doar pentru un store view este `SKU@cod_store`, iar un SKU poate purta poziția sa, `SKU#3` (ambele: `SKU@de#3`)."
 "label, filename, visible","label, filename, visible"
 "Default values; add a store view code in brackets for a store view value, for example `label[de]`. An empty store cell means Use default.","Valori implicite; adaugă codul vizualizării în paranteze pătrate pentru o valoare pe vizualizare, de exemplu `label[de]`. O celulă goală pe vizualizare înseamnă Folosește valoarea implicită."
 A column you leave out changes nothing; a column that is present with an empty cell clears that value.,O coloană pe care o omiți nu schimbă nimic; o coloană prezentă cu celula goală șterge acea valoare.
@@ -579,3 +579,9 @@ Reset,Resetează
 Generating…,Se generează…
 Working…,Se lucrează…
 "SMCstylus Tools – Product Attachments","SMCstylus Tools – Atașamente produse"
+"Store View","Store view"
+"All Store Views","Toate store view-urile"
+"These store view IDs do not exist: %1","Aceste ID-uri de store view nu există: %1"
+"Each row has a store view. All Store Views shows the file on the product in every store view; a store view shows it there only. The same file can have one row per store view, each with its own position; in a store view its own row wins over the All Store Views one.","Fiecare rând are un store view. All Store Views arată fișierul pe produs în toate store view-urile; un store view îl arată doar acolo. Același fișier poate avea câte un rând pe store view, fiecare cu poziția sa; într-un store view, rândul lui are prioritate față de cel pentru All Store Views."
+"Each product row has a store view: All Store Views, or one store view to show the file on that product only there. Pasted SKUs are added for All Store Views.","Fiecare rând de produs are un store view: All Store Views sau un singur store view, ca fișierul să apară pe acel produs doar acolo. SKU-urile lipite se adaugă pentru All Store Views."
+"On a product page: the file is linked to the product for All Store Views or for the store view the visitor is in, or a rule adds it.","Pe pagina unui produs: fișierul e legat de produs pentru All Store Views sau pentru store view-ul în care se află vizitatorul, ori îl adaugă o regulă."

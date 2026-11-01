@@ -102,8 +102,11 @@ class AttachmentRepository
         foreach (array_unique(array_map('intval', $groups)) as $gid) {
             $rows['groups'][] = ['customer_group_id' => $gid];
         }
-        foreach ($products as $pid => $pos) {
-            $rows['products'][] = ['product_id' => (int)$pid, 'position' => (int)$pos];
+        $products = self::links($products);
+        foreach ($products as $pid => $byStore) {
+            foreach ($byStore as $sid => $pos) {
+                $rows['products'][] = ['product_id' => (int)$pid, 'store_id' => (int)$sid, 'position' => (int)$pos];
+            }
         }
         $attachment->setData('pending_links', $rows);
         $this->resource->save($attachment);
@@ -179,7 +182,7 @@ class AttachmentRepository
         $this->cleanPages($this->productIdsOf($ids), $ids);
     }
 
-    /** Adds the products to each attachment, keeping positions already set. @param int[] $ids @param int[] $productIds */
+    /** Adds the products to each attachment for all store views, keeping positions already set. @param int[] $ids @param int[] $productIds */
     public function addProducts(array $ids, array $productIds): void
     {
         $rows = [];
@@ -213,25 +216,46 @@ class AttachmentRepository
         return ['ids' => $ids, 'unknown' => $unknown];
     }
 
-    /** Removes the row (children cascade) and then the stored file. */
+    /**
+     * Product links in their full form. A plain position (product id => position) is a link for all store views.
+     *
+     * @param array<int, int|array<int, int>> $products
+     * @return array<int, array<int, int>> product id => store id (0 = all) => position
+     */
+    public static function links(array $products): array
+    {
+        $out = [];
+        foreach ($products as $pid => $v) {
+            foreach (is_array($v) ? $v : [0 => $v] as $sid => $pos) {
+                $out[(int)$pid][(int)$sid] = (int)$pos;
+            }
+        }
+
+        return $out;
+    }
+
     /**
      * Replaces the hand-made links of one product (the product form section). Unknown attachment ids are ignored.
      *
-     * @param array<int, int> $items attachment id => position
+     * @param array<int, int|array<int, int>> $items attachment id => store id (0 = all store views) => position;
+     *        a plain position is a link for all store views
      */
     public function syncProduct(int $productId, array $items): void
     {
+        $items = self::links($items);
         $db = $this->connection->getConnection();
         $table = $this->connection->getTableName('smcstylus_attachment_product');
         $known = $items ? array_map('intval', $db->fetchCol($db->select()
             ->from($this->connection->getTableName('smcstylus_attachment'), 'attachment_id')->where('attachment_id IN (?)', array_keys($items)))) : [];
         $items = array_intersect_key($items, array_flip($known));
-        $before = array_map('intval', $db->fetchCol($db->select()->from($table, 'attachment_id')->where('product_id = ?', $productId)));
+        $before = array_map('intval', $db->fetchCol($db->select()->distinct()->from($table, 'attachment_id')->where('product_id = ?', $productId)));
         $db->beginTransaction();
         try {
-            $db->delete($table, ['product_id = ?' => $productId] + ($items ? ['attachment_id NOT IN (?)' => array_keys($items)] : []));
-            foreach ($items as $aid => $pos) {
-                $db->insertOnDuplicate($table, ['attachment_id' => (int)$aid, 'product_id' => $productId, 'position' => (int)$pos], ['position']);
+            $db->delete($table, ['product_id = ?' => $productId]);
+            foreach ($items as $aid => $byStore) {
+                foreach ($byStore as $sid => $pos) {
+                    $db->insert($table, ['attachment_id' => (int)$aid, 'product_id' => $productId, 'store_id' => (int)$sid, 'position' => (int)$pos]);
+                }
             }
             $db->commit();
         } catch (\Throwable $e) {
@@ -241,6 +265,7 @@ class AttachmentRepository
         $this->cleanPages([$productId], array_unique(array_merge($before, array_keys($items))));
     }
 
+    /** Removes the row (children cascade) and then the stored file. */
     public function delete(int $id): void
     {
         $attachment = $this->get($id);

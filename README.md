@@ -32,7 +32,7 @@ A product page needs its datasheets, manuals and certificates, but a plain file 
 | **Rules and bulk work** | Automatic rules attach a file to every product that matches conditions; CSV and ZIP import and export with a preview; mass actions. |
 | **Download protection** | Limits on simultaneous downloads per visitor and per network, a cookie requirement, and an editable, verified list of search engine robots so the files stay indexable. |
 | **Analytics** | Downloads per file, product, store view and customer group, daily totals kept forever, CSV export. No IP address is stored. |
-| **Migration** | `smcstylus:attachments:import-amasty` copies Amasty files, labels, links and the whole download history. Amasty is only read. |
+| **Migration** | `smcstylus:attachments:import-amasty` copies Amasty files, labels, product links (on the same store views) and the whole download history. Amasty is only read. |
 
 ## Requirements
 
@@ -77,7 +77,7 @@ A file is stored once and shown on any number of products. Upload a file or ente
 
 <sub>The file form: per store view values, customer groups and the products picker.</sub>
 
-On the product edit page a **SMCstylus Tools – Product Attachments** section lists the files of the product, lets you add an existing file by search or upload a new one, and sets their order.
+On the product edit page a **SMCstylus Tools – Product Attachments** section lists the files of the product, lets you add an existing file by search or upload a new one, and sets their order. Each link is for **All Store Views** or for one store view, so a German declaration of performance can show on the German store view only; the same file can have one row per store view, each with its own position. The products of the file form have the same store view choice.
 
 <a href="media/readme/product-admin-section.png"><img src="media/readme/product-admin-section.png" alt="The SMCstylus Tools – Product Attachments section on the product edit page" width="900"></a>
 
@@ -109,7 +109,7 @@ A rule attaches one file to every product that matches conditions on any attribu
 
 ### Import and export
 
-CSV or ZIP (CSV plus a `files/` folder), matched by `file_code`, with a row-by-row preview (create, update, no change, error) before anything is written. Export everything or the selected rows. Unsafe ZIP entries are skipped, spreadsheet formulas are neutralised.
+CSV or ZIP (CSV plus a `files/` folder), matched by `file_code`, with a row-by-row preview (create, update, no change, error) before anything is written. In the `skus` column a SKU linked for one store view only is written `SKU@store_code`, a position `SKU#3` (both: `SKU@de#3`). Export everything or the selected rows. Unsafe ZIP entries are skipped, spreadsheet formulas are neutralised.
 
 <a href="media/readme/import-export.png"><img src="media/readme/import-export.png" alt="The Import and Export page with a preview" width="900"></a>
 
@@ -162,8 +162,11 @@ Stores → Configuration → SMCstylus → Product Attachments.
 
 ```bash
 bin/magento smcstylus:attachments:import-amasty [--dry-run] [--ids=1,2,3]
+bin/magento smcstylus:attachments:import-amasty --restore-link-stores [--dry-run]
 bin/magento smcstylus:attachments:aggregate [--from=YYYY-MM-DD] [--to=YYYY-MM-DD]
 ```
+
+`--restore-link-stores` is for files imported before 1.4.0: it puts their product links back on the Amasty store views and their visibility back to Amasty's, leaving everything else as it is.
 
 ## What it does not do
 

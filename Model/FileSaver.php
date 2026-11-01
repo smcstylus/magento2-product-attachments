@@ -120,7 +120,7 @@ class FileSaver
         }
     }
 
-    /** @param array<int, int> $products product id => position */
+    /** @param array<int, array<int, int>> $products product id => store id => position */
     private function checkProducts(array $products): void
     {
         if (!$products) {
@@ -130,6 +130,11 @@ class FileSaver
         $found = array_map('intval', $db->fetchCol($db->select()->from($this->resource->getTableName('catalog_product_entity'), ['entity_id'])->where('entity_id IN (?)', array_keys($products))));
         if ($missing = array_diff(array_keys($products), $found)) {
             throw new LocalizedException(__('These product IDs do not exist: %1', implode(', ', $missing)));
+        }
+        $storeIds = array_unique(array_merge(...array_map('array_keys', array_values($products))));
+        $known = array_map('intval', $db->fetchCol($db->select()->from($this->resource->getTableName('store'), ['store_id'])));
+        if ($missing = array_diff($storeIds, $known)) {
+            throw new LocalizedException(__('These store view IDs do not exist: %1', implode(', ', $missing)));
         }
     }
 
@@ -151,17 +156,15 @@ class FileSaver
         return $out;
     }
 
-    /** Picker rows plus the pasted SKU list. @return array<int, int> */
+    /** Picker rows (product id => store id => position) plus the pasted SKU list (all store views). @return array<int, array<int, int>> */
     private function products(array $post, array &$unknown): array
     {
-        $out = [];
-        foreach ((array)($post['products'] ?? []) as $pid => $pos) {
-            $out[(int)$pid] = (int)$pos;
-        }
+        $out = AttachmentRepository::links(array_map(
+            static fn($v) => is_array($v) ? array_map('intval', $v) : (int)$v, (array)($post['products'] ?? [])));
         $skus = preg_split('/[\s,;]+/', (is_string($post['sku_list'] ?? null) ? $post['sku_list'] : ''), -1, PREG_SPLIT_NO_EMPTY) ?: [];
         $found = $this->repository->productIdsBySku($skus);
         foreach ($found['ids'] as $pid) {
-            $out[$pid] ??= 0;
+            $out[$pid] ??= [0 => 0];
         }
         $unknown = $found['unknown'];
 

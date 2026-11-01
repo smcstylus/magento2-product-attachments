@@ -47,14 +47,16 @@ class ProductFiles
         }
         $db = $this->resource->getConnection();
         $t = fn(string $n): string => $this->resource->getTableName($n);
-        $base = fn(string $link, string $position, int $rule) => $db->select()
+        $base = fn(string $link, string $position, int $rule, string $store) => $db->select()
             ->from(['a' => $t('smcstylus_attachment')])
-            ->join(['l' => $t($link)], 'l.attachment_id = a.attachment_id', ['product_id', 'position' => new Expression($position), 'is_rule' => new Expression((string)$rule)])
+            ->join(['l' => $t($link)], 'l.attachment_id = a.attachment_id', ['product_id', 'position' => new Expression($position),
+                'is_rule' => new Expression((string)$rule), 'link_store' => new Expression($store)])
             ->where('l.product_id IN (?)', $productIds)->where('a.is_active = 1');
         $rows = $db->fetchAll($db->select()->union([
-            $base('smcstylus_attachment_product', 'l.position', 0),
+            // a hand-made link is for all store views (0) or for one store view
+            $base('smcstylus_attachment_product', 'l.position', 0, 'l.store_id')->where('l.store_id IN (?)', [0, $storeId]),
             // a rule's priority orders its files (lower first) among the rule-sourced ones
-            $base('smcstylus_attachment_rule_product', '(SELECT r.priority FROM ' . $t('smcstylus_attachment_rule') . ' r WHERE r.rule_id = l.rule_id)', 1),
+            $base('smcstylus_attachment_rule_product', '(SELECT r.priority FROM ' . $t('smcstylus_attachment_rule') . ' r WHERE r.rule_id = l.rule_id)', 1, '0'),
         ], Select::SQL_UNION_ALL));
 
         return $this->assemble($rows, $storeId, $groupId);
@@ -85,7 +87,7 @@ class ProductFiles
         foreach ($db->fetchAll($select->where(implode(' OR ', $conds))) as $r) {
             $pos = array_search(strtolower((string)$r['code']), $codes, true);
             // listed codes first, in the listed order; section-only files after them
-            $rows[] = $r + ['product_id' => 0, 'position' => $pos === false ? 1000 : $pos, 'is_rule' => 0];
+            $rows[] = $r + ['product_id' => 0, 'position' => $pos === false ? 1000 : $pos, 'is_rule' => 0, 'link_store' => 0];
         }
 
         return $this->assemble($rows, $storeId, $groupId)[0] ?? [];
@@ -132,8 +134,10 @@ class ProductFiles
         $visible = [];
         $out = [];
         $seen = [];
-        // manual first, so it wins the duplicate; between two rule rows of one file the lowest priority wins
-        usort($rows, static fn($a, $b) => [$a['is_rule'], $a['is_rule'] ? (int)$a['position'] : 0] <=> [$b['is_rule'], $b['is_rule'] ? (int)$b['position'] : 0]);
+        // manual first, so it wins the duplicate, and the store view link before the all store views one;
+        // between two rule rows of one file the lowest priority wins
+        usort($rows, static fn($a, $b) => [$a['is_rule'], -(int)$a['link_store'], $a['is_rule'] ? (int)$a['position'] : 0]
+            <=> [$b['is_rule'], -(int)$b['link_store'], $b['is_rule'] ? (int)$b['position'] : 0]);
         foreach ($rows as $r) {
             $aid = (int)$r['attachment_id'];
             $pid = (int)$r['product_id'];
@@ -182,7 +186,8 @@ class ProductFiles
     }
 
     /**
-     * For the product form: the files linked by hand (with position) and those a rule adds, whatever their state.
+     * For the product form: the files linked by hand (one row per store view link, with position) and those a rule
+     * adds, whatever their state.
      *
      * @return array{manual: list<array>, rule: list<array>}
      */
@@ -194,12 +199,13 @@ class ProductFiles
         }
         $db = $this->resource->getConnection();
         $t = fn(string $n): string => $this->resource->getTableName($n);
-        $select = fn(string $link, $pos) => $db->select()->from(['a' => $t('smcstylus_attachment')],
+        $select = fn(string $link, $pos, $store) => $db->select()->from(['a' => $t('smcstylus_attachment')],
             ['id' => 'attachment_id', 'code', 'type', 'ext', 'size', 'is_active'])
-            ->join(['l' => $t($link)], 'l.attachment_id = a.attachment_id', ['position' => $pos])
+            ->join(['l' => $t($link)], 'l.attachment_id = a.attachment_id', ['position' => $pos, 'store' => $store])
             ->joinLeft(['s' => $t('smcstylus_attachment_store')], 's.attachment_id = a.attachment_id AND s.store_id = 0', ['label'])
-            ->where('l.product_id = ?', $productId)->order('position')->order('a.attachment_id');
-        foreach (['manual' => $select('smcstylus_attachment_product', 'l.position'), 'rule' => $select('smcstylus_attachment_rule_product', new Expression('0'))] as $key => $sel) {
+            ->where('l.product_id = ?', $productId)->order('position')->order('a.attachment_id')->order('store');
+        $manual = $select('smcstylus_attachment_product', 'l.position', 'l.store_id');
+        foreach (['manual' => $manual, 'rule' => $select('smcstylus_attachment_rule_product', new Expression('0'), new Expression('0'))] as $key => $sel) {
             foreach ($db->fetchAll($sel) as $r) {
                 // two rules can add the same file, and a hand-linked file is not repeated as rule-sourced
                 if ($key === 'rule' && in_array((int)$r['id'], array_column(array_merge($out['manual'], $out['rule']), 'id'), true)) {
@@ -212,6 +218,7 @@ class ProductFiles
                     'size' => $r['type'] === 'link' ? '' : self::humanSize((int)$r['size']),
                     'active' => (bool)$r['is_active'],
                     'position' => (int)$r['position'],
+                    'store' => (string)(int)$r['store'],
                 ];
             }
         }

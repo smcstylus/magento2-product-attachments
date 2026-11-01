@@ -71,13 +71,16 @@
     <table name="smcstylus_attachment_product" resource="default" engine="innodb" comment="SMCstylus Product Attachments - Product links">
         <column xsi:type="int" name="attachment_id" unsigned="true" nullable="false" comment="Attachment ID"/>
         <column xsi:type="int" name="product_id" unsigned="true" nullable="false" comment="Product"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Store view, 0 = all"/>
         <column xsi:type="int" name="position" unsigned="false" nullable="false" default="0" comment="Position"/>
         <constraint xsi:type="primary" referenceId="PRIMARY">
             <column name="attachment_id"/>
             <column name="product_id"/>
+            <column name="store_id"/>
         </constraint>
         <constraint xsi:type="foreign" referenceId="SMCSTYLUS_ATTACHMENT_PRODUCT_ATTACHMENT_ID_SMCSTYLUS_ATTACHMENT_ATTACHMENT_ID" table="smcstylus_attachment_product" column="attachment_id" referenceTable="smcstylus_attachment" referenceColumn="attachment_id" onDelete="CASCADE"/>
         <constraint xsi:type="foreign" referenceId="SMCSTYLUS_ATTACHMENT_PRODUCT_PRODUCT_ID_CATALOG_PRODUCT_ENTITY_ENTITY_ID" table="smcstylus_attachment_product" column="product_id" referenceTable="catalog_product_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="SMCSTYLUS_ATTACHMENT_PRODUCT_STORE_ID_STORE_STORE_ID" table="smcstylus_attachment_product" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
         <index referenceId="SMCSTYLUS_ATTACHMENT_PRODUCT_PRODUCT_ID" indexType="btree">
             <column name="product_id"/>
         </index>

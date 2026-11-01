@@ -111,6 +111,11 @@ class Attachment extends AbstractModel implements AttachmentInterface
         return (array)$this->getData('product_positions');
     }
 
+    public function getProductLinks(): array
+    {
+        return (array)$this->getData('product_links');
+    }
+
     public function resolve(string $field, int $storeId)
     {
         $all = $this->getStoreValues();

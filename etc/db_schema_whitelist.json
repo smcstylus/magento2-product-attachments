@@ -59,7 +59,8 @@
         "column": {
             "attachment_id": true,
             "product_id": true,
-            "position": true
+            "position": true,
+            "store_id": true
         },
         "index": {
             "SMCSTYLUS_ATTACHMENT_PRODUCT_PRODUCT_ID": true
@@ -67,7 +68,8 @@
         "constraint": {
             "PRIMARY": true,
             "FK_1A0D3C5953AB66C74484CA5108070D1F": true,
-            "SMCSTYLUS_ATTACHMENT_PRD_PRD_ID_CAT_PRD_ENTT_ENTT_ID": true
+            "SMCSTYLUS_ATTACHMENT_PRD_PRD_ID_CAT_PRD_ENTT_ENTT_ID": true,
+            "SMCSTYLUS_ATTACHMENT_PRODUCT_STORE_ID_STORE_STORE_ID": true
         }
     },
     "smcstylus_attachment_rule": {

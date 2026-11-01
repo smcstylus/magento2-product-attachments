@@ -97,7 +97,7 @@ $formKey = $escaper->escapeHtmlAttr($block->getFormKey());
         <button type="submit" class="action-default"><span><?= $e(__('Export CSV')) ?></span></button>
         <button type="submit" name="with_files" value="1" class="action-default"><span><?= $e(__('Export ZIP with files')) ?></span></button>
     </form>
-    <p class="smcatt-hint"><?= $e(__('Columns: file_code, type (file or link), file, url, mode, section (code), active (1 or 0), groups and skus (separated by |, a SKU with a position is SKU#position), label, filename and visible, and the same three with [store_view_code] for a store view. An empty cell in a store column means "use the default". Leave a column out to leave that field unchanged.')) ?></p>
+    <p class="smcatt-hint"><?= $e(__('Columns: file_code, type (file or link), file, url, mode, section (code), active (1 or 0), groups and skus (separated by |, a SKU for one store view only is SKU@store_view_code, a SKU with a position is SKU#position), label, filename and visible, and the same three with [store_view_code] for a store view. An empty cell in a store column means "use the default". Leave a column out to leave that field unchanged.')) ?></p>
     <?php endif; ?>
     <hr/>
     <h2><?= $e(__('Import from Amasty')) ?></h2>

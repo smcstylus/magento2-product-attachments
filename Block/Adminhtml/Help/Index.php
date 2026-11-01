@@ -77,6 +77,7 @@ class Index extends AbstractHelp
                         (string)__('Customer groups: who may see and download it (Everyone, Logged-in customers only, or chosen groups).'),
                         (string)__('Per store view: label, file name and Visible, each with Use default. Untick Use default to give one store view its own text (for example the German label) or to hide the file there.'),
                         (string)__('Products: search by SKU or name and add them, set the order with the position number, or paste a list of SKUs. The "Open the file" link on an existing file shows it as an administrator (it is not counted and not limited); the public link is shown as text.'),
+                        (string)__('Each product row has a store view: All Store Views, or one store view to show the file on that product only there. Pasted SKUs are added for All Store Views.'),
                     ]],
                     ['type' => 'note', 'text' => (string)__('Deleting a file removes it from the server and from every product. This cannot be undone; use Deactivate to hide a file for a while.')],
                     ['type' => 'note', 'text' => (string)__('Deleting a file also deletes its download history, so it disappears from the Analytics totals.')],
@@ -102,6 +103,7 @@ class Index extends AbstractHelp
                 'title' => (string)__('4. On the product: the SMCstylus Tools – Product Attachments section'),
                 'blocks' => [
                     ['type' => 'p', 'text' => (string)__('The product edit page has a SMCstylus Tools – Product Attachments section (for administrators who may edit files). It lists the files of the product with their position, lets you remove one, add an existing file by searching it, or upload a new one. Changes are saved with the product. A file uploaded here exists at once as an active file even if you leave the product without saving; it is then simply not linked to any product.')],
+                    ['type' => 'p', 'text' => (string)__('Each row has a store view. All Store Views shows the file on the product in every store view; a store view shows it there only. The same file can have one row per store view, each with its own position; in a store view its own row wins over the All Store Views one.')],
                     ['type' => 'p', 'text' => (string)__('The product grid has an Attachments column with the number of distinct active files of each product (hand-made and from rules). Duplicating a product copies its hand-made file links.')],
                 ],
             ],
@@ -154,7 +156,7 @@ class Index extends AbstractHelp
                         [(string)__('file_code'), (string)__('Unique code of the file (required).')],
                         [(string)__('type, file, url'), (string)__('file or link; the file name inside the ZIP (`files/...`); the web address of a link. The type of an existing file cannot change.')],
                         [(string)__('mode, section, active'), (string)__('download or inline; a section code; 1 or 0.')],
-                        [(string)__('groups, skus'), (string)__('Customer group codes and product SKUs, separated by `|`; a SKU can carry its position as `SKU#3`.')],
+                        [(string)__('groups, skus'), (string)__('Customer group codes and product SKUs, separated by `|`; a SKU linked for one store view only is `SKU@store_code`, and a SKU can carry its position as `SKU#3` (both: `SKU@de#3`).')],
                         [(string)__('label, filename, visible'), (string)__('Default values; add a store view code in brackets for a store view value, for example `label[de]`. An empty store cell means Use default.')],
                     ]],
                     ['type' => 'ul', 'items' => [
@@ -202,6 +204,7 @@ class Index extends AbstractHelp
                     ['type' => 'ul', 'items' => [
                         (string)__('The module is enabled (Settings > General), and the file is active.'),
                         (string)__('The file is Visible for the store view the visitor is in (a store view value wins over the default).'),
+                        (string)__('On a product page: the file is linked to the product for All Store Views or for the store view the visitor is in, or a rule adds it.'),
                         (string)__('The customer group of the visitor is among the groups of the file (no group chosen means everyone) and among the groups that see the tab (Settings > Product Page Tab; nothing selected means all groups).'),
                         (string)__('If the customer download limit is on, the customer has not used it up (see Download Protection).'),
                     ]],

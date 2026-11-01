@@ -289,7 +289,7 @@ CSV or ZIP file,CSV- oder ZIP-Datei
 Preview import,Import in der Vorschau anzeigen
 Export,Export
 "Exports every attachment in the same format the import reads. To export only some, select them in the files grid and use the Export actions.","Exportiert alle Anhänge im Format, das der Import liest. Um nur einige zu exportieren, wählen Sie sie im Dateiraster aus und verwenden Sie die Export-Aktionen."
-"Columns: file_code, type (file or link), file, url, mode, section (code), active (1 or 0), groups and skus (separated by |, a SKU with a position is SKU#position), label, filename and visible, and the same three with [store_view_code] for a store view. An empty cell in a store column means ""use the default"". Leave a column out to leave that field unchanged.","Spalten: file_code, type (file oder link), file, url, mode, section (Code), active (1 oder 0), groups und skus (getrennt durch |, ein SKU mit Position lautet SKU#Position), label, filename und visible sowie dieselben drei mit [Store-View-Code] für eine Store-View. Eine leere Zelle in einer Store-Spalte bedeutet „Standardwert verwenden“. Lassen Sie eine Spalte weg, um das Feld unverändert zu lassen."
+"Columns: file_code, type (file or link), file, url, mode, section (code), active (1 or 0), groups and skus (separated by |, a SKU for one store view only is SKU@store_view_code, a SKU with a position is SKU#position), label, filename and visible, and the same three with [store_view_code] for a store view. An empty cell in a store column means ""use the default"". Leave a column out to leave that field unchanged.","Spalten: file_code, type (file oder link), file, url, mode, section (Code), active (1 oder 0), groups und skus (getrennt durch |, ein SKU nur für eine Store-View lautet SKU@Store-View-Code, ein SKU mit Position lautet SKU#Position), label, filename und visible sowie dieselben drei mit [Store-View-Code] für eine Store-View. Eine leere Zelle in einer Store-Spalte bedeutet „Standardwert verwenden“. Lassen Sie eine Spalte weg, um das Feld unverändert zu lassen."
 Nothing to export.,Nichts zu exportieren.
 The export folder cannot be created.,Der Exportordner kann nicht erstellt werden.
 "No file was uploaded, or the upload failed.","Es wurde keine Datei hochgeladen, oder der Upload ist fehlgeschlagen."
@@ -454,7 +454,7 @@ file or link; the file name inside the ZIP (`files/...`); the web address of a l
 "mode, section, active","mode, section, active"
 download or inline; a section code; 1 or 0.,download oder inline; ein Abschnittscode; 1 oder 0.
 "groups, skus","groups, skus"
-"Customer group codes and product SKUs, separated by `|`; a SKU can carry its position as `SKU#3`.","Kundengruppen-Codes und Produkt-SKUs, getrennt durch `|`; ein SKU kann seine Position tragen, `SKU#3`."
+"Customer group codes and product SKUs, separated by `|`; a SKU linked for one store view only is `SKU@store_code`, and a SKU can carry its position as `SKU#3` (both: `SKU@de#3`).","Kundengruppen-Codes und Produkt-SKUs, getrennt durch `|`; ein SKU, der nur für eine Store-View verknüpft ist, lautet `SKU@store_code`, und ein SKU kann seine Position tragen, `SKU#3` (beides: `SKU@de#3`)."
 "label, filename, visible","label, filename, visible"
 "Default values; add a store view code in brackets for a store view value, for example `label[de]`. An empty store cell means Use default.","Standardwerte; mit dem Store-View-Code in eckigen Klammern für einen Wert je Store View, zum Beispiel `label[de]`. Eine leere Store-Zelle bedeutet Standardwert verwenden."
 A column you leave out changes nothing; a column that is present with an empty cell clears that value.,Eine weggelassene Spalte ändert nichts; eine vorhandene Spalte mit leerer Zelle löscht diesen Wert.
@@ -579,3 +579,9 @@ Reset,Zurücksetzen
 Generating…,Wird erzeugt…
 Working…,Wird ausgeführt…
 "SMCstylus Tools – Product Attachments","SMCstylus Tools – Produktanhänge"
+"Store View","Store-View"
+"All Store Views","Alle Store-Views"
+"These store view IDs do not exist: %1","Diese Store-View-IDs existieren nicht: %1"
+"Each row has a store view. All Store Views shows the file on the product in every store view; a store view shows it there only. The same file can have one row per store view, each with its own position; in a store view its own row wins over the All Store Views one.","Jede Zeile hat eine Store-View. Alle Store-Views zeigt die Datei am Produkt in jeder Store-View; eine Store-View zeigt sie nur dort. Dieselbe Datei kann eine Zeile pro Store-View haben, jede mit eigener Position; in einer Store-View hat ihre eigene Zeile Vorrang vor der für Alle Store-Views."
+"Each product row has a store view: All Store Views, or one store view to show the file on that product only there. Pasted SKUs are added for All Store Views.","Jede Produktzeile hat eine Store-View: Alle Store-Views oder eine einzelne Store-View, damit die Datei an diesem Produkt nur dort erscheint. Eingefügte SKUs werden für Alle Store-Views hinzugefügt."
+"On a product page: the file is linked to the product for All Store Views or for the store view the visitor is in, or a rule adds it.","Auf einer Produktseite: Die Datei ist mit dem Produkt für Alle Store-Views oder für die Store-View des Besuchers verknüpft, oder eine Regel fügt sie hinzu."

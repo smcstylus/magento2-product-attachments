@@ -34,6 +34,9 @@ use SMCstylus\ProductAttachments\Model\Upload\Validator;
  */
 class Importer
 {
+    /** "SKU", "SKU@store_code", "SKU#position" or "SKU@store_code#position"; a token that is a whole SKU is tried first. */
+    private const LINK = '/^(.+?)(?:@([A-Za-z0-9_]+))?(?:#(-?\d+))?$/';
+
     public const MAX_ROWS = 5000;
     public const MAX_CSV_BYTES = 20 * 1048576;
     public const MAX_COLUMNS = 200;
@@ -285,7 +288,7 @@ class Importer
             foreach ($records as $rec) {
                 foreach ($this->split(Exporter::unsafe(trim((string)($rec[$cols['fixed']['skus']] ?? '')))) as $tok) {
                     $skus[] = $tok;
-                    if (preg_match('/^(.+)#-?\d+$/', $tok, $m)) {
+                    if (preg_match(self::LINK, $tok, $m)) {
                         $skus[] = $m[1];
                     }
                 }
@@ -298,7 +301,12 @@ class Importer
             }
         }
 
-        return ['groups' => $groups, 'sections' => $sections, 'products' => $products];
+        $stores = [];
+        foreach ($this->stores->getStores() as $store) {
+            $stores[strtolower((string)$store->getCode())] = (int)$store->getId();
+        }
+
+        return ['groups' => $groups, 'sections' => $sections, 'products' => $products, 'stores' => $stores];
     }
 
     /** @return string[] */
@@ -377,15 +385,17 @@ class Importer
         }
         $cur && $d['groups'] !== $cur->getGroupIds() && $row['changes'][] = 'groups';
 
-        $d['products'] = $cur ? $cur->getProductPositions() : [];
+        $d['products'] = $cur ? $cur->getProductLinks() : [];
         if (($s = $cell('skus')) !== null) {
             $d['products'] = [];
             $unknown = [];
             foreach ($this->split($s) as $tok) {
                 if (isset($lk['products'][strtolower($tok)])) {
-                    $d['products'][$lk['products'][strtolower($tok)]] ??= 0;
-                } elseif (preg_match('/^(.+)#(-?\d+)$/', $tok, $m) && isset($lk['products'][strtolower($m[1])])) {
-                    $d['products'][$lk['products'][strtolower($m[1])]] = (int)$m[2];
+                    $d['products'][$lk['products'][strtolower($tok)]][0] ??= 0;
+                } elseif (preg_match(self::LINK, $tok, $m) && isset($lk['products'][strtolower($m[1])])
+                    && (($m[2] ?? '') === '' || isset($lk['stores'][strtolower($m[2])]))) {
+                    $sid = ($m[2] ?? '') === '' ? 0 : $lk['stores'][strtolower($m[2])];
+                    $d['products'][$lk['products'][strtolower($m[1])]][$sid] = (int)($m[3] ?? 0);
                 } else {
                     $unknown[] = $tok;
                     $row['warnings'][] = (string)__('Unknown SKU: %1', mb_substr($tok, 0, 80));
@@ -393,12 +403,19 @@ class Importer
             }
             if ($cur && $unknown) {
                 // never replace a product list by a partial one: the links stay as they are, the other columns still apply
-                $d['products'] = $cur->getProductPositions();
+                $d['products'] = $cur->getProductLinks();
                 $row['warnings'][] = (string)__('The product links of this attachment were left unchanged because of the unknown SKU(s).');
             }
-            $before = $cur ? $cur->getProductPositions() : [];
-            ksort($before);
-            ksort($d['products']);
+            $norm = static function (array $links): array {
+                ksort($links);
+                foreach ($links as &$byStore) {
+                    ksort($byStore);
+                }
+
+                return $links;
+            };
+            $before = $norm($cur ? $cur->getProductLinks() : []);
+            $d['products'] = $norm($d['products']);
             $cur && $d['products'] !== $before && $row['changes'][] = 'skus';
         }
 

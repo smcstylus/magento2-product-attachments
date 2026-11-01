@@ -17,7 +17,7 @@ use Magento\Framework\App\ResourceConnection;
 use SMCstylus\MainCore\Logger\LoggerManager;
 use SMCstylus\ProductAttachments\Model\PageCleaner;
 
-/** The copy gets the same hand-made links (with positions); rule links are recomputed when the copy is saved. */
+/** The copy gets the same hand-made links (with store views and positions); rule links are recomputed when the copy is saved. */
 class CopyLinksOnDuplicate
 {
     public function __construct(
@@ -33,7 +33,7 @@ class CopyLinksOnDuplicate
         try {
             $table = $this->resource->getTableName('smcstylus_attachment_product');
             $this->resource->getConnection()->query(
-                "INSERT IGNORE INTO $table (attachment_id, product_id, position) SELECT attachment_id, ?, position FROM $table WHERE product_id = ?",
+                "INSERT IGNORE INTO $table (attachment_id, product_id, store_id, position) SELECT attachment_id, ?, store_id, position FROM $table WHERE product_id = ?",
                 [(int)$result->getId(), (int)$product->getId()]
             );
             $this->pages->clean([(int)$result->getId()]);

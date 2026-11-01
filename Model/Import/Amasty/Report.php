@@ -31,7 +31,7 @@ class Report
     public array $failed = [];
     /** @var string[] */
     public array $notes = [];
-    /** @var string[] lost information (mixed link scopes, dropped per store values) */
+    /** @var string[] lost information (dropped link positions, dropped per product values) */
     public array $warnings = [];
     /** @var array<int, string[]> amasty file id => why it is (or would be) imported with needs_review */
     public array $review = [];
@@ -76,7 +76,7 @@ class Report
         if (!$this->dryRun && isset($this->count['daily_rebuilt'])) {
             $l[] = sprintf('Daily totals:     rebuilt for %d attachment(s)', $this->count['daily_rebuilt']);
         }
-        $l[] = sprintf('Needs review:     %d file(s) with mixed link scopes or dropped per product values', count($this->review));
+        $l[] = sprintf('Needs review:     %d file(s) with dropped link positions or per product values', count($this->review));
         foreach ($this->review as $id => $reasons) {
             $l[] = sprintf('  file %d: %s', $id, implode(' | ', $reasons));
         }

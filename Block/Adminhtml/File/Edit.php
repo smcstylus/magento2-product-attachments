@@ -138,25 +138,33 @@ class Edit extends Template
         return array_map('strval', $db->fetchPairs($select));
     }
 
-    /** @return array<int, array{id: int, sku: string, name: string, position: int}> */
+    /** @return array<int, string> store id => name for a product link, 0 = all store views */
+    public function linkStores(): array
+    {
+        return [0 => (string)__('All Store Views')] + $this->stores();
+    }
+
+    /** @return list<array{id: int, sku: string, name: string, store: int, position: int}> one row per product and store view */
     public function linkedProducts(): array
     {
         if ($this->wasPosted()) {
             // an empty post means every product was removed
-            $positions = array_map('intval', (array)($this->posted['products'] ?? []));
+            $links = array_map(static fn($v) => is_array($v) ? array_map('intval', $v) : [0 => (int)$v], (array)($this->posted['products'] ?? []));
         } else {
-            $positions = $this->attachment()->getProductPositions();
+            $links = $this->attachment()->getProductLinks();
         }
-        if (!$positions) {
+        if (!$links) {
             return [];
         }
         $out = [];
-        foreach ($this->products->create()->addAttributeToSelect('name')->addIdFilter(array_keys($positions)) as $p) {
-            $out[(int)$p->getId()] = ['id' => (int)$p->getId(), 'sku' => (string)$p->getSku(), 'name' => (string)$p->getName(), 'position' => $positions[(int)$p->getId()]];
+        foreach ($this->products->create()->addAttributeToSelect('name')->addIdFilter(array_keys($links)) as $p) {
+            foreach ($links[(int)$p->getId()] as $sid => $pos) {
+                $out[] = ['id' => (int)$p->getId(), 'sku' => (string)$p->getSku(), 'name' => (string)$p->getName(), 'store' => (int)$sid, 'position' => (int)$pos];
+            }
         }
-        uasort($out, static fn(array $a, array $b) => [$a['position'], $a['sku']] <=> [$b['position'], $b['sku']]);
+        usort($out, static fn(array $a, array $b) => [$a['position'], $a['sku'], $a['store']] <=> [$b['position'], $b['sku'], $b['store']]);
 
-        return array_values($out);
+        return $out;
     }
 
     /** The public link a visitor would use; the file name part is cosmetic. */

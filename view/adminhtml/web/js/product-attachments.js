@@ -1,7 +1,7 @@
 /**
  * Copyright (c) 2026 Mihai Calin Simion, MIT, see the LICENSE file.
  * SMCstylus_ProductAttachments – "Attachments" section of the product form.
- * The element value is a JSON string ({"items":[{"id":1,"position":0}]}) that stays empty until the admin changes
+ * The element value is a JSON string ({"items":[{"id":1,"store":0,"position":0}]}, store 0 = all store views) that stays empty until the admin changes
  * something; the server applies it on product save only when it is not empty.
  */
 define([
@@ -21,6 +21,7 @@ define([
             uploadUrl: '',
             filesUrl: '',
             maxBytes: 0,
+            stores: [],
             texts: {}
         },
 
@@ -38,6 +39,8 @@ define([
 
             row.position = ko.observable(item.position || 0);
             row.position.subscribe(this._sync.bind(this));
+            row.store = ko.observable(String(item.store || 0));
+            row.store.subscribe(this._sync.bind(this));
 
             return row;
         },
@@ -46,13 +49,14 @@ define([
         _sync: function () {
             this.value(JSON.stringify({
                 items: this.rows().map(function (r) {
-                    return {id: r.id, position: parseInt(r.position(), 10) || 0};
+                    return {id: r.id, store: parseInt(r.store(), 10) || 0, position: parseInt(r.position(), 10) || 0};
                 })
             }));
         },
 
         _add: function (item) {
-            if (this.rows().some(function (r) { return r.id === item.id; })) {
+            // a new row is for all store views; the same file can then be set per store view on another row
+            if (this.rows().some(function (r) { return r.id === item.id && r.store() === '0'; })) {
                 return;
             }
             this.rows.push(this._row(item));
