@@ -13,6 +13,7 @@
       layout="admin-1column"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <update handle="smc_admin_page"/>
+    <update handle="smcattachments_nav"/>
     <body>
         <referenceContainer name="content">
             <uiComponent name="smcattachments_file_listing"/>

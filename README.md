@@ -38,7 +38,7 @@ A product page needs its datasheets, manuals and certificates, but a plain file 
 
 - Magento Open Source / Adobe Commerce 2.4.6 or later (tested up to 2.4.6-p15)
 - PHP 8.1 – 8.4 (tested on 8.1)
-- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.20.0 or later
+- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.30.5 or later
 - Magento's catalog, customer and rule modules, which ship with Magento
 - No other module is required. Amasty Product Attachments is optional and is never modified.
 
