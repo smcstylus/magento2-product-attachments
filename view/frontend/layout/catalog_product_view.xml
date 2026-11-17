@@ -19,5 +19,9 @@
             <block class="SMCstylus\ProductAttachments\Block\Product\Attachments" name="smcstylus.attachments.tab"
                    as="smcstylus_attachments" group="detailed_info" after="product.info.description"/>
         </referenceBlock>
+        <!-- Also printed inside a theme "datasheet.tab" block when the theme declares one (ignored otherwise). -->
+        <referenceBlock name="datasheet.tab">
+            <block class="SMCstylus\ProductAttachments\Block\Product\Attachments" name="amfile.attachment.product.details"/>
+        </referenceBlock>
     </body>
 </page>

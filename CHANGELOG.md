@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.1] - 2026-11-17
+
+### Changed
+
+- The attachments block inside a theme's "datasheet.tab" is now declared by this module's own layout, not by the theme, so a theme no longer needs the module's class and the product page works with the module off.
+
 ## [1.5.0] - 2026-11-14
 
 ### Added
